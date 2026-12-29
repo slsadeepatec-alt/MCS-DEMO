@@ -28,6 +28,7 @@ import {
   RotateCcw,
   Settings,
   ShieldAlert,
+  Snowflake,
   Sparkles,
   Trash2,
   Users,
@@ -38,6 +39,7 @@ import { AdminMediaBrowser } from '@/components/admin/AdminMediaPicker';
 import { AdminSiteCmsEditor } from '@/components/admin/AdminSiteCmsEditor';
 import { PreviewVitaCatalogEditor } from '@/components/admin/PreviewVitaCatalogEditor';
 import { PreviewGrowthPanel } from '@/components/admin/PreviewGrowthPanel';
+import { AdminFestivalPanel } from '@/components/admin/AdminFestivalPanel';
 import { PreviewAuditLogsPanel } from '@/components/admin/PreviewAuditLogsPanel';
 import { PreviewDataToolsPanel } from '@/components/admin/PreviewDataToolsPanel';
 import { PreviewAdminUsersPanel } from '@/components/admin/PreviewAdminUsersPanel';
@@ -71,6 +73,7 @@ import { SITE_CONFIG } from '@/data/site-config';
 type AdminTab =
   | 'overview'
   | 'growth'
+  | 'festival'
   | 'enquiries'
   | 'content'
   | 'media'
@@ -91,6 +94,7 @@ const NAV_ITEMS: Array<{
 }> = [
   { id: 'overview', label: 'Overview', icon: LayoutDashboard },
   { id: 'growth', label: 'Popups, Coupons & Prices', icon: Sparkles },
+  { id: 'festival', label: 'Festival & Seasonal', icon: Snowflake },
   { id: 'enquiries', label: 'Enquiries', icon: Inbox },
   { id: 'content', label: 'Website Studio', icon: FileText },
   { id: 'media', label: 'Media Library', icon: ImageIcon },
@@ -885,6 +889,7 @@ export function AdminDashboardShell() {
               )}
 
               {activeTab === 'growth' && <PreviewGrowthPanel />}
+              {activeTab === 'festival' && <AdminFestivalPanel previewMode />}
 
               {activeTab === 'audit' && <PreviewAuditLogsPanel />}
 

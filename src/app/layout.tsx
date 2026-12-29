@@ -6,6 +6,7 @@ import { PreviewBanner } from '@/components/layout/PreviewBanner';
 import { CookieNotice } from '@/components/layout/CookieNotice';
 import { MobileActionBar } from '@/components/layout/MobileActionBar';
 import { WelcomeOfferPopup } from '@/components/layout/WelcomeOfferPopup';
+import { FestivalEffects } from '@/components/layout/FestivalEffects';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { FloatingActions } from '@/components/layout/FloatingActions';
@@ -92,6 +93,7 @@ export default function RootLayout({
                   <VitaNatureBasketDrawer />
                   <WelcomeOfferPopup />
                   <CookieNotice />
+                  <FestivalEffects />
                 </PreviewCatalogProvider>
               </VitaNatureBasketProvider>
             </CommerceProvider>

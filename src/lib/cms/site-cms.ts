@@ -58,7 +58,26 @@ export interface CmsCustomBlock {
   theme?: 'light' | 'navy' | 'teal' | 'green';
 }
 
+export type FestivalThemeKey =
+  | 'none'
+  | 'christmas'
+  | 'newyear'
+  | 'avurudu'
+  | 'vesak'
+  | 'ramadan'
+  | 'diwali';
+
+export type FestivalIntensity = 'subtle' | 'medium' | 'festive';
+
 export interface SiteCmsConfig {
+  festival: {
+    enabled: boolean;
+    theme: FestivalThemeKey;
+    intensity: FestivalIntensity;
+    showBanner: boolean;
+    greetingText: string;
+    showCornerBadge: boolean;
+  };
   header: {
     showTopUtilityBar: boolean;
     topUtilityTagline: string;
@@ -276,6 +295,14 @@ export const BUILT_IN_MEDIA_ASSETS: Array<{ label: string; url: string; group: s
 ];
 
 export const DEFAULT_SITE_CMS: SiteCmsConfig = {
+  festival: {
+    enabled: false,
+    theme: 'none',
+    intensity: 'medium',
+    showBanner: false,
+    greetingText: '',
+    showCornerBadge: false,
+  },
   header: {
     showTopUtilityBar: true,
     topUtilityTagline: SITE_CONFIG.group.tagline,
@@ -553,6 +580,10 @@ export function mergeSiteCms(partial: unknown): SiteCmsConfig {
   if (!isPlainObject(partial)) return DEFAULT_SITE_CMS;
   const p = partial as Partial<SiteCmsConfig>;
   return {
+    festival: {
+      ...DEFAULT_SITE_CMS.festival,
+      ...(isPlainObject(p.festival) ? p.festival : {}),
+    },
     header: { ...DEFAULT_SITE_CMS.header, ...(isPlainObject(p.header) ? p.header : {}) },
     announcement: {
       ...DEFAULT_SITE_CMS.announcement,
