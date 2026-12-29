@@ -57,11 +57,11 @@ export function CouponBox({
 
   return (
     <div
-      className={`rounded-xl border border-dashed border-slate-300 bg-white/80 backdrop-blur-md ${
-        compact ? 'p-2.5' : 'p-3.5'
+      className={`w-full min-w-0 rounded-xl border border-dashed border-slate-300 bg-white/80 backdrop-blur-md ${
+        compact ? 'p-2.5' : 'p-3 sm:p-3.5'
       }`}
     >
-      <div className="flex items-center justify-between gap-2 text-[11px] font-bold text-[#142747]">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold text-[#142747]">
         <span className="inline-flex items-center gap-1.5">
           <Tag className="h-3.5 w-3.5 text-[#F15A24]" aria-hidden="true" />
           <span>{label}</span>

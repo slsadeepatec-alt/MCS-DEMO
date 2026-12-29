@@ -50,11 +50,13 @@ const BUSINESS_DROPDOWN = {
   },
   vitanature: {
     title: 'MCS VitaNature',
-    subtitle: 'Natural Foods & Wellness (Proposed)',
+    subtitle: 'Natural Foods & Wellness',
     links: [
       { label: 'Overview', href: '/vitanature' },
-      { label: 'Fruit Products', href: '/vitanature/products/fruit-products' },
       { label: 'Dried Fruits', href: '/vitanature/products/dried-fruits' },
+      { label: 'Fruit Powders', href: '/vitanature/products/fruit-powders' },
+      { label: 'Green Nutrition', href: '/vitanature/products/green-nutrition' },
+      { label: 'Herbal Wellness', href: '/vitanature/products/herbal-wellness' },
       { label: 'Markets & Export', href: '/vitanature/markets' },
       { label: 'Quality & Safety', href: '/vitanature/quality' },
       { label: 'Product Enquiry', href: '/vitanature/enquiry' },
@@ -71,11 +73,13 @@ export function Header() {
   const [openMobilePath, setOpenMobilePath] = useState<string | null>(null);
   const [expandedDivision, setExpandedDivision] = useState<'engineering' | 'travels' | 'vitanature' | null>('engineering');
   const [isScrolled, setIsScrolled] = useState(false);
+  const [hideQuickNav, setHideQuickNav] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const servicesRef = useRef<HTMLDivElement>(null);
   const quickNavScrollRef = useRef<HTMLElement>(null);
   const dropdownHoverAt = useRef<number>(0);
   const servicesHoverAt = useRef<number>(0);
+  const lastScrollY = useRef<number>(0);
 
   const dropdownOpen = openDropdownPath === pathname;
   const servicesOpen = openServicesPath === pathname;
@@ -106,7 +110,18 @@ export function Header() {
   };
 
   useEffect(() => {
-    const onScroll = () => setIsScrolled(window.scrollY > 12);
+    const onScroll = () => {
+      const y = window.scrollY;
+      setIsScrolled(y > 12);
+      if (y < 40) {
+        setHideQuickNav(false);
+      } else if (y > lastScrollY.current + 8) {
+        setHideQuickNav(true);
+      } else if (y < lastScrollY.current - 8) {
+        setHideQuickNav(false);
+      }
+      lastScrollY.current = y;
+    };
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
@@ -227,9 +242,9 @@ export function Header() {
     <>
       <AnnouncementBar />
 
-      {/* Non-sticky Slim Top Utility Bar so mobile scrolling gets maximum viewport height */}
+      {/* Top Utility Bar (Hidden on narrow mobile to maximize reading space) */}
       {cms.header.showTopUtilityBar && (
-        <div className="border-b border-slate-800/40 bg-[#142747] text-slate-200">
+        <div className="hidden sm:block border-b border-slate-800/40 bg-[#142747] text-slate-200">
           <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-1.5 text-[11px] sm:px-6 sm:text-xs lg:px-8">
             <p className="hidden lg:block font-medium tracking-wide text-slate-300 truncate">
               <span>{`${cms.contact.groupName} — Sri Lanka · `}</span>
@@ -281,7 +296,7 @@ export function Header() {
         }`}
       >
         {/* Main Sticky Navigation */}
-        <div className="mx-auto flex h-15 sm:h-20 max-w-7xl items-center justify-between gap-2 px-3 sm:px-6 lg:px-8">
+        <div className="mx-auto flex h-12 sm:h-20 max-w-7xl items-center justify-between gap-2 px-3 sm:px-6 lg:px-8">
           <Link
             href="/"
             aria-label="MCS Group Home"
@@ -625,8 +640,12 @@ export function Header() {
           </div>
         </div>
 
-        {/* Mobile / Tablet Quick-Switch Navigation Strip (Horizontal Swipeable Pills + sleek thin slider, zero clipping) */}
-        <div className="relative w-full overflow-hidden border-t border-slate-100 bg-slate-50/95 lg:hidden">
+        {/* Mobile / Tablet Quick-Switch Navigation Strip (Auto-collapses on scroll down for maximum reading space) */}
+        <div
+          className={`relative w-full overflow-hidden border-t border-slate-100 bg-slate-50/95 transition-all duration-200 lg:hidden ${
+            hideQuickNav ? 'max-h-0 opacity-0 border-t-transparent pointer-events-none' : 'max-h-12 opacity-100'
+          }`}
+        >
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-y-0 right-0 z-10 w-8 bg-gradient-to-l from-slate-50 via-slate-50/80 to-transparent"
@@ -634,7 +653,7 @@ export function Header() {
           <nav
             ref={quickNavScrollRef}
             aria-label="Quick division navigation"
-            className="thin-slider flex items-center gap-1.5 overflow-x-auto px-3 pt-2 pb-2.5 pr-9 sm:px-6"
+            className="no-scrollbar flex items-center gap-1.5 overflow-x-auto px-3 py-1.5 pr-9 sm:px-6"
           >
             {cms.header.quickNavItems
               .filter((item) => item.visible !== false)
@@ -648,7 +667,7 @@ export function Header() {
                     key={item.id}
                     href={item.href}
                     aria-current={active ? 'page' : undefined}
-                    className={`relative isolate inline-flex shrink-0 items-center rounded-full px-2.5 py-1.5 text-[11.5px] sm:px-3 sm:text-xs font-semibold whitespace-nowrap transition-colors ${
+                    className={`relative isolate inline-flex shrink-0 items-center rounded-full px-2.5 py-1 text-[11px] sm:px-3 sm:text-xs font-semibold whitespace-nowrap transition-colors ${
                       active ? 'text-white' : colors.quickInactive
                     }`}
                   >

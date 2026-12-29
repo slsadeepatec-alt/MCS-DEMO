@@ -12,7 +12,7 @@ export function VitaNatureEnquiryFormClient() {
   return (
     <ProductEnquiryForm
       key={params.toString()}
-      defaultCategory={params.get('category') || 'fruit-products'}
+      defaultCategory={params.get('category') || 'dried-fruits'}
       defaultProductName={params.get('product') || ''}
       defaultMarketType={defaultMarket}
     />

@@ -95,8 +95,8 @@ export default async function PreviewVitaNatureProductDetailPage({
         </div>
       </section>
 
-      <section className="bg-[#F7F9F2] py-12 sm:py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10">
+      <section className="bg-[#F7F9F2] py-8 sm:py-14 lg:py-16 overflow-x-clip">
+        <div className="mx-auto w-full min-w-0 max-w-7xl px-3.5 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
           <VitaNatureProductDetailClient initialProduct={product} />
         </div>
       </section>

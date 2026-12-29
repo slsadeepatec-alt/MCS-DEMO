@@ -24,7 +24,7 @@ interface ProductEnquiryFormProps {
 }
 
 export function ProductEnquiryForm({
-  defaultCategory = 'fruit-products',
+  defaultCategory = 'dried-fruits',
   defaultProductName = '',
   defaultMarketType = 'domestic',
 }: ProductEnquiryFormProps) {

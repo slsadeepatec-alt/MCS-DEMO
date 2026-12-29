@@ -147,18 +147,18 @@ export function VitaNatureProductDetailClient({
 
   return (
     <>
-      <div className="grid gap-8 lg:grid-cols-12 items-start">
+      <div className="grid w-full min-w-0 gap-6 sm:gap-8 lg:grid-cols-12 items-start overflow-x-clip">
         <motion.div
           initial={{ opacity: 0, x: -18 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          className="lg:col-span-6 space-y-4"
+          className="min-w-0 w-full max-w-full lg:col-span-6 space-y-3 sm:space-y-4"
         >
           <div
             onTouchStart={onTouchStart}
             onTouchMove={onTouchMove}
             onTouchEnd={onTouchEnd}
-            className="group relative aspect-[4/3] w-full overflow-hidden rounded-3xl border border-[#E9DDC7] bg-gradient-to-br from-[#FFFDF7] via-white to-[#EEF4E5] shadow-md"
+            className="group relative aspect-[4/3] w-full max-w-full overflow-hidden rounded-2xl sm:rounded-3xl border border-[#E9DDC7] bg-gradient-to-br from-[#FFFDF7] via-white to-[#EEF4E5] shadow-md"
           >
             <AnimatePresence mode="wait">
               <motion.div
@@ -182,8 +182,8 @@ export function VitaNatureProductDetailClient({
             </AnimatePresence>
 
             {safeIdx === 0 && (
-              <span className="pointer-events-none absolute left-4 top-4 inline-flex items-center gap-1 rounded-full bg-[#174D32]/90 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#FFF8E8] shadow-sm">
-                <Package className="h-3.5 w-3.5 text-[#E5B847]" aria-hidden="true" />
+              <span className="pointer-events-none absolute left-2.5 top-2.5 sm:left-4 sm:top-4 inline-flex items-center gap-1 rounded-full bg-[#174D32]/90 px-2.5 py-0.5 sm:px-3 sm:py-1 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#FFF8E8] shadow-sm">
+                <Package className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-[#E5B847]" aria-hidden="true" />
                 Packaging Cover
               </span>
             )}
@@ -192,7 +192,7 @@ export function VitaNatureProductDetailClient({
               type="button"
               onClick={() => setLightboxOpen(true)}
               aria-label="Open full-screen product image"
-              className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/95 text-[#174D32] shadow-md transition hover:scale-105 hover:bg-[#174D32] hover:text-white cursor-pointer"
+              className="absolute right-2.5 top-2.5 sm:right-4 sm:top-4 flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full bg-white/95 text-[#174D32] shadow-md transition hover:scale-105 hover:bg-[#174D32] hover:text-white cursor-pointer"
             >
               <Expand className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -203,22 +203,22 @@ export function VitaNatureProductDetailClient({
                   type="button"
                   onClick={goPrev}
                   aria-label="Previous product image"
-                  className="absolute left-3 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-[#174D32] shadow-md transition hover:bg-[#174D32] hover:text-white cursor-pointer"
+                  className="absolute left-2 sm:left-3 top-1/2 -translate-y-1/2 flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center rounded-full bg-white/90 text-[#174D32] shadow-md transition hover:bg-[#174D32] hover:text-white cursor-pointer"
                 >
-                  <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+                  <ChevronLeft className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
                 </button>
                 <button
                   type="button"
                   onClick={goNext}
                   aria-label="Next product image"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-[#174D32] shadow-md transition hover:bg-[#174D32] hover:text-white cursor-pointer"
+                  className="absolute right-2 sm:right-3 top-1/2 -translate-y-1/2 flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center rounded-full bg-white/90 text-[#174D32] shadow-md transition hover:bg-[#174D32] hover:text-white cursor-pointer"
                 >
-                  <ChevronRight className="h-5 w-5" aria-hidden="true" />
+                  <ChevronRight className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
                 </button>
               </>
             )}
 
-            <span className="pointer-events-none absolute bottom-3 right-4 rounded-full bg-black/60 px-2.5 py-1 text-[11px] font-bold text-white backdrop-blur-sm">
+            <span className="pointer-events-none absolute bottom-2.5 right-2.5 sm:bottom-3 sm:right-4 rounded-full bg-black/60 px-2.5 py-0.5 sm:py-1 text-[10px] sm:text-[11px] font-bold text-white backdrop-blur-sm">
               {safeIdx + 1} / {images.length}
             </span>
           </div>
@@ -259,9 +259,9 @@ export function VitaNatureProductDetailClient({
           initial={{ opacity: 0, x: 18 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.45, delay: 0.06 }}
-          className="lg:col-span-6 space-y-6"
+          className="min-w-0 w-full max-w-full lg:col-span-6 space-y-5 sm:space-y-6"
         >
-          <div className="rounded-3xl border border-[#79A94B]/30 bg-white p-6 sm:p-8 shadow-sm space-y-5">
+          <div className="w-full min-w-0 rounded-2xl sm:rounded-3xl border border-[#79A94B]/30 bg-white p-4 sm:p-6 lg:p-8 shadow-sm space-y-5 overflow-hidden">
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1 rounded-full bg-[#2E7D32]/10 px-3 py-1 text-xs font-bold text-[#174D32]">
                 <Leaf className="h-3.5 w-3.5 text-[#2E7D32]" aria-hidden="true" />
@@ -282,9 +282,9 @@ export function VitaNatureProductDetailClient({
               </p>
             </div>
 
-            <div className="rounded-2xl border border-[#79A94B]/35 bg-gradient-to-br from-[#F7F9F2] to-[#FFFDF5] p-5 space-y-4">
+            <div className="min-w-0 w-full rounded-2xl border border-[#79A94B]/35 bg-gradient-to-br from-[#F7F9F2] to-[#FFFDF5] p-4 sm:p-5 space-y-4">
               <div className="flex flex-wrap items-start justify-between gap-3">
-                <div>
+                <div className="min-w-0">
                   <p className="text-xs font-bold uppercase tracking-wider text-[#667085]">
                     {discountResult.code ? 'Discounted Price' : 'Unit Price'}
                   </p>
@@ -391,21 +391,21 @@ export function VitaNatureProductDetailClient({
             </div>
 
             {product.ingredients && (
-              <div className="rounded-2xl bg-[#FFF8E8] p-4 border border-[#E9DDC7]">
+              <div className="min-w-0 w-full rounded-2xl bg-[#FFF8E8] p-3.5 sm:p-4 border border-[#E9DDC7]">
                 <p className="text-xs font-bold uppercase tracking-wider text-[#174D32]">
                   Declared Ingredients
                 </p>
-                <p className="mt-1 text-sm text-[#233126]">{product.ingredients}</p>
+                <p className="mt-1 text-sm text-[#233126] break-words">{product.ingredients}</p>
               </div>
             )}
 
-            <dl className="grid gap-4 sm:grid-cols-2 border-t border-slate-100 pt-5">
+            <dl className="grid min-w-0 gap-4 sm:grid-cols-2 border-t border-slate-100 pt-5">
               {specs.map((spec) => (
-                <div key={spec.label}>
+                <div key={spec.label} className="min-w-0">
                   <dt className="text-[11px] font-bold uppercase tracking-wider text-[#667085]">
                     {spec.label}
                   </dt>
-                  <dd className="mt-1 text-sm font-semibold text-[#142747] capitalize">
+                  <dd className="mt-1 text-sm font-semibold text-[#142747] capitalize break-words">
                     {spec.value}
                   </dd>
                 </div>

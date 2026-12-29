@@ -64,7 +64,7 @@ export const MCS_GROUP_CONTENT = {
       name: 'MCS VitaNature',
       subtitle: 'Natural Foods, Nutrition & Wellness Products',
       description:
-        "Discover natural food products, tropical fruit-based products, nutritious fruit powders, natural beverages and plant-based wellness products inspired by Sri Lanka's agricultural resources.",
+        "Discover natural food products, dehydrated tropical fruits, nutritious fruit powders, green nutrition powders and plant-based wellness products inspired by Sri Lanka's agricultural resources.",
       href: '/vitanature',
       ctaLabel: 'Explore VitaNature',
       image: '/images/vitanature/hero.jpg',
@@ -154,8 +154,8 @@ export const MCS_GROUP_CONTENT = {
         name: 'MCS VitaNature',
         role: 'Natural Foods, Nutrition & Wellness (Proposed)',
         details: [
-          'Tropical Fruit-Based Products & Dried Fruits',
-          'Natural Fruit Powders & Beverages',
+          'Dehydrated & Dried Tropical Fruits',
+          'Natural Fruit Powders',
           'Dried Leafy Vegetables & Green Nutrition',
           'Herbal Wellness & Export Market Development',
         ],

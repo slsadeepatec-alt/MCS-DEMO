@@ -1,25 +1,5 @@
 [
   {
-    "id": "cat-fruit-products",
-    "name": "Fruit-Based Products",
-    "shortTitle": "Fruit Products",
-    "slug": "fruit-products",
-    "description": "Value-added Sri Lankan tropical fruit confectionery and snacks crafted from locally sourced mango, pineapple, banana, and papaya.",
-    "image": "/images/vitanature/categories/fruit-products.webp",
-    "imageAlt": "Fresh Sri Lankan tropical fruits including mango and pineapple",
-    "sampleItems": [
-      "Natural fruit toffees",
-      "Fruit sweets & confectionery",
-      "Mango-based products",
-      "Pineapple-based products",
-      "Banana-based products",
-      "Papaya-based products",
-      "Tropical fruit snacks",
-      "Value-added fruit confectionery"
-    ],
-    "regulatoryNote": "Product formulations, ingredients, and commercial availability are pending administrator approval prior to retail release."
-  },
-  {
     "id": "cat-dried-fruits",
     "name": "Dehydrated & Dried Fruits",
     "shortTitle": "Dried Fruits",
@@ -42,11 +22,11 @@
     "name": "Fruit Powders",
     "shortTitle": "Fruit Powders",
     "slug": "fruit-powders",
-    "description": "Fine tropical fruit powders designed for beverages, smoothies, bakery creations, culinary recipes, and food ingredient manufacturing.",
+    "description": "Fine tropical fruit powders designed for smoothies, bakery creations, culinary recipes, and food ingredient manufacturing.",
     "image": "/images/vitanature/categories/fruit-powders.webp",
     "imageAlt": "Colourful natural tropical fruit powders in ceramic bowls",
     "potentialUses": [
-      "Natural beverages & smoothies",
+      "Smoothies & drink mixes",
       "Bakery & confectionery products",
       "Home & commercial food preparation",
       "Industrial food ingredient manufacturing"
@@ -60,22 +40,6 @@
       "Food & beverage ingredient blends"
     ],
     "regulatoryNote": "Only verified usage applications are listed; technical specification sheets are provided once production batches are confirmed."
-  },
-  {
-    "id": "cat-beverages",
-    "name": "Natural & Organic Beverages",
-    "shortTitle": "Natural Beverages",
-    "slug": "beverages",
-    "description": "Refreshing Sri Lankan tropical fruit juices, natural beverages, and fruit-based drink concentrates.",
-    "image": "/images/vitanature/categories/beverages.webp",
-    "imageAlt": "Fresh natural tropical fruit juices in glass",
-    "sampleItems": [
-      "Natural fruit juices",
-      "Tropical fruit beverages",
-      "Fruit-based drink concentrates",
-      "Other natural beverage formulations"
-    ],
-    "regulatoryNote": "The term organic is used strictly where valid certification and documented evidence exist. Nutritional values and shelf life are published only after verified product testing."
   },
   {
     "id": "cat-green-nutrition",

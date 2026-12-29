@@ -351,11 +351,9 @@ export const DEFAULT_SITE_CMS: SiteCmsConfig = {
     ],
     vitanatureLinks: [
       { id: 'fv-over', label: 'VitaNature Overview', href: '/vitanature' },
-      { id: 'fv-cats', label: 'Product Categories', href: '/vitanature#categories' },
-      { id: 'fv-fruit', label: 'Fruit Products', href: '/vitanature/products/fruit-products' },
+      { id: 'fv-cats', label: 'Product Categories', href: '/vitanature/products' },
       { id: 'fv-dried', label: 'Dried Fruits', href: '/vitanature/products/dried-fruits' },
       { id: 'fv-powd', label: 'Fruit Powders', href: '/vitanature/products/fruit-powders' },
-      { id: 'fv-bev', label: 'Natural Beverages', href: '/vitanature/products/beverages' },
       { id: 'fv-green', label: 'Green Nutrition', href: '/vitanature/products/green-nutrition' },
       { id: 'fv-herb', label: 'Herbal Wellness', href: '/vitanature/products/herbal-wellness' },
       { id: 'fv-enq', label: 'Product Enquiries', href: '/vitanature/enquiry', highlight: true },

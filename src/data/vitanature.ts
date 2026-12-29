@@ -20,7 +20,7 @@ export const MCS_VITANATURE_PROFILE = {
   introduction:
     'MCS VitaNature is a proposed natural food manufacturing and wellness products business under MCS Group, established with the vision of developing high-quality natural food products for the Sri Lankan domestic market and international export markets.',
   secondaryDescription:
-    "The business focuses on fruit-based products, dried fruits, fruit powders, natural juices, organic beverages, dried leafy vegetable powders, green nutrition products, and herbal wellness products—adding value to Sri Lanka's agricultural resources by transforming locally sourced fruits, vegetables, and natural ingredients into convenient, quality-controlled, and market-ready products.",
+    "The business focuses on dried fruits, fruit powders, dried leafy vegetable powders, green nutrition products, and herbal wellness products—adding value to Sri Lanka's agricultural resources by transforming locally sourced fruits, vegetables, and natural ingredients into convenient, quality-controlled, and market-ready products.",
   hero: {
     headline: 'FROM NATURE TO BETTER LIVING.',
     description:
@@ -163,28 +163,6 @@ export const MCS_VITANATURE_PROFILE = {
 
 export const VITANATURE_CATEGORIES: VitaNatureCategory[] = [
   {
-    id: 'cat-fruit-products',
-    name: 'Fruit-Based Products',
-    shortTitle: 'Fruit Products',
-    slug: 'fruit-products',
-    description:
-      'Value-added Sri Lankan tropical fruit confectionery and snacks crafted from locally sourced mango, pineapple, banana, and papaya.',
-    image: '/images/vitanature/categories/fruit-products.webp',
-    imageAlt: 'Fresh Sri Lankan tropical mango, pineapple, banana, and papaya pieces',
-    sampleItems: [
-      'Natural fruit toffees',
-      'Fruit sweets & confectionery',
-      'Mango-based products',
-      'Pineapple-based products',
-      'Banana-based products',
-      'Papaya-based products',
-      'Tropical fruit snacks',
-      'Value-added fruit confectionery',
-    ],
-    regulatoryNote:
-      'Product formulations, ingredients, and commercial availability are pending administrator approval prior to retail release.',
-  },
-  {
     id: 'cat-dried-fruits',
     name: 'Dehydrated & Dried Fruits',
     shortTitle: 'Dried Fruits',
@@ -231,24 +209,6 @@ export const VITANATURE_CATEGORIES: VitaNatureCategory[] = [
       'Only verified usage applications are listed; technical specification sheets are provided once production batches are confirmed.',
   },
   {
-    id: 'cat-beverages',
-    name: 'Natural & Organic Beverages',
-    shortTitle: 'Natural Beverages',
-    slug: 'beverages',
-    description:
-      'Refreshing Sri Lankan tropical fruit juices, natural beverages, and fruit-based drink concentrates.',
-    image: '/images/vitanature/categories/beverages.webp',
-    imageAlt: 'Chilled natural Sri Lankan mango, pineapple, papaya, and banana beverages',
-    sampleItems: [
-      'Natural fruit juices',
-      'Tropical fruit beverages',
-      'Fruit-based drink concentrates',
-      'Other natural beverage formulations',
-    ],
-    regulatoryNote:
-      'Important: The term "organic" is used strictly where valid certification and documented evidence exist. Nutritional values and shelf life are published only after verified product testing.',
-  },
-  {
     id: 'cat-green-nutrition',
     name: 'Dried Leafy Vegetables & Green Nutrition',
     shortTitle: 'Green Nutrition',
@@ -288,152 +248,14 @@ export const VITANATURE_CATEGORIES: VitaNatureCategory[] = [
 ];
 
 /**
- * Complete MCS VitaNature catalog (24 products across 6 categories) mapped to
- * all 85 packaging & product photography assets from FINAL PACAGING.
+ * Complete MCS VitaNature catalog (16 products across 4 categories) mapped to
+ * packaging & product photography assets from FINAL PACAGING.
  * Every product uses its packaging photo as the primary cover image (`image`).
  * All fields (title, price, description, cover image, gallery) are editable
  * from the Admin Panel.
  */
 export const INITIAL_VITANATURE_PRODUCTS: VitaNatureProduct[] = [
-  // ── 1. Fruit-Based Products (4 products, 16 images) ────────────────────────
-  {
-    id: 'vn-fresh-banana-pieces',
-    name: 'Fresh Banana Pieces',
-    slug: 'fresh-banana-pieces',
-    categorySlug: 'fruit-products',
-    categoryName: 'Fruit-Based Products',
-    shortDescription:
-      'Naturally sweet Sri Lankan banana pieces packed for convenient snacking, culinary use, and fresh fruit servings.',
-    description:
-      'Selected ripe Sri Lankan bananas carefully prepared and hygienically packed to retain natural sweetness, creamy texture, and tropical aroma. Ideal for direct snacking, desserts, breakfast bowls, and hospitality supply.',
-    ingredients: '100% Selected Sri Lankan Banana.',
-    productForm: 'Fresh Cut Fruit Pack',
-    netWeight: '250g',
-    packagingDetails: 'Sealed food-grade protective pouch / retail pack',
-    variants: ['150g Pack', '250g Pack', '500g Family Pack', 'Bulk Foodservice'],
-    storageInformation: 'Store chilled or in a cool, dry place away from direct sunlight.',
-    nutritionalInformation:
-      'Naturally contains dietary fibre, potassium, and natural fruit energy. Verified lab panel published on commercial release.',
-    batchTraceability: 'Batch coded with packing date & source region.',
-    image: '/images/vitanature/products/fruit-products/banana-pcs-pack.webp',
-    imageAlt: 'Fresh Banana Pieces final packaging',
-    gallery: [
-      '/images/vitanature/products/fruit-products/banana-pcs-pack.webp',
-      '/images/vitanature/products/fruit-products/banana-pcs-1.webp',
-      '/images/vitanature/products/fruit-products/banana-pcs-2.webp',
-      '/images/vitanature/products/fruit-products/banana-pcs-3.webp',
-    ],
-    priceLkr: 850,
-    currency: 'LKR',
-    marketAvailability: 'both',
-    publicationStatus: 'published',
-    regulatoryCategory: 'ordinary_food',
-    approvalStatus: 'approved',
-  },
-  {
-    id: 'vn-fresh-mango-pieces',
-    name: 'Fresh Mango Pieces',
-    slug: 'fresh-mango-pieces',
-    categorySlug: 'fruit-products',
-    categoryName: 'Fruit-Based Products',
-    shortDescription:
-      'Juicy golden Sri Lankan mango pieces hygienically packed with rich natural tropical flavour.',
-    description:
-      'Hand-selected Sri Lankan mangoes cut into convenient bite-sized pieces and sealed in protective packaging. Great for healthy snacks, smoothies, desserts, hotel buffets, and value-added retail shelves.',
-    ingredients: '100% Selected Sri Lankan Mango.',
-    productForm: 'Fresh Cut Fruit Pack',
-    netWeight: '250g',
-    packagingDetails: 'Sealed food-grade protective pouch / retail pack',
-    variants: ['150g Pack', '250g Pack', '500g Family Pack', 'Bulk Foodservice'],
-    storageInformation: 'Store chilled or in a cool, dry place away from direct sunlight.',
-    nutritionalInformation:
-      'Naturally rich in vitamin C, beta-carotene, and tropical fruit fibre. Verified lab panel published on commercial release.',
-    batchTraceability: 'Batch coded with packing date & source region.',
-    image: '/images/vitanature/products/fruit-products/mango-pcs-pack.webp',
-    imageAlt: 'Fresh Mango Pieces final packaging',
-    gallery: [
-      '/images/vitanature/products/fruit-products/mango-pcs-pack.webp',
-      '/images/vitanature/products/fruit-products/mango-pcs-1.webp',
-      '/images/vitanature/products/fruit-products/mango-pcs-2.webp',
-      '/images/vitanature/products/fruit-products/mango-pcs-3.webp',
-    ],
-    priceLkr: 1150,
-    currency: 'LKR',
-    marketAvailability: 'both',
-    publicationStatus: 'published',
-    regulatoryCategory: 'ordinary_food',
-    approvalStatus: 'approved',
-  },
-  {
-    id: 'vn-fresh-papaya-pieces',
-    name: 'Fresh Papaya Pieces',
-    slug: 'fresh-papaya-pieces',
-    categorySlug: 'fruit-products',
-    categoryName: 'Fruit-Based Products',
-    shortDescription:
-      'Vibrant ripe Sri Lankan papaya pieces packed fresh for wholesome everyday enjoyment.',
-    description:
-      'Farm-sourced Sri Lankan papaya cleanly prepared into ready-to-enjoy cubes. Naturally refreshing and ideal for breakfast platters, fruit salads, smoothies, and retail foodservice distribution.',
-    ingredients: '100% Selected Sri Lankan Papaya.',
-    productForm: 'Fresh Cut Fruit Pack',
-    netWeight: '250g',
-    packagingDetails: 'Sealed food-grade protective pouch / retail pack',
-    variants: ['150g Pack', '250g Pack', '500g Family Pack', 'Bulk Foodservice'],
-    storageInformation: 'Store chilled or in a cool, dry place away from direct sunlight.',
-    nutritionalInformation:
-      'Naturally contains vitamin A, vitamin C, and digestive fruit enzymes. Verified lab panel published on commercial release.',
-    batchTraceability: 'Batch coded with packing date & source region.',
-    image: '/images/vitanature/products/fruit-products/papaya-pcs-pack.webp',
-    imageAlt: 'Fresh Papaya Pieces final packaging',
-    gallery: [
-      '/images/vitanature/products/fruit-products/papaya-pcs-pack.webp',
-      '/images/vitanature/products/fruit-products/papaya-pcs-1.webp',
-      '/images/vitanature/products/fruit-products/papaya-pcs-2.webp',
-      '/images/vitanature/products/fruit-products/papaya-pcs-3.webp',
-    ],
-    priceLkr: 950,
-    currency: 'LKR',
-    marketAvailability: 'both',
-    publicationStatus: 'published',
-    regulatoryCategory: 'ordinary_food',
-    approvalStatus: 'approved',
-  },
-  {
-    id: 'vn-fresh-pineapple-pieces',
-    name: 'Fresh Pineapple Pieces',
-    slug: 'fresh-pineapple-pieces',
-    categorySlug: 'fruit-products',
-    categoryName: 'Fruit-Based Products',
-    shortDescription:
-      'Tangy-sweet Sri Lankan pineapple pieces cleanly cut and sealed for peak freshness.',
-    description:
-      'Sun-ripened Sri Lankan pineapples peeled, trimmed, and cut into golden chunks. Designed for immediate enjoyment, culinary garnishes, juices, desserts, and hospitality supply.',
-    ingredients: '100% Selected Sri Lankan Pineapple.',
-    productForm: 'Fresh Cut Fruit Pack',
-    netWeight: '250g',
-    packagingDetails: 'Sealed food-grade protective pouch / retail pack',
-    variants: ['150g Pack', '250g Pack', '500g Family Pack', 'Bulk Foodservice'],
-    storageInformation: 'Store chilled or in a cool, dry place away from direct sunlight.',
-    nutritionalInformation:
-      'Naturally rich in vitamin C, manganese, and bromelain. Verified lab panel published on commercial release.',
-    batchTraceability: 'Batch coded with packing date & source region.',
-    image: '/images/vitanature/products/fruit-products/pine-pcs-pack.webp',
-    imageAlt: 'Fresh Pineapple Pieces final packaging',
-    gallery: [
-      '/images/vitanature/products/fruit-products/pine-pcs-pack.webp',
-      '/images/vitanature/products/fruit-products/pine-pcs-1.webp',
-      '/images/vitanature/products/fruit-products/pine-pcs-2.webp',
-      '/images/vitanature/products/fruit-products/pine-pcs-3.webp',
-    ],
-    priceLkr: 1050,
-    currency: 'LKR',
-    marketAvailability: 'both',
-    publicationStatus: 'published',
-    regulatoryCategory: 'ordinary_food',
-    approvalStatus: 'approved',
-  },
-
-  // ── 2. Dehydrated & Dried Fruits (4 products, 16 images) ───────────────────
+  // ── 1. Dehydrated & Dried Fruits (4 products, 16 images) ───────────────────
   {
     id: 'vn-dried-banana',
     name: 'Dehydrated Banana Slices',
@@ -709,145 +531,7 @@ export const INITIAL_VITANATURE_PRODUCTS: VitaNatureProduct[] = [
     approvalStatus: 'approved',
   },
 
-  // ── 4. Natural & Organic Beverages (4 products, 16 images) ─────────────────
-  {
-    id: 'vn-banana-juice',
-    name: 'Natural Banana Juice',
-    slug: 'banana-juice',
-    categorySlug: 'beverages',
-    categoryName: 'Natural & Organic Beverages',
-    shortDescription:
-      'Creamy, smooth Sri Lankan banana beverage bottled fresh for convenient daily refreshment.',
-    description:
-      'Crafted from ripe Sri Lankan bananas for a naturally smooth and energising drink. Bottled under hygienic food-safety standards for retail supermarkets, cafes, and hospitality venues.',
-    ingredients: 'Sri Lankan Banana Pulp, Purified Water (final recipe pending lab sign-off).',
-    productForm: 'Bottled Beverage',
-    netWeight: '300ml',
-    packagingDetails: 'Tamper-evident recyclable glass/PET retail bottle',
-    variants: ['250ml Bottle', '300ml Bottle', '500ml Bottle', 'Case of 12'],
-    storageInformation: 'Store cool. Refrigerate after opening and consume promptly.',
-    nutritionalInformation:
-      'Full nutritional panel & shelf life published after verified laboratory testing.',
-    batchTraceability: 'Batch coded on cap/label with manufacturing date.',
-    image: '/images/vitanature/products/beverages/banana-juice-pack.webp',
-    imageAlt: 'Natural Banana Juice final bottle packaging',
-    gallery: [
-      '/images/vitanature/products/beverages/banana-juice-pack.webp',
-      '/images/vitanature/products/beverages/banana-juice-1.webp',
-      '/images/vitanature/products/beverages/banana-juice-2.webp',
-      '/images/vitanature/products/beverages/banana-juice-3.webp',
-    ],
-    priceLkr: 650,
-    currency: 'LKR',
-    marketAvailability: 'both',
-    publicationStatus: 'published',
-    regulatoryCategory: 'ordinary_food',
-    approvalStatus: 'approved',
-  },
-  {
-    id: 'vn-mango-juice',
-    name: 'Tropical Mango Juice',
-    slug: 'mango-juice',
-    categorySlug: 'beverages',
-    categoryName: 'Natural & Organic Beverages',
-    shortDescription:
-      'Rich, sun-ripened Sri Lankan mango juice packed in a sleek tamper-evident bottle.',
-    description:
-      'Bursting with the unmistakable aroma and sweetness of tropical Sri Lankan mangoes. Ideal served chilled at home, restaurants, resorts, and retail outlets.',
-    ingredients: 'Sri Lankan Mango Pulp, Purified Water (final recipe pending lab sign-off).',
-    productForm: 'Bottled Beverage',
-    netWeight: '300ml',
-    packagingDetails: 'Tamper-evident recyclable glass/PET retail bottle',
-    variants: ['250ml Bottle', '300ml Bottle', '500ml Bottle', 'Case of 12'],
-    storageInformation: 'Store cool. Refrigerate after opening and consume promptly.',
-    nutritionalInformation:
-      'Full nutritional panel & shelf life published after verified laboratory testing.',
-    batchTraceability: 'Batch coded on cap/label with manufacturing date.',
-    image: '/images/vitanature/products/beverages/mango-juice-pack.webp',
-    imageAlt: 'Tropical Mango Juice final bottle packaging',
-    gallery: [
-      '/images/vitanature/products/beverages/mango-juice-pack.webp',
-      '/images/vitanature/products/beverages/mango-juice-1.webp',
-      '/images/vitanature/products/beverages/mango-juice-2.webp',
-      '/images/vitanature/products/beverages/mango-juice-3.webp',
-    ],
-    priceLkr: 720,
-    currency: 'LKR',
-    marketAvailability: 'both',
-    publicationStatus: 'published',
-    regulatoryCategory: 'ordinary_food',
-    approvalStatus: 'approved',
-  },
-  {
-    id: 'vn-papaya-juice',
-    name: 'Fresh Papaya Juice',
-    slug: 'papaya-juice',
-    categorySlug: 'beverages',
-    categoryName: 'Natural & Organic Beverages',
-    shortDescription:
-      'Refreshing, vibrant Sri Lankan papaya juice crafted for light, wholesome hydration.',
-    description:
-      'Smoothly blended ripe Sri Lankan papaya juice delivering a gentle tropical sweetness and vibrant natural colour. Ready to drink chilled for retail and hospitality service.',
-    ingredients: 'Sri Lankan Papaya Pulp, Purified Water (final recipe pending lab sign-off).',
-    productForm: 'Bottled Beverage',
-    netWeight: '300ml',
-    packagingDetails: 'Tamper-evident recyclable glass/PET retail bottle',
-    variants: ['250ml Bottle', '300ml Bottle', '500ml Bottle', 'Case of 12'],
-    storageInformation: 'Store cool. Refrigerate after opening and consume promptly.',
-    nutritionalInformation:
-      'Full nutritional panel & shelf life published after verified laboratory testing.',
-    batchTraceability: 'Batch coded on cap/label with manufacturing date.',
-    image: '/images/vitanature/products/beverages/papaya-juice-pack.webp',
-    imageAlt: 'Fresh Papaya Juice final bottle packaging',
-    gallery: [
-      '/images/vitanature/products/beverages/papaya-juice-pack.webp',
-      '/images/vitanature/products/beverages/papaya-juice-1.webp',
-      '/images/vitanature/products/beverages/papaya-juice-2.webp',
-      '/images/vitanature/products/beverages/papaya-juice-3.webp',
-    ],
-    priceLkr: 680,
-    currency: 'LKR',
-    marketAvailability: 'both',
-    publicationStatus: 'published',
-    regulatoryCategory: 'ordinary_food',
-    approvalStatus: 'approved',
-  },
-  {
-    id: 'vn-pineapple-juice',
-    name: 'Natural Pineapple Juice',
-    slug: 'pineapple-juice',
-    categorySlug: 'beverages',
-    categoryName: 'Natural & Organic Beverages',
-    shortDescription:
-      'Crisp, tangy-sweet Sri Lankan pineapple juice bottled for refreshing tropical taste.',
-    description:
-      'Made from sun-ripened Sri Lankan pineapples for a bright, invigorating tropical drink. Perfect chilled on its own or as a base for mocktails and hospitality beverages.',
-    ingredients: 'Sri Lankan Pineapple Juice, Purified Water (final recipe pending lab sign-off).',
-    productForm: 'Bottled Beverage',
-    netWeight: '300ml',
-    packagingDetails: 'Tamper-evident recyclable glass/PET retail bottle',
-    variants: ['250ml Bottle', '300ml Bottle', '500ml Bottle', 'Case of 12'],
-    storageInformation: 'Store cool. Refrigerate after opening and consume promptly.',
-    nutritionalInformation:
-      'Full nutritional panel & shelf life published after verified laboratory testing.',
-    batchTraceability: 'Batch coded on cap/label with manufacturing date.',
-    image: '/images/vitanature/products/beverages/pine-juice-pack.webp',
-    imageAlt: 'Natural Pineapple Juice final bottle packaging',
-    gallery: [
-      '/images/vitanature/products/beverages/pine-juice-pack.webp',
-      '/images/vitanature/products/beverages/pine-juice-1.webp',
-      '/images/vitanature/products/beverages/pine-juice-2.webp',
-      '/images/vitanature/products/beverages/pine-juice-3.webp',
-    ],
-    priceLkr: 700,
-    currency: 'LKR',
-    marketAvailability: 'both',
-    publicationStatus: 'published',
-    regulatoryCategory: 'ordinary_food',
-    approvalStatus: 'approved',
-  },
-
-  // ── 5. Dried Leafy Vegetables & Green Nutrition (5 products, 18 images) ────
+  // ── 3. Dried Leafy Vegetables & Green Nutrition (5 products, 18 images) ────
   {
     id: 'vn-curry-leaf-powder',
     name: 'Curry Leaf (Karapincha) Powder',

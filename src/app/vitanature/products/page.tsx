@@ -13,7 +13,7 @@ import { CtaSection } from '@/components/cards/DomainCards';
 export const metadata: Metadata = {
   title: 'Product Categories | MCS VitaNature',
   description:
-    'Explore six proposed MCS VitaNature natural food and wellness categories: Fruit Products, Dried Fruits, Fruit Powders, Beverages, Green Nutrition, and Herbal Wellness.',
+    'Explore MCS VitaNature natural food and wellness categories: Dried Fruits, Fruit Powders, Green Nutrition, and Herbal Wellness.',
   alternates: { canonical: '/vitanature/products' },
 };
 

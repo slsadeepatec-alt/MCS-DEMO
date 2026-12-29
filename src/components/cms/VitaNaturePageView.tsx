@@ -6,7 +6,6 @@ import {
   CheckCircle2,
   Factory,
   Globe,
-  Info,
   Leaf,
   ShieldCheck,
   Sprout,
@@ -77,34 +76,9 @@ export function VitaNaturePageView() {
         </div>
       </section>
 
-      {/* Status Banner + About */}
+      {/* About */}
       <section className="bg-[#FFF8E8]/60 py-14 sm:py-16 border-b border-[#E9DDC7]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10">
-          <MotionReveal yOffset={14}>
-            <div
-              role="note"
-              aria-label="MCS VitaNature Division Status Notice"
-              className="rounded-2xl border border-[#E5B847]/60 bg-[#FFF8E8] p-5 sm:p-6 text-[#233126] shadow-xs"
-            >
-              <div className="flex items-start gap-3">
-                <Info className="mt-0.5 h-5 w-5 shrink-0 text-[#B45309]" aria-hidden="true" />
-                <div className="space-y-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="inline-flex items-center rounded-full bg-[#174D32] px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-white">
-                      {vita.statusBadgeText}
-                    </span>
-                    <span className="text-xs font-semibold text-[#174D32]">
-                      MCS Group Business Expansion Initiative
-                    </span>
-                  </div>
-                  <p className="text-sm leading-relaxed text-[#233126]/90">
-                    {vita.statusNotice}
-                  </p>
-                </div>
-              </div>
-            </div>
-          </MotionReveal>
-
           <div className="grid gap-10 lg:grid-cols-12 items-center">
             <MotionReveal effect="slide-left" className="lg:col-span-7 space-y-4">
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#2E7D32]">
@@ -155,13 +129,13 @@ export function VitaNaturePageView() {
         </div>
       </section>
 
-      {/* 6 Product Categories */}
+      {/* 4 Product Categories */}
       <section className="bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
-            eyebrow="Planned Product Portfolio"
-            title="Six Natural Food & Wellness Categories"
-            description="Value-added fruit, vegetable, beverage, and botanical product concepts designed for quality control and market readiness."
+            eyebrow="Product Portfolio"
+            title="Four Natural Food & Wellness Categories"
+            description="Value-added dehydrated fruit, fruit powder, green nutrition, and herbal wellness products crafted for quality control and market readiness."
           />
 
           <div className="mt-10 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
