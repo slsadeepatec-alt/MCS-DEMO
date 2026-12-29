@@ -28,7 +28,7 @@ export function FloatingActions() {
     digits ? `https://wa.me/${digits}?text=${encodeURIComponent(msg)}` : getWhatsAppUrl(msg);
 
   return (
-    <div className="fixed bottom-3.5 right-3.5 sm:bottom-5 sm:right-5 z-40 flex flex-col items-end gap-3">
+    <div className="fixed bottom-14 right-3 md:bottom-5 md:right-5 z-40 flex flex-col items-end gap-2.5 sm:gap-3">
       {menuOpen && (
         <div className="w-[calc(100vw-1.75rem)] max-w-72 rounded-2xl border border-slate-200 bg-white p-4 shadow-2xl">
           <div className="flex items-center justify-between border-b border-slate-100 pb-2.5">
@@ -102,9 +102,9 @@ export function FloatingActions() {
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             aria-label="Scroll to top"
-            className="flex h-12 w-12 items-center justify-center rounded-full border border-slate-200 bg-white text-[#142747] shadow-lg hover:bg-slate-50 transition-colors cursor-pointer"
+            className="flex h-10 w-10 md:h-12 md:w-12 items-center justify-center rounded-full border border-slate-200 bg-white text-[#142747] shadow-lg hover:bg-slate-50 transition-colors cursor-pointer"
           >
-            <ArrowUp className="h-5 w-5" aria-hidden="true" />
+            <ArrowUp className="h-4 w-4 md:h-5 md:w-5" aria-hidden="true" />
           </button>
         )}
 
@@ -113,9 +113,9 @@ export function FloatingActions() {
           onClick={() => setMenuOpen((prev) => !prev)}
           aria-expanded={menuOpen}
           aria-label="Open WhatsApp quick enquiry menu"
-          className="group inline-flex h-12 sm:h-13 items-center justify-center rounded-full bg-[#15803D] px-3.5 hover:px-5 focus-visible:px-5 text-sm font-semibold text-white shadow-xl hover:bg-[#166534] transition-all duration-300 cursor-pointer"
+          className="group inline-flex h-11 md:h-13 items-center justify-center rounded-full bg-[#15803D] px-3 md:px-3.5 hover:px-5 focus-visible:px-5 text-sm font-semibold text-white shadow-xl hover:bg-[#166534] transition-all duration-300 cursor-pointer"
         >
-          <WhatsAppIcon className="h-6 w-6 shrink-0" />
+          <WhatsAppIcon className="h-5 w-5 md:h-6 md:w-6 shrink-0" />
           <span
             className={`overflow-hidden whitespace-nowrap transition-all duration-300 ${
               menuOpen
