@@ -119,6 +119,27 @@ export interface QuotationLogEntry {
   status: 'new' | 'reviewed' | 'responded' | 'archived';
 }
 
+export interface DestinationTimelineOverride {
+  era: string;
+  date: string;
+  title: string;
+  description: string;
+}
+
+export interface DestinationGalleryOverride {
+  src: string;
+  caption: string;
+  credit?: string;
+}
+
+export interface DestinationAdminOverride {
+  bloggerUrl?: string;
+  bestSeason?: string;
+  accessibilityNotes?: string;
+  timeline?: DestinationTimelineOverride[];
+  gallery?: DestinationGalleryOverride[];
+}
+
 export interface CommerceConfig {
   popup: WelcomePopupConfig;
   coupons: CouponCode[];
@@ -126,5 +147,6 @@ export interface CommerceConfig {
   priceItems: EditablePriceItem[];
   portfolioProjects: EditablePortfolioProject[];
   quotationLogs: QuotationLogEntry[];
+  destinationOverrides?: Record<string, DestinationAdminOverride>;
   updatedAt: string;
 }

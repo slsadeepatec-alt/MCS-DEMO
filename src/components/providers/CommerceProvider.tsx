@@ -13,6 +13,7 @@ import type {
   CommerceConfig,
   CouponCode,
   CouponDivision,
+  DestinationAdminOverride,
   EditablePortfolioProject,
   EditablePriceItem,
   TravelPlaceRate,
@@ -33,7 +34,20 @@ interface CommerceContextValue {
   travelRates: TravelPlaceRate[];
   priceItems: EditablePriceItem[];
   portfolioProjects: EditablePortfolioProject[];
+  destinationOverrides: Record<string, DestinationAdminOverride>;
   refresh: () => Promise<void>;
+  updateConfig: (
+    updater: (
+      prev: Pick<
+        CommerceConfig,
+        'popup' | 'coupons' | 'travelRates' | 'priceItems' | 'portfolioProjects'
+      > & { destinationOverrides: Record<string, DestinationAdminOverride> }
+    ) => Pick<
+      CommerceConfig,
+      'popup' | 'coupons' | 'travelRates' | 'priceItems' | 'portfolioProjects'
+    > & { destinationOverrides: Record<string, DestinationAdminOverride> }
+  ) => void;
+  resetCommerceConfig: () => void;
   applyCoupon: (
     code: string,
     amountLkr: number,
@@ -45,17 +59,24 @@ interface CommerceContextValue {
 const STORAGE_KEY = 'mcs_preview_commerce_config_v1';
 const CommerceContext = createContext<CommerceContextValue | null>(null);
 
-export function CommerceProvider({ children }: { children: React.ReactNode }) {
-  const [config, setConfig] = useState<Pick<
-    CommerceConfig,
-    'popup' | 'coupons' | 'travelRates' | 'priceItems' | 'portfolioProjects'
-  >>({
+type StoredCommerceState = Pick<
+  CommerceConfig,
+  'popup' | 'coupons' | 'travelRates' | 'priceItems' | 'portfolioProjects'
+> & { destinationOverrides: Record<string, DestinationAdminOverride> };
+
+function getDefaultState(): StoredCommerceState {
+  return {
     popup: DEFAULT_COMMERCE_CONFIG.popup,
     coupons: DEFAULT_COMMERCE_CONFIG.coupons,
     travelRates: DEFAULT_COMMERCE_CONFIG.travelRates,
     priceItems: DEFAULT_COMMERCE_CONFIG.priceItems,
     portfolioProjects: DEFAULT_COMMERCE_CONFIG.portfolioProjects,
-  });
+    destinationOverrides: DEFAULT_COMMERCE_CONFIG.destinationOverrides ?? {},
+  };
+}
+
+export function CommerceProvider({ children }: { children: React.ReactNode }) {
+  const [config, setConfig] = useState<StoredCommerceState>(getDefaultState);
 
   const refresh = useCallback(async () => {
     try {
@@ -77,6 +98,10 @@ export function CommerceProvider({ children }: { children: React.ReactNode }) {
           portfolioProjects: Array.isArray(parsed.portfolioProjects)
             ? parsed.portfolioProjects
             : DEFAULT_COMMERCE_CONFIG.portfolioProjects,
+          destinationOverrides:
+            parsed.destinationOverrides && typeof parsed.destinationOverrides === 'object'
+              ? parsed.destinationOverrides
+              : {},
         });
       }
     } catch {
@@ -87,6 +112,31 @@ export function CommerceProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     refresh();
   }, [refresh]);
+
+  const updateConfig = useCallback(
+    (updater: (prev: StoredCommerceState) => StoredCommerceState) => {
+      setConfig((prev) => {
+        const next = updater(prev);
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+        } catch {
+          // Ignore quota errors
+        }
+        return next;
+      });
+    },
+    []
+  );
+
+  const resetCommerceConfig = useCallback(() => {
+    const fresh = getDefaultState();
+    setConfig(fresh);
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+    } catch {
+      // Ignore
+    }
+  }, []);
 
   const applyCoupon = useCallback(
     (code: string, amountLkr: number, division: CouponDivision): CouponValidationResult => {
@@ -164,10 +214,12 @@ export function CommerceProvider({ children }: { children: React.ReactNode }) {
     () => ({
       ...config,
       refresh,
+      updateConfig,
+      resetCommerceConfig,
       applyCoupon,
       getRateForDestination,
     }),
-    [config, refresh, applyCoupon, getRateForDestination]
+    [config, refresh, updateConfig, resetCommerceConfig, applyCoupon, getRateForDestination]
   );
 
   return (
@@ -179,12 +231,10 @@ export function useCommerce(): CommerceContextValue {
   const ctx = useContext(CommerceContext);
   if (!ctx) {
     return {
-      popup: DEFAULT_COMMERCE_CONFIG.popup,
-      coupons: DEFAULT_COMMERCE_CONFIG.coupons,
-      travelRates: DEFAULT_COMMERCE_CONFIG.travelRates,
-      priceItems: DEFAULT_COMMERCE_CONFIG.priceItems,
-      portfolioProjects: DEFAULT_COMMERCE_CONFIG.portfolioProjects,
+      ...getDefaultState(),
       refresh: async () => {},
+      updateConfig: () => {},
+      resetCommerceConfig: () => {},
       applyCoupon: (_code, amountLkr) => ({
         valid: false,
         discountAmountLkr: 0,

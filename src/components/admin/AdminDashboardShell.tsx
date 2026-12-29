@@ -41,6 +41,8 @@ import { PreviewGrowthPanel } from '@/components/admin/PreviewGrowthPanel';
 import { PreviewAuditLogsPanel } from '@/components/admin/PreviewAuditLogsPanel';
 import { PreviewDataToolsPanel } from '@/components/admin/PreviewDataToolsPanel';
 import { PreviewAdminUsersPanel } from '@/components/admin/PreviewAdminUsersPanel';
+import { PreviewEngineeringProjectsEditor } from '@/components/admin/PreviewEngineeringProjectsEditor';
+import { PreviewDestinationsEditor } from '@/components/admin/PreviewDestinationsEditor';
 import { useSiteCms } from '@/components/providers/SiteCmsProvider';
 import { Button } from '@/components/ui/Button';
 import { FormInput, SelectInput, TextareaField } from '@/components/ui/FormFields';
@@ -746,114 +748,9 @@ export function AdminDashboardShell() {
                 </div>
               )}
 
-              {activeTab === 'projects' && (
-                <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6">
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <h2 className="font-display text-lg font-bold text-[#142747]">
-                      Engineering Projects (Empty by Default)
-                    </h2>
-                    <Button
-                      variant="primary"
-                      size="sm"
-                      iconLeft={<Plus className="h-4 w-4" aria-hidden="true" />}
-                      onClick={() => {
-                        setProjects((prev) => [
-                          ...prev,
-                          {
-                            id: `demo-proj-${Date.now()}`,
-                            title: '[DEMO] Sample Test Project Record',
-                            category: 'Solar',
-                            location: 'Polgahawela (Demo)',
-                            description:
-                              'Temporary simulated project record created locally during UI testing.',
-                            images: ['/images/engineering/solar.jpg'],
-                            status: 'published',
-                            createdAt: new Date().toISOString(),
-                            isDemoRecord: true,
-                          },
-                        ]);
-                        showToast({
-                          variant: 'info',
-                          title: 'Local Demo Project Added',
-                          message: 'Simulated project added for UI table inspection only.',
-                        });
-                      }}
-                    >
-                      Simulate Add Demo Project
-                    </Button>
-                  </div>
-                  {projects.length === 0 ? (
-                    <EmptyState
-                      title="No Completed Projects Fabricated"
-                      description="Real projects are omitted to avoid fabricating company history. Use the button above to test adding a temporary local demo project."
-                    />
-                  ) : (
-                    <ul className="space-y-3">
-                      {projects.map((p) => (
-                        <li
-                          key={p.id}
-                          className="flex items-center justify-between rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm"
-                        >
-                          <div>
-                            <p className="font-bold text-[#142747]">{p.title}</p>
-                            <p className="text-xs text-[#667085]">{p.location}</p>
-                          </div>
-                          <button
-                            type="button"
-                            onClick={() =>
-                              setProjects((prev) => prev.filter((item) => item.id !== p.id))
-                            }
-                            className="text-xs font-semibold text-red-700 hover:underline cursor-pointer"
-                          >
-                            Remove
-                          </button>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-              )}
+              {activeTab === 'projects' && <PreviewEngineeringProjectsEditor />}
 
-              {activeTab === 'destinations' && (
-                <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6">
-                  <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                    <SearchField
-                      value={search}
-                      onChange={(v) => {
-                        setSearch(v);
-                        setPage(1);
-                      }}
-                      placeholder="Search destinations..."
-                      className="sm:w-80"
-                    />
-                  </div>
-                  <div className="overflow-x-auto">
-                    <table className="w-full text-left text-sm">
-                      <thead>
-                        <tr className="border-b border-slate-200 text-xs uppercase text-[#667085]">
-                          <th className="py-3 pr-4">Destination</th>
-                          <th className="py-3 px-4">Category</th>
-                          <th className="py-3 px-4">Region</th>
-                        </tr>
-                      </thead>
-                      <tbody className="divide-y divide-slate-100">
-                        {pagedDestinations.map((dest) => (
-                          <tr key={dest.id}>
-                            <td className="py-3 pr-4 font-semibold text-[#0F4C81]">{dest.name}</td>
-                            <td className="py-3 px-4 text-[#667085]">{dest.category}</td>
-                            <td className="py-3 px-4 text-[#667085]">{dest.region}</td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                  <Pagination
-                    page={page}
-                    totalPages={Math.ceil(filteredDestinations.length / pageSize)}
-                    onPageChange={setPage}
-                  />
-                </div>
-              )}
+              {activeTab === 'destinations' && <PreviewDestinationsEditor />}
 
               {activeTab === 'packages' && (
                 <div className="rounded-2xl border border-slate-200 bg-white p-6 space-y-4">

@@ -12,10 +12,12 @@ import {
   UserCheck,
 } from 'lucide-react';
 import {
+  TimelineEvent,
   getDestinationBloggerUrl,
   getDestinationTimeline,
 } from '@/data/destination-timelines';
 import { TRAVEL_JSON_META } from '@/lib/commerce/defaults';
+import { useCommerce } from '@/components/providers/CommerceProvider';
 
 interface DestinationHistoryTimelineProps {
   destinationId: string;
@@ -28,9 +30,27 @@ export function DestinationHistoryTimeline({
   destinationName,
   heroImage,
 }: DestinationHistoryTimelineProps) {
-  const events = getDestinationTimeline(destinationId);
-  const bloggerUrl = getDestinationBloggerUrl(destinationId);
-  const jsonMeta = TRAVEL_JSON_META[destinationId];
+  const { destinationOverrides } = useCommerce();
+  const override = destinationOverrides[destinationId];
+  const baseEvents = getDestinationTimeline(destinationId);
+  const events: TimelineEvent[] =
+    override?.timeline && override.timeline.length > 0
+      ? override.timeline.map((t) => ({
+          period: t.date || t.era,
+          status: t.era || 'Historical Milestone',
+          title: t.title,
+          description: t.description,
+        }))
+      : baseEvents;
+  const bloggerUrl = override?.bloggerUrl || getDestinationBloggerUrl(destinationId);
+  const baseMeta = TRAVEL_JSON_META[destinationId];
+  const jsonMeta = baseMeta || override?.bestSeason || override?.accessibilityNotes
+    ? {
+        bestSeason: override?.bestSeason || baseMeta?.bestSeason || 'Any time',
+        accessibilityNotes:
+          override?.accessibilityNotes || baseMeta?.accessibilityNotes || 'Comfortable access',
+      }
+    : undefined;
   const timelineRef = useRef<HTMLDivElement>(null);
 
   const { scrollYProgress } = useScroll({

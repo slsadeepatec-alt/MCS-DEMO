@@ -1,6 +1,7 @@
 'use client';
 
 import { getDestinationGallery } from '@/data/destination-galleries';
+import { useCommerce } from '@/components/providers/CommerceProvider';
 import { FullScreenPhotoGallery } from '@/components/ui/FullScreenPhotoGallery';
 
 export function DestinationPhotoGallery({
@@ -12,7 +13,18 @@ export function DestinationPhotoGallery({
   destinationName: string;
   fallbackImage?: string;
 }) {
-  const photos = getDestinationGallery(destinationId, fallbackImage, destinationName);
+  const { destinationOverrides } = useCommerce();
+  const overrideGallery = destinationOverrides[destinationId]?.gallery;
+  const photos =
+    overrideGallery && overrideGallery.length > 0
+      ? overrideGallery.map((g) => ({
+          src: g.src,
+          alt: g.caption || destinationName,
+          caption: g.caption || destinationName,
+          credit: g.credit || 'MCS Ceylon Travels',
+        }))
+      : getDestinationGallery(destinationId, fallbackImage, destinationName);
+
   return (
     <FullScreenPhotoGallery
       title={`${destinationName} Photo Gallery`}
