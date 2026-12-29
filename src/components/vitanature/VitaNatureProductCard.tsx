@@ -2,9 +2,11 @@
 
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { ArrowRight, Images, Leaf, Package } from 'lucide-react';
+import { ArrowRight, Images, Leaf, Package, Plus } from 'lucide-react';
 import { VitaNatureProduct } from '@/types';
 import { ImageWithFallback } from '@/components/ui/ImageWithFallback';
+import { useVitaNatureBasket } from '@/components/providers/VitaNatureBasketProvider';
+import { useToast } from '@/components/ui/ToastProvider';
 
 interface VitaNatureProductCardProps {
   product: VitaNatureProduct;
@@ -15,6 +17,8 @@ export function VitaNatureProductCard({
   product,
   index = 0,
 }: VitaNatureProductCardProps) {
+  const { addItem, openBasket } = useVitaNatureBasket();
+  const { showToast } = useToast();
   const uniqueImages = Array.from(
     new Set([product.image, ...(product.gallery ?? [])].filter(Boolean))
   );
@@ -107,13 +111,34 @@ export function VitaNatureProductCard({
               )}
             </div>
 
-            <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#2E7D32] px-3.5 py-2 text-xs font-bold text-white shadow-xs transition-all duration-300 group-hover:bg-[#174D32] group-hover:shadow-md">
-              <span>View Details</span>
-              <ArrowRight
-                className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5"
-                aria-hidden="true"
-              />
-            </span>
+            <div className="flex items-center gap-1.5 shrink-0">
+              <button
+                type="button"
+                aria-label={`Add ${product.name} to enquiry basket`}
+                title="Add to Enquiry Basket"
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  addItem(product, 1);
+                  showToast({
+                    variant: 'success',
+                    title: 'Added to Enquiry Basket',
+                    message: `${product.name} added — send all items in one WhatsApp quote.`,
+                  });
+                  openBasket();
+                }}
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#79A94B]/40 bg-[#F7F9F2] text-[#174D32] transition hover:bg-[#174D32] hover:text-white cursor-pointer"
+              >
+                <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+              </button>
+              <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#2E7D32] px-3.5 py-2 text-xs font-bold text-white shadow-xs transition-all duration-300 group-hover:bg-[#174D32] group-hover:shadow-md">
+                <span>View Details</span>
+                <ArrowRight
+                  className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
+              </span>
+            </div>
           </div>
         </div>
       </Link>

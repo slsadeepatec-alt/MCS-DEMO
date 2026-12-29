@@ -4,15 +4,19 @@ import '@fontsource-variable/plus-jakarta-sans';
 import './globals.css';
 import { PreviewBanner } from '@/components/layout/PreviewBanner';
 import { CookieNotice } from '@/components/layout/CookieNotice';
+import { MobileActionBar } from '@/components/layout/MobileActionBar';
 import { WelcomeOfferPopup } from '@/components/layout/WelcomeOfferPopup';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { FloatingActions } from '@/components/layout/FloatingActions';
 import { McsEngineeringPreloader } from '@/components/layout/McsEngineeringPreloader';
+import { GlobalSearchModal } from '@/components/ui/GlobalSearchModal';
+import { VitaNatureBasketDrawer } from '@/components/vitanature/VitaNatureBasketDrawer';
 import { ScrollRevealSections } from '@/components/ui/ScrollRevealSections';
 import { ToastProvider } from '@/components/ui/ToastProvider';
 import { SiteCmsProvider } from '@/components/providers/SiteCmsProvider';
 import { CommerceProvider } from '@/components/providers/CommerceProvider';
+import { VitaNatureBasketProvider } from '@/components/providers/VitaNatureBasketProvider';
 import { PreviewCatalogProvider } from '@/components/providers/PreviewCatalogProvider';
 
 export const metadata: Metadata = {
@@ -67,24 +71,29 @@ export default function RootLayout({
         <ToastProvider>
           <SiteCmsProvider>
             <CommerceProvider>
-              <PreviewCatalogProvider>
-                <McsEngineeringPreloader />
-                <a
-                  href="#main-content"
-                  className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-[#142747] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
-                >
-                  Skip to main content
-                </a>
-                <PreviewBanner />
-                <Header />
-                <main id="main-content" className="flex-1">
-                  <ScrollRevealSections>{children}</ScrollRevealSections>
-                </main>
-                <Footer />
-                <FloatingActions />
-                <WelcomeOfferPopup />
-                <CookieNotice />
-              </PreviewCatalogProvider>
+              <VitaNatureBasketProvider>
+                <PreviewCatalogProvider>
+                  <McsEngineeringPreloader />
+                  <a
+                    href="#main-content"
+                    className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-[#142747] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+                  >
+                    Skip to main content
+                  </a>
+                  <PreviewBanner />
+                  <Header />
+                  <main id="main-content" className="flex-1 pb-16 md:pb-0">
+                    <ScrollRevealSections>{children}</ScrollRevealSections>
+                  </main>
+                  <Footer />
+                  <FloatingActions />
+                  <MobileActionBar />
+                  <GlobalSearchModal />
+                  <VitaNatureBasketDrawer />
+                  <WelcomeOfferPopup />
+                  <CookieNotice />
+                </PreviewCatalogProvider>
+              </VitaNatureBasketProvider>
             </CommerceProvider>
           </SiteCmsProvider>
         </ToastProvider>
