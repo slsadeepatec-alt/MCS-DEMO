@@ -1,0 +1,11 @@
+{
+  "isDemoData": true,
+  "label": "DEMO STATISTICS — Sample figures for preview UI testing only",
+  "totalEnquiries": 4,
+  "engineeringEnquiries": 2,
+  "travelEnquiries": 2,
+  "publishedServices": 8,
+  "publishedProjects": 0,
+  "publishedPackages": 0,
+  "suggestedItineraries": 4
+}

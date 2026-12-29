@@ -1,0 +1,113 @@
+[
+  {
+    "id": "cat-fruit-products",
+    "name": "Fruit-Based Products",
+    "shortTitle": "Fruit Products",
+    "slug": "fruit-products",
+    "description": "Value-added Sri Lankan tropical fruit confectionery and snacks crafted from locally sourced mango, pineapple, banana, and papaya.",
+    "image": "/images/vitanature/categories/fruit-products.webp",
+    "imageAlt": "Fresh Sri Lankan tropical fruits including mango and pineapple",
+    "sampleItems": [
+      "Natural fruit toffees",
+      "Fruit sweets & confectionery",
+      "Mango-based products",
+      "Pineapple-based products",
+      "Banana-based products",
+      "Papaya-based products",
+      "Tropical fruit snacks",
+      "Value-added fruit confectionery"
+    ],
+    "regulatoryNote": "Product formulations, ingredients, and commercial availability are pending administrator approval prior to retail release."
+  },
+  {
+    "id": "cat-dried-fruits",
+    "name": "Dehydrated & Dried Fruits",
+    "shortTitle": "Dried Fruits",
+    "slug": "dried-fruits",
+    "description": "Convenient, shelf-stable dehydrated Sri Lankan tropical fruits preserving natural taste and vibrant colour.",
+    "image": "/images/vitanature/categories/dried-fruits.webp",
+    "imageAlt": "Dehydrated tropical mango and fruit slices",
+    "sampleItems": [
+      "Dried mango",
+      "Dried pineapple",
+      "Dried banana",
+      "Dried papaya",
+      "Mixed tropical dried fruits",
+      "Seasonal dehydrated fruit products"
+    ],
+    "regulatoryNote": "Net weights, ingredient declarations, and shelf-life details are added only after verified laboratory testing and packaging confirmation."
+  },
+  {
+    "id": "cat-fruit-powders",
+    "name": "Fruit Powders",
+    "shortTitle": "Fruit Powders",
+    "slug": "fruit-powders",
+    "description": "Fine tropical fruit powders designed for beverages, smoothies, bakery creations, culinary recipes, and food ingredient manufacturing.",
+    "image": "/images/vitanature/categories/fruit-powders.webp",
+    "imageAlt": "Colourful natural tropical fruit powders in ceramic bowls",
+    "potentialUses": [
+      "Natural beverages & smoothies",
+      "Bakery & confectionery products",
+      "Home & commercial food preparation",
+      "Industrial food ingredient manufacturing"
+    ],
+    "sampleItems": [
+      "Mango powder",
+      "Pineapple powder",
+      "Banana powder",
+      "Papaya powder",
+      "Other tropical fruit-based powders",
+      "Food & beverage ingredient blends"
+    ],
+    "regulatoryNote": "Only verified usage applications are listed; technical specification sheets are provided once production batches are confirmed."
+  },
+  {
+    "id": "cat-beverages",
+    "name": "Natural & Organic Beverages",
+    "shortTitle": "Natural Beverages",
+    "slug": "beverages",
+    "description": "Refreshing Sri Lankan tropical fruit juices, natural beverages, and fruit-based drink concentrates.",
+    "image": "/images/vitanature/categories/beverages.webp",
+    "imageAlt": "Fresh natural tropical fruit juices in glass",
+    "sampleItems": [
+      "Natural fruit juices",
+      "Tropical fruit beverages",
+      "Fruit-based drink concentrates",
+      "Other natural beverage formulations"
+    ],
+    "regulatoryNote": "The term organic is used strictly where valid certification and documented evidence exist. Nutritional values and shelf life are published only after verified product testing."
+  },
+  {
+    "id": "cat-green-nutrition",
+    "name": "Dried Leafy Vegetables & Green Nutrition",
+    "shortTitle": "Green Nutrition",
+    "slug": "green-nutrition",
+    "description": "Nutrient-rich dried Sri Lankan leafy vegetable powders including moringa, gotukola, and curry leaf ingredients.",
+    "image": "/images/vitanature/categories/green-nutrition.webp",
+    "imageAlt": "Fresh green moringa leaves and natural green powder",
+    "sampleItems": [
+      "Moringa leaf powder",
+      "Gotukola powder",
+      "Curry leaf powder",
+      "Dried leafy vegetable powders",
+      "Vegetable-based nutritional ingredients"
+    ],
+    "regulatoryNote": "Nutritional profiles are published solely from verified laboratory testing. These natural food ingredients do not claim to cure, prevent, or treat diseases."
+  },
+  {
+    "id": "cat-herbal-wellness",
+    "name": "Herbal & Natural Wellness",
+    "shortTitle": "Herbal Wellness",
+    "slug": "herbal-wellness",
+    "description": "Traditional Sri Lankan herbal powders and plant-based wellness ingredients prepared under strict regulatory review.",
+    "image": "/images/vitanature/categories/herbal-wellness.webp",
+    "imageAlt": "Traditional Sri Lankan botanical herbs and spices",
+    "sampleItems": [
+      "Selected traditional herbal powders",
+      "Sri Lankan herbal culinary & wellness ingredients",
+      "Plant-based wellness blends",
+      "Regulated herbal items (subject to formal approval)"
+    ],
+    "regulatoryNote": "Medicinal products are managed as a separate regulated category. No unapproved herbal item is presented as an authorised medicine or paired with unverified therapeutic claims."
+  }
+]

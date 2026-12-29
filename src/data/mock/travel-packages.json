@@ -1,0 +1,103 @@
+[
+  {
+    "id": "pkg-buddhist-pilgrimage",
+    "slug": "buddhist-pilgrimage-tour",
+    "packageName": "Sri Lankan Buddhist Pilgrimage Tour",
+    "category": "Buddhist Pilgrimage",
+    "route": "Anuradhapura → Mihintale → Dambulla → Kandy",
+    "destinations": [
+      "Anuradhapura",
+      "Mihintale",
+      "Dambulla",
+      "Kandy"
+    ],
+    "overview": "A serene sacred journey connecting Sri Lanka’s most venerated Buddhist shrines, thoughtfully paced for senior citizens and families.",
+    "highlights": [
+      "Sacred Jaya Sri Maha Bodhi & Ruwanwelisaya in Anuradhapura",
+      "Contemplative visit to Mihintale sacred hill",
+      "Historic Dambulla Cave Temple shrines",
+      "Temple of the Sacred Tooth Relic in Kandy"
+    ],
+    "image": "/images/travels/anuradhapura.jpg",
+    "imageAlt": "Sacred stupa in Anuradhapura on the Buddhist Pilgrimage route",
+    "duration": null,
+    "price": null,
+    "status": "suggested",
+    "seniorFriendly": true
+  },
+  {
+    "id": "pkg-hill-country",
+    "slug": "relaxing-hill-country-tour",
+    "packageName": "Relaxing Hill Country Tour",
+    "category": "Hill Country",
+    "route": "Kandy → Nuwara Eliya → Ella",
+    "destinations": [
+      "Kandy",
+      "Nuwara Eliya",
+      "Ella"
+    ],
+    "overview": "Cool mountain air, emerald Ceylon tea estates, lakeside strolls, and the iconic Nine Arch Bridge at an unhurried highland pace.",
+    "highlights": [
+      "Kandy cultural heritage & botanical gardens",
+      "Nuwara Eliya tea plantations & Gregory Lake",
+      "Scenic highland train route options",
+      "Nine Arch Bridge & valley vistas in Ella"
+    ],
+    "image": "/images/travels/ella.jpg",
+    "imageAlt": "Nine Arch Bridge in Ella on the Relaxing Hill Country route",
+    "duration": null,
+    "price": null,
+    "status": "suggested",
+    "seniorFriendly": true
+  },
+  {
+    "id": "pkg-beach-relaxation",
+    "slug": "beach-and-relaxation-tour",
+    "packageName": "Beach & Relaxation Tour",
+    "category": "Beach & Leisure",
+    "route": "Bentota → Galle → Mirissa",
+    "destinations": [
+      "Bentota",
+      "Galle",
+      "Mirissa"
+    ],
+    "overview": "A tranquil southern coastline itinerary combining golden resort beaches, historic Galle Fort ramparts, and Mirissa ocean sunsets.",
+    "highlights": [
+      "Calm beachfront relaxation in Bentota",
+      "UNESCO Galle Dutch Fort & lighthouse heritage",
+      "Scenic crescent bay views in Mirissa",
+      "Comfortable coastal pace for families & seniors"
+    ],
+    "image": "/images/travels/galle.jpg",
+    "imageAlt": "Galle Dutch Fort ramparts along the Southern Coast route",
+    "duration": null,
+    "price": null,
+    "status": "suggested",
+    "seniorFriendly": true
+  },
+  {
+    "id": "pkg-nature-wildlife",
+    "slug": "nature-and-wildlife-tour",
+    "packageName": "Nature & Wildlife Tour",
+    "category": "Wildlife & Nature",
+    "route": "Minneriya → Sigiriya → Habarana",
+    "destinations": [
+      "Minneriya",
+      "Sigiriya",
+      "Habarana"
+    ],
+    "overview": "Discover Sri Lanka’s wild elephant habitats and ancient Cultural Triangle landscapes with comfortable nature coordination.",
+    "highlights": [
+      "Wildlife safari at Minneriya National Park",
+      "Sigiriya Lion Rock & royal water gardens",
+      "Habarana countryside & village hospitality",
+      "Flexible private or family safari pacing"
+    ],
+    "image": "/images/travels/minneriya.jpg",
+    "imageAlt": "Wild elephants at Minneriya National Park",
+    "duration": null,
+    "price": null,
+    "status": "suggested",
+    "seniorFriendly": true
+  }
+]

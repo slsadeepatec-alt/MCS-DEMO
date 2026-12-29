@@ -1,0 +1,134 @@
+[
+  {
+    "id": "senior-citizen-tourism",
+    "slug": "senior-citizen-tourism",
+    "title": "Senior Citizen Tourism",
+    "shortDescription": "Comfortable, safe, and relaxed tours with flexible pacing, suitable stays, rest breaks, and attentive coordination.",
+    "features": [
+      "Relaxed travel schedules without rushing",
+      "Comfortable transport & rest stops",
+      "Assistance during sightseeing & temple visits"
+    ],
+    "image": "/images/travels/senior-tourism.jpg",
+    "imageAlt": "Senior couple relaxing on a Sri Lankan hill-country tea terrace",
+    "featuredForSeniors": true
+  },
+  {
+    "id": "domestic-tourism",
+    "slug": "domestic-tourism",
+    "title": "Domestic Tourism",
+    "shortDescription": "Well-organised Sri Lankan holidays, weekend escapes, pilgrimages, and family getaways across the island.",
+    "features": [
+      "Island-wide travel coordination",
+      "Family & community group options",
+      "Flexible weekend and extended trips"
+    ],
+    "image": "/images/travels/ella.jpg",
+    "imageAlt": "Nine Arch Bridge surrounded by lush green hills in Ella"
+  },
+  {
+    "id": "inbound-international",
+    "slug": "inbound-international-tourism",
+    "title": "Inbound International Tourism",
+    "shortDescription": "Welcoming overseas travellers to discover Sri Lanka’s heritage, wildlife, tea country, and coastline.",
+    "features": [
+      "Airport-to-hotel coordination",
+      "Curated multi-region Sri Lanka routes",
+      "Warm local hospitality & guidance"
+    ],
+    "image": "/images/travels/sigiriya.jpg",
+    "imageAlt": "Sigiriya Lion Rock Fortress rising above tropical forest"
+  },
+  {
+    "id": "buddhist-pilgrimage",
+    "slug": "buddhist-pilgrimage-tours",
+    "title": "Buddhist Religious & Pilgrimage Tours",
+    "shortDescription": "Respectful, serene journeys to Sri Lanka’s most revered sacred sites including Anuradhapura, Mihintale, Dambulla, Kelaniya, and Kandy.",
+    "features": [
+      "Sacred temple & stupa circuits",
+      "Senior-friendly unhurried pacing",
+      "Thoughtful guidance at religious sites"
+    ],
+    "image": "/images/travels/anuradhapura.jpg",
+    "imageAlt": "Ruwanwelisaya Stupa in the sacred city of Anuradhapura",
+    "featuredForSeniors": true
+  },
+  {
+    "id": "historical-cultural",
+    "slug": "historical-cultural-tours",
+    "title": "Historical & Cultural Tours",
+    "shortDescription": "Explore Sri Lanka’s ancient kingdoms, royal citadels, UNESCO heritage monuments, and living traditions.",
+    "features": [
+      "Sigiriya, Polonnaruwa & Dambulla",
+      "Kandyan arts & royal heritage",
+      "Authentic cultural storytelling"
+    ],
+    "image": "/images/travels/polonnaruwa.jpg",
+    "imageAlt": "Ancient carved stone heritage at Polonnaruwa, Sri Lanka"
+  },
+  {
+    "id": "wildlife-nature",
+    "slug": "wildlife-nature-tourism",
+    "title": "Wildlife & Nature Tourism",
+    "shortDescription": "Memorable national park safaris, elephant gatherings, birdlife, and natural biodiversity across Sri Lanka.",
+    "features": [
+      "Yala, Wilpattu, Udawalawe & Minneriya",
+      "Coordinated safari logistics",
+      "Nature-focused scenic exploration"
+    ],
+    "image": "/images/travels/minneriya.jpg",
+    "imageAlt": "Wild elephants gathering at Minneriya National Park"
+  },
+  {
+    "id": "hill-country-village",
+    "slug": "hill-country-village-experiences",
+    "title": "Hill Country & Village Experiences",
+    "shortDescription": "Misty tea plantations, waterfalls, cool highland retreats, scenic rail journeys, and authentic rural village visits.",
+    "features": [
+      "Ella, Nuwara Eliya, Haputale & Bandarawela",
+      "Traditional village & local food experiences",
+      "Tea estates & rural agriculture"
+    ],
+    "image": "/images/travels/nuwara-eliya.jpg",
+    "imageAlt": "Emerald tea plantations in the highlands of Nuwara Eliya"
+  },
+  {
+    "id": "beach-holidays",
+    "slug": "beach-holidays-leisure-travel",
+    "title": "Beach Holidays & Leisure Travel",
+    "shortDescription": "Unwind along Sri Lanka’s golden southern and eastern coastlines with calm resort stays and coastal heritage.",
+    "features": [
+      "Bentota, Galle, Mirissa, Unawatuna & Trincomalee",
+      "Relaxed coastal leisure itineraries",
+      "Family & senior-friendly beach stays"
+    ],
+    "image": "/images/travels/bentota.jpg",
+    "imageAlt": "Palm-fringed golden sands of Bentota Beach, Sri Lanka"
+  },
+  {
+    "id": "family-group-tours",
+    "slug": "family-group-tours",
+    "title": "Family & Group Tours",
+    "shortDescription": "Shared holiday experiences designed so multi-generational families, friends, and social groups travel effortlessly together.",
+    "features": [
+      "Balanced activities for all ages",
+      "Coordinated group transport",
+      "Comfortable shared accommodation planning"
+    ],
+    "image": "/images/travels/galle.jpg",
+    "imageAlt": "Galle Dutch Fort lighthouse and coastal ramparts"
+  },
+  {
+    "id": "customised-private",
+    "slug": "customised-private-travel-packages",
+    "title": "Customised Private Travel Packages",
+    "shortDescription": "Bespoke private itineraries built around your preferred dates, pace, destinations, and special travel requests.",
+    "features": [
+      "Personalised route design",
+      "Flexible travel dates & group sizes",
+      "Direct coordination via WhatsApp or email"
+    ],
+    "image": "/images/travels/mirissa.jpg",
+    "imageAlt": "Scenic crescent bay of Mirissa on Sri Lanka’s south coast"
+  }
+]

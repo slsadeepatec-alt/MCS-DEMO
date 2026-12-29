@@ -1,0 +1,24 @@
+'use client';
+
+import { getDestinationGallery } from '@/data/destination-galleries';
+import { FullScreenPhotoGallery } from '@/components/ui/FullScreenPhotoGallery';
+
+export function DestinationPhotoGallery({
+  destinationId,
+  destinationName,
+  fallbackImage,
+}: {
+  destinationId: string;
+  destinationName: string;
+  fallbackImage?: string;
+}) {
+  const photos = getDestinationGallery(destinationId, fallbackImage, destinationName);
+  return (
+    <FullScreenPhotoGallery
+      title={`${destinationName} Photo Gallery`}
+      subtitle="Verified open-licence photography. Tap any photo for fullscreen view or swipe left/right on mobile."
+      photos={photos}
+      theme="travels"
+    />
+  );
+}

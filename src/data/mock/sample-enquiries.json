@@ -1,0 +1,57 @@
+{
+  "isDemoData": true,
+  "contactEnquiries": [
+    {
+      "id": "demo-enq-1",
+      "fullName": "[DEMO] Kasun Perera",
+      "email": "kasun.demo@example.invalid",
+      "phone": "077 000 0001",
+      "businessDivision": "engineering",
+      "subject": "[DEMO] Commercial HVAC Ducting Quotation",
+      "message": "DEMO TEST RECORD: Sample enquiry for testing the Admin Dashboard table, search, and status change controls.",
+      "status": "new",
+      "createdAt": "2026-12-10T09:15:00.000Z"
+    },
+    {
+      "id": "demo-enq-2",
+      "fullName": "[DEMO] Nimali Fernando",
+      "email": "nimali.demo@example.invalid",
+      "phone": "071 000 0002",
+      "businessDivision": "engineering",
+      "subject": "[DEMO] Residential House Design & BOQ",
+      "message": "DEMO TEST RECORD: Sample civil engineering enquiry for interface testing.",
+      "status": "in_review",
+      "createdAt": "2026-12-12T14:30:00.000Z"
+    }
+  ],
+  "travelEnquiries": [
+    {
+      "id": "demo-trv-1",
+      "fullName": "[DEMO] Wijesekara Family",
+      "email": "family.demo@example.invalid",
+      "phone": "076 000 0003",
+      "travelCategory": "Senior Citizen Tourism",
+      "preferredDestination": "Anuradhapura – Mihintale – Dambulla – Kandy",
+      "preferredTravelDate": "2027-01-18",
+      "numberOfTravellers": 4,
+      "specialRequests": "Relaxed pacing with midday rest breaks",
+      "message": "DEMO TEST RECORD: Sample senior citizen pilgrimage enquiry for preview testing.",
+      "status": "new",
+      "createdAt": "2026-12-11T11:20:00.000Z"
+    },
+    {
+      "id": "demo-trv-2",
+      "fullName": "[DEMO] Elena & Mark (Inbound)",
+      "email": "inbound.demo@example.invalid",
+      "phone": "+44 7700 900000",
+      "travelCategory": "Inbound International Tourism",
+      "preferredDestination": "Kandy → Nuwara Eliya → Ella",
+      "preferredTravelDate": "2027-02-05",
+      "numberOfTravellers": 2,
+      "specialRequests": "Scenic hill country train leg",
+      "message": "DEMO TEST RECORD: Sample international visitor enquiry for interface testing.",
+      "status": "responded",
+      "createdAt": "2026-12-13T08:05:00.000Z"
+    }
+  ]
+}

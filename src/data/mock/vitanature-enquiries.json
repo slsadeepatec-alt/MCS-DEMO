@@ -1,0 +1,36 @@
+[
+  {
+    "id": "demo-vita-enq-1",
+    "fullName": "Nimali Perera (DEMO TESTER)",
+    "companyName": "Ceylon Gourmet Store [Sample]",
+    "email": "demo-domestic@preview.local",
+    "phone": "+94 70 000 0001",
+    "country": "Sri Lanka",
+    "marketType": "domestic",
+    "productCategory": "dried-fruits",
+    "productName": "Dried Mango",
+    "estimatedQuantity": "Sample / Retail Trial",
+    "enquiryType": "wholesale",
+    "message": "DEMO SAMPLE RECORD: Fictional domestic wholesale enquiry used strictly for testing Admin Dashboard table filters.",
+    "status": "new",
+    "createdAt": "2026-12-15T09:00:00.000Z",
+    "isDemoRecord": true
+  },
+  {
+    "id": "demo-vita-enq-2",
+    "fullName": "Daniel Weber (DEMO TESTER)",
+    "companyName": "Nordic Natural Imports [Sample]",
+    "email": "demo-export@preview.local",
+    "phone": "+49 000 000 0002",
+    "country": "Germany",
+    "marketType": "export",
+    "productCategory": "green-nutrition",
+    "productName": "Moringa Leaf Powder",
+    "estimatedQuantity": "Bulk Sample Enquiry",
+    "enquiryType": "export",
+    "message": "DEMO SAMPLE RECORD: Fictional international export enquiry used strictly for testing Admin Dashboard export filtering.",
+    "status": "in_review",
+    "createdAt": "2026-12-14T11:30:00.000Z",
+    "isDemoRecord": true
+  }
+]
