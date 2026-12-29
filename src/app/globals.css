@@ -14,10 +14,6 @@
   --color-travel-teal: #0d9488;
   --color-travel-green: #15803d;
   --color-travel-sand: #f7f1e5;
-  --color-vita-leaf: #2e7d32;
-  --color-vita-forest: #174d32;
-  --color-vita-cream: #fff8e8;
-  --color-vita-gold: #e5b847;
   --color-travel-sand-border: #e6d5b8;
 
   --color-vita-leaf: #2e7d32;
@@ -73,6 +69,30 @@ body {
   color: var(--color-dark-text);
   font-family: var(--font-sans);
   overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+::selection {
+  background-color: #142747;
+  color: #fff8e8;
+}
+
+:focus-visible {
+  outline: 2px solid #274a9b;
+  outline-offset: 2px;
 }
 
 /* GPU-composited Hero & Dropdown Entrance Animations */
