@@ -26,11 +26,13 @@ export function DestinationPhotoGallery({
       : getDestinationGallery(destinationId, fallbackImage, destinationName);
 
   return (
-    <FullScreenPhotoGallery
-      title={`${destinationName} Photo Gallery`}
-      subtitle="Verified open-licence photography. Tap any photo for fullscreen view or swipe left/right on mobile."
-      photos={photos}
-      theme="travels"
-    />
+    <div id="photo-gallery" className="scroll-mt-32">
+      <FullScreenPhotoGallery
+        title={`${destinationName} Photo Gallery`}
+        subtitle="Verified open-licence photography. Tap any photo for fullscreen view or swipe left/right on mobile."
+        photos={photos}
+        theme="travels"
+      />
+    </div>
   );
 }

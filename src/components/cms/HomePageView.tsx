@@ -24,6 +24,7 @@ import {
   type EngineeringPreviewIcon,
 } from '@/components/engineering/EngineeringPreviewCard';
 import { CustomCmsBlocks, useSiteCms } from '@/components/providers/SiteCmsProvider';
+import { CorporateStatsStrip } from '@/components/cms/CorporateStatsStrip';
 import { MCS_GROUP_CONTENT } from '@/data/group';
 import { ENGINEERING_SERVICES } from '@/data/engineering';
 import { DESTINATIONS } from '@/data/travels';
@@ -268,6 +269,8 @@ export function HomePageView() {
           </div>
         </div>
       </section>
+
+      <CorporateStatsStrip />
 
       {/* SECTION 1 – INTRODUCTION */}
       {sections.welcome && (

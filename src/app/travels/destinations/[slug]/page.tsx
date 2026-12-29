@@ -16,6 +16,7 @@ import { Button } from '@/components/ui/Button';
 import { ImageWithFallback } from '@/components/ui/ImageWithFallback';
 import { MotionReveal } from '@/components/ui/MotionReveal';
 import { DestinationHistoryTimeline } from '@/components/travels/DestinationHistoryTimeline';
+import { DestinationJumpBar } from '@/components/travels/DestinationJumpBar';
 import { DestinationPhotoGallery } from '@/components/travels/DestinationPhotoGallery';
 import { TravelCostCalculator } from '@/components/travels/TravelCostCalculator';
 import { DESTINATIONS, getDestinationBySlug } from '@/data/travels';
@@ -86,7 +87,12 @@ export default async function DestinationDetailPage({ params }: PageProps) {
         </div>
       </section>
 
-      <section className="bg-white py-14 sm:py-20">
+      <DestinationJumpBar
+        destinationName={dest.name}
+        enquireHref={`/contact?division=travels&destination=${encodeURIComponent(dest.name)}#enquiry-form`}
+      />
+
+      <section id="overview" className="scroll-mt-32 bg-white py-14 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-10 lg:grid-cols-12">
             <div className="lg:col-span-8 space-y-8">

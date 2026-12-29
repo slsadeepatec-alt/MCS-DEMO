@@ -16,6 +16,7 @@ import {
   MapPin,
   Menu,
   Phone,
+  Search,
   Wrench,
   X,
 } from 'lucide-react';
@@ -577,6 +578,18 @@ export function Header() {
 
           {/* Desktop / Mobile CTAs + Hamburger */}
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new CustomEvent('mcs:open-search'))}
+              aria-label="Search website (Ctrl + K)"
+              className="hidden md:inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50/90 px-3 py-1.5 text-xs font-semibold text-[#667085] transition hover:border-[#274A9B]/50 hover:bg-white hover:text-[#142747] cursor-pointer"
+            >
+              <Search className="h-3.5 w-3.5 text-[#274A9B]" aria-hidden="true" />
+              <span className="hidden xl:inline">Search</span>
+              <kbd className="hidden xl:inline rounded bg-white px-1.5 py-0.5 font-mono text-[10px] font-bold text-slate-500 border border-slate-200">
+                Ctrl K
+              </kbd>
+            </button>
             {cms.header.showCtaButton && (
               <>
                 <div className="hidden sm:block">

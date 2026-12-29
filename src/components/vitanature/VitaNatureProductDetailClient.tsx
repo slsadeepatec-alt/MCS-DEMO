@@ -45,6 +45,8 @@ export function VitaNatureProductDetailClient({
   const [activeImageIdx, setActiveImageIdx] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [enquiryOpen, setEnquiryOpen] = useState(false);
+  const [currencyView, setCurrencyView] = useState<'LKR' | 'USD'>('LKR');
+  const USD_RATE = 300;
   const [discountResult, setDiscountResult] = useState<{
     code: string | null;
     discountLkr: number;
@@ -281,7 +283,7 @@ export function VitaNatureProductDetailClient({
             </div>
 
             <div className="rounded-2xl border border-[#79A94B]/35 bg-gradient-to-br from-[#F7F9F2] to-[#FFFDF5] p-5 space-y-4">
-              <div className="flex flex-wrap items-end justify-between gap-3">
+              <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <p className="text-xs font-bold uppercase tracking-wider text-[#667085]">
                     {discountResult.code ? 'Discounted Price' : 'Unit Price'}
@@ -289,11 +291,15 @@ export function VitaNatureProductDetailClient({
                   {hasPrice ? (
                     <div className="mt-1 flex flex-wrap items-baseline gap-2.5">
                       <span className="font-display text-3xl font-extrabold text-[#142747]">
-                        {product.currency || 'LKR'} {finalPrice.toLocaleString()}
+                        {currencyView === 'USD'
+                          ? `USD ${(finalPrice / USD_RATE).toFixed(2)}`
+                          : `${product.currency || 'LKR'} ${finalPrice.toLocaleString()}`}
                       </span>
                       {discountResult.code && (
                         <span className="text-sm font-semibold text-[#667085] line-through">
-                          {product.currency || 'LKR'} {basePrice.toLocaleString()}
+                          {currencyView === 'USD'
+                            ? `USD ${(basePrice / USD_RATE).toFixed(2)}`
+                            : `${product.currency || 'LKR'} ${basePrice.toLocaleString()}`}
                         </span>
                       )}
                     </div>
@@ -305,15 +311,48 @@ export function VitaNatureProductDetailClient({
                   {product.netWeight && (
                     <p className="mt-0.5 text-xs font-medium text-[#667085]">
                       Per {product.netWeight}
+                      {currencyView === 'USD' ? ' · Indicative export rate (LKR 300/USD)' : ''}
                     </p>
                   )}
                 </div>
-                {discountResult.code && (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800">
-                    <Tag className="h-3.5 w-3.5" aria-hidden="true" />
-                    Saved LKR {discountResult.discountLkr.toLocaleString()}
-                  </span>
-                )}
+                <div className="flex flex-col items-end gap-2">
+                  {hasPrice && (
+                    <div
+                      className="inline-flex rounded-full border border-[#79A94B]/40 bg-white p-0.5 text-[11px] font-bold"
+                      role="group"
+                      aria-label="Currency toggle"
+                    >
+                      <button
+                        type="button"
+                        onClick={() => setCurrencyView('LKR')}
+                        className={`rounded-full px-2.5 py-1 transition cursor-pointer ${
+                          currencyView === 'LKR'
+                            ? 'bg-[#174D32] text-white'
+                            : 'text-[#667085] hover:text-[#142747]'
+                        }`}
+                      >
+                        LKR
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setCurrencyView('USD')}
+                        className={`rounded-full px-2.5 py-1 transition cursor-pointer ${
+                          currencyView === 'USD'
+                            ? 'bg-[#174D32] text-white'
+                            : 'text-[#667085] hover:text-[#142747]'
+                        }`}
+                      >
+                        USD
+                      </button>
+                    </div>
+                  )}
+                  {discountResult.code && (
+                    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800">
+                      <Tag className="h-3.5 w-3.5" aria-hidden="true" />
+                      Saved LKR {discountResult.discountLkr.toLocaleString()}
+                    </span>
+                  )}
+                </div>
               </div>
 
               {hasPrice && (
