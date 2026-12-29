@@ -1,32 +1,33 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
+import { motion, useInView, useReducedMotion } from 'framer-motion';
 import { Building2, Compass, Globe2, Leaf } from 'lucide-react';
 
 const STATS = [
   {
-    value: '3',
+    value: 3,
     label: 'Integrated Divisions',
     sublabel: 'Engineering · Travels · VitaNature',
     icon: Globe2,
     accent: 'text-[#274A9B] bg-[#274A9B]/10',
   },
   {
-    value: '8',
+    value: 8,
     label: 'Engineering Disciplines',
     sublabel: 'MEP, Civil, Solar & Maintenance',
     icon: Building2,
     accent: 'text-[#F15A24] bg-[#F15A24]/10',
   },
   {
-    value: '21',
+    value: 21,
     label: 'Curated Destinations',
     sublabel: 'Heritage, Wildlife & Senior Tours',
     icon: Compass,
     accent: 'text-[#0D9488] bg-[#0D9488]/10',
   },
   {
-    value: '24',
+    value: 24,
     label: 'Natural Food SKUs',
     sublabel: 'Domestic & Export Development',
     icon: Leaf,
@@ -34,9 +35,68 @@ const STATS = [
   },
 ] as const;
 
+function AnimatedStatNumber({
+  target,
+  active,
+  delayMs = 0,
+}: {
+  target: number;
+  active: boolean;
+  delayMs?: number;
+}) {
+  const reducedMotion = useReducedMotion();
+  const [display, setDisplay] = useState(target);
+
+  useEffect(() => {
+    if (reducedMotion) {
+      setDisplay(target);
+      return;
+    }
+
+    if (!active) {
+      setDisplay(0);
+      return;
+    }
+
+    let rafId = 0;
+    let timerId: ReturnType<typeof setTimeout> | undefined;
+    const duration = 900;
+
+    timerId = setTimeout(() => {
+      const start = performance.now();
+      const step = (now: number) => {
+        const elapsed = now - start;
+        const progress = Math.min(elapsed / duration, 1);
+        // Smooth ease-out cubic curve
+        const eased = 1 - Math.pow(1 - progress, 3);
+        setDisplay(Math.round(eased * target));
+        if (progress < 1) {
+          rafId = window.requestAnimationFrame(step);
+        } else {
+          setDisplay(target);
+        }
+      };
+      rafId = window.requestAnimationFrame(step);
+    }, delayMs);
+
+    return () => {
+      if (timerId) clearTimeout(timerId);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, [active, target, delayMs, reducedMotion]);
+
+  return (
+    <span className="tabular-nums">{display}</span>
+  );
+}
+
 export function CorporateStatsStrip() {
+  const stripRef = useRef<HTMLElement>(null);
+  const inView = useInView(stripRef, { once: false, amount: 0.25 });
+
   return (
     <section
+      ref={stripRef}
       aria-label="MCS Group at a glance"
       className="relative z-10 border-b border-slate-200 bg-white"
     >
@@ -47,12 +107,15 @@ export function CorporateStatsStrip() {
             return (
               <motion.div
                 key={stat.label}
-                initial={{ opacity: 0, y: 14 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
+                initial={{ opacity: 0, y: 18, scale: 0.97 }}
+                animate={
+                  inView
+                    ? { opacity: 1, y: 0, scale: 1 }
+                    : { opacity: 0, y: 18, scale: 0.97 }
+                }
                 transition={{
-                  duration: 0.4,
-                  delay: idx * 0.06,
+                  duration: 0.45,
+                  delay: idx * 0.07,
                   ease: [0.22, 1, 0.36, 1],
                 }}
                 className="flex items-start gap-3.5 rounded-2xl border border-slate-200/80 bg-[#F8FAFC] p-4 sm:p-5 transition hover:border-slate-300 hover:bg-white hover:shadow-sm"
@@ -64,7 +127,11 @@ export function CorporateStatsStrip() {
                 </span>
                 <div className="min-w-0">
                   <p className="font-display text-2xl sm:text-3xl font-extrabold leading-none text-[#142747]">
-                    {stat.value}
+                    <AnimatedStatNumber
+                      target={stat.value}
+                      active={inView}
+                      delayMs={idx * 90}
+                    />
                   </p>
                   <p className="mt-1 text-xs sm:text-sm font-bold text-[#19263A]">
                     {stat.label}
