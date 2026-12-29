@@ -22,6 +22,8 @@ import { ImageWithFallback } from '@/components/ui/ImageWithFallback';
 import { MotionReveal } from '@/components/ui/MotionReveal';
 import { CtaSection } from '@/components/cards/DomainCards';
 import { CustomCmsBlocks, useSiteCms } from '@/components/providers/SiteCmsProvider';
+import { FaqAccordion } from '@/components/ui/FaqAccordion';
+import { VITANATURE_FAQS } from '@/data/faqs';
 
 export function VitaNaturePageView() {
   const { cms } = useSiteCms();
@@ -327,6 +329,20 @@ export function VitaNaturePageView() {
               </div>
             </MotionReveal>
           </div>
+        </div>
+      </section>
+
+      {/* VitaNature FAQs */}
+      <section className="bg-white py-16 sm:py-20 border-t border-[#E9DDC7]">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-8">
+          <SectionHeading
+            eyebrow="Product & Order Help"
+            title="MCS VitaNature FAQs"
+            description="Answers about our natural product range, discount codes, storage guidance, and wholesale/export enquiries."
+          />
+          <MotionReveal yOffset={14}>
+            <FaqAccordion items={VITANATURE_FAQS} accent="green" />
+          </MotionReveal>
         </div>
       </section>
 

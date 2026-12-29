@@ -20,6 +20,8 @@ import { ImageWithFallback } from '@/components/ui/ImageWithFallback';
 import { MotionReveal } from '@/components/ui/MotionReveal';
 import { CtaSection, ServiceCard } from '@/components/cards/DomainCards';
 import { CustomCmsBlocks, useSiteCms } from '@/components/providers/SiteCmsProvider';
+import { FaqAccordion } from '@/components/ui/FaqAccordion';
+import { ENGINEERING_FAQS } from '@/data/faqs';
 import { ENGINEERING_SERVICES, MCS_ENGINEERING_PROFILE } from '@/data/engineering';
 import { WHATSAPP_MESSAGES } from '@/data/site-config';
 
@@ -268,6 +270,20 @@ export function EngineeringPageView() {
               </div>
             </MotionReveal>
           </div>
+        </div>
+      </section>
+
+      {/* Engineering FAQs */}
+      <section className="bg-[#F5F7FB] py-16 sm:py-20 border-t border-slate-200/80">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-8">
+          <SectionHeading
+            eyebrow="Common Questions"
+            title="MCS Engineering FAQs"
+            description="Quick answers about our MEP, civil construction, solar, quotation, and islandwide service process."
+          />
+          <MotionReveal yOffset={14}>
+            <FaqAccordion items={ENGINEERING_FAQS} accent="blue" />
+          </MotionReveal>
         </div>
       </section>
 

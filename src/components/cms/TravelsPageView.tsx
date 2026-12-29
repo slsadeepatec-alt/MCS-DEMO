@@ -22,6 +22,8 @@ import {
   PackageCard,
 } from '@/components/cards/DomainCards';
 import { CustomCmsBlocks, useSiteCms } from '@/components/providers/SiteCmsProvider';
+import { FaqAccordion } from '@/components/ui/FaqAccordion';
+import { TRAVELS_FAQS } from '@/data/faqs';
 import {
   DESTINATIONS,
   MCS_TRAVELS_PROFILE,
@@ -360,6 +362,20 @@ export function TravelsPageView() {
               </div>
             </MotionReveal>
           </div>
+        </div>
+      </section>
+
+      {/* Ceylon Travels FAQs */}
+      <section className="bg-[#F7F1E5]/65 py-16 sm:py-20 border-t border-[#E6D5B8]">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-8">
+          <SectionHeading
+            eyebrow="Travel Planning Help"
+            title="MCS Ceylon Travels FAQs"
+            description="Helpful answers on senior-friendly pacing, custom itineraries, cost estimates, and tour bookings."
+          />
+          <MotionReveal yOffset={14}>
+            <FaqAccordion items={TRAVELS_FAQS} accent="teal" />
+          </MotionReveal>
         </div>
       </section>
 

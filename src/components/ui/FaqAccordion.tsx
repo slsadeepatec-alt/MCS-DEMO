@@ -8,11 +8,35 @@ export interface FaqItem {
   answer: string;
 }
 
-export function FaqAccordion({ items }: { items: FaqItem[] }) {
+export function FaqAccordion({
+  items,
+  accent = 'blue',
+}: {
+  items: FaqItem[];
+  accent?: 'blue' | 'teal' | 'green';
+}) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const accentText =
+    accent === 'teal'
+      ? 'text-[#0D9488]'
+      : accent === 'green'
+        ? 'text-[#2E7D32]'
+        : 'text-[#274A9B]';
+  const borderClass =
+    accent === 'teal'
+      ? 'border-[#E6D5B8] divide-[#E6D5B8]/70'
+      : accent === 'green'
+        ? 'border-[#79A94B]/35 divide-[#E9DDC7]'
+        : 'border-slate-200 divide-slate-200';
+  const headingColor =
+    accent === 'teal'
+      ? 'text-[#0F4C81]'
+      : accent === 'green'
+        ? 'text-[#174D32]'
+        : 'text-[#142747]';
 
   return (
-    <div className="divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white">
+    <div className={`divide-y rounded-2xl border bg-white shadow-xs overflow-hidden ${borderClass}`}>
       {items.map((item, idx) => {
         const isOpen = openIndex === idx;
         return (
@@ -21,18 +45,18 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
               type="button"
               aria-expanded={isOpen}
               onClick={() => setOpenIndex(isOpen ? null : idx)}
-              className="flex w-full items-center justify-between gap-4 px-6 py-4 text-left font-display text-base font-semibold text-[#142747] hover:bg-slate-50 transition-colors"
+              className={`flex w-full items-center justify-between gap-4 px-5 sm:px-6 py-4 text-left font-display text-sm sm:text-base font-semibold hover:bg-slate-50/80 transition-colors cursor-pointer ${headingColor}`}
             >
               <span>{item.question}</span>
               <ChevronDown
-                className={`h-5 w-5 shrink-0 text-[#274A9B] transition-transform duration-200 ${
+                className={`h-5 w-5 shrink-0 transition-transform duration-200 ${accentText} ${
                   isOpen ? 'rotate-180' : ''
                 }`}
                 aria-hidden="true"
               />
             </button>
             {isOpen && (
-              <div className="px-6 pb-5 text-sm sm:text-base leading-relaxed text-[#667085]">
+              <div className="px-5 sm:px-6 pb-5 text-sm sm:text-base leading-relaxed text-[#667085]">
                 {item.answer}
               </div>
             )}
