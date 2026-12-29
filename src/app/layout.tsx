@@ -16,12 +16,35 @@ import { CommerceProvider } from '@/components/providers/CommerceProvider';
 import { PreviewCatalogProvider } from '@/components/providers/PreviewCatalogProvider';
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://slsadeepatec-alt.github.io'),
   title: {
-    default: 'MCS Group Sri Lanka – Frontend Preview Environment',
-    template: '%s | MCS Group Preview',
+    default: 'MCS Group Sri Lanka | Engineering, Ceylon Travels & VitaNature',
+    template: '%s | MCS Group Sri Lanka',
   },
   description:
-    'Private frontend-only preview environment for MCS Group Sri Lanka (MCS Engineering & MCS Ceylon Travels).',
+    'MCS Group – Sri Lanka operates MCS Engineering (MEP, civil construction, solar & maintenance), MCS Ceylon Travels (tourism & senior citizen tours), and MCS VitaNature (natural tropical foods & wellness).',
+  openGraph: {
+    type: 'website',
+    locale: 'en_LK',
+    siteName: 'MCS Group Sri Lanka',
+    title: 'MCS Group Sri Lanka | Building the Future. Discovering the World.',
+    description:
+      'Explore MCS Engineering, MCS Ceylon Travels, and MCS VitaNature — complete corporate showcase with interactive Admin Panel Demo.',
+    images: [
+      {
+        url: '/MCS-DEMO/images/hero/mcs-group-hero.jpg',
+        width: 1200,
+        height: 675,
+        alt: 'MCS Group Sri Lanka Corporate Showcase',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'MCS Group Sri Lanka | Engineering, Ceylon Travels & VitaNature',
+    description:
+      'Engineering & MEP contracting, Sri Lankan tourism & senior travel, and natural food products.',
+  },
   robots: {
     index: false,
     follow: false,

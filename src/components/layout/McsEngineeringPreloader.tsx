@@ -15,18 +15,16 @@ const RAY_ANGLES = [
 ] as const;
 
 const PILLARS = [
-  { label: 'Design', threshold: 15 },
-  { label: 'Construct', threshold: 38 },
-  { label: 'MEP Work', threshold: 62 },
-  { label: 'Maintain', threshold: 85 },
+  { label: 'Engineering', threshold: 20 },
+  { label: 'Ceylon Travels', threshold: 50 },
+  { label: 'VitaNature', threshold: 80 },
 ];
 
 const STAGES = [
-  { max: 25, text: 'Drafting architectural & building design models...' },
-  { max: 50, text: 'Staging construction schedules & structural specs...' },
-  { max: 78, text: 'Calibrating mechanical, electrical & plumbing (MEP)...' },
-  { max: 99, text: 'Verifying maintenance & quality assurance systems...' },
-  { max: 100, text: 'All engineering systems ready.' },
+  { max: 35, text: 'Loading MCS Engineering solutions...' },
+  { max: 68, text: 'Loading MCS Ceylon Travels experiences...' },
+  { max: 99, text: 'Loading MCS VitaNature collection...' },
+  { max: 100, text: 'Welcome to MCS Group.' },
 ];
 
 function getRayPoint(degrees: number, side: 'left' | 'right', radius?: number) {
@@ -72,8 +70,18 @@ export function McsEngineeringPreloader() {
   const [hidden, setHidden] = useState(false);
 
   useEffect(() => {
+    try {
+      if (window.sessionStorage.getItem('mcs_preloader_seen') === '1') {
+        setProgress(100);
+        setHidden(true);
+        return;
+      }
+    } catch {
+      // Continue normally when sessionStorage is unavailable
+    }
+
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const minimumDuration = reducedMotion ? 500 : 3000;
+    const minimumDuration = reducedMotion ? 250 : 850;
     const startTime = performance.now();
     let frameId = 0;
     let finished = false;
@@ -83,9 +91,14 @@ export function McsEngineeringPreloader() {
       if (finished) return;
       finished = true;
       setProgress(100);
+      try {
+        window.sessionStorage.setItem('mcs_preloader_seen', '1');
+      } catch {
+        // Ignore storage errors
+      }
       document.body.style.overflow = '';
       document.body.removeAttribute('aria-busy');
-      hideTimeout = setTimeout(() => setHidden(true), 450);
+      hideTimeout = setTimeout(() => setHidden(true), 280);
     };
 
     const handlePageLoad = () => {
@@ -137,19 +150,11 @@ export function McsEngineeringPreloader() {
       id="mcs-preloader"
       role="status"
       aria-live="polite"
-      aria-label="Loading MCS Engineering website"
+      aria-label="Loading MCS Group Sri Lanka website"
       aria-hidden={hidden}
       className={`mcs-preloader${hidden ? ' is-hidden' : ''}`}
     >
       <div className="mcs-loader-scan" aria-hidden="true" />
-      <div className="mcs-loader-corners" aria-hidden="true">
-        <span className="corner-mark top-right" />
-        <span className="corner-mark bottom-left" />
-        <span className="top-left">CAD-GRID // 01-A</span>
-        <span className="top-right">MEP-CORE // READY</span>
-        <span className="bottom-left">STD // ISO-ENG</span>
-        <span className="bottom-right">ELEV +00.00m</span>
-      </div>
 
       <div className="mcs-loader-content">
         <svg
@@ -199,9 +204,9 @@ export function McsEngineeringPreloader() {
           <LogoRays />
         </svg>
 
-        <h1 className="mcs-loader-title">Mcs Engineering</h1>
+        <div className="mcs-loader-title">MCS Group – Sri Lanka</div>
         <p className="mcs-loader-tagline">
-          Building Design, Construction, All The MEP Work and Maintenance Services
+          Building the Future. Discovering the World.
         </p>
         <div className="mcs-loader-accent" aria-hidden="true" />
 

@@ -303,7 +303,7 @@ export const DEFAULT_SITE_CMS: SiteCmsConfig = {
     enabled: false,
     badge: 'Update',
     message:
-      'Welcome to MCS Group Sri Lanka â€” Engineering, Ceylon Travels & VitaNature enquiries are open.',
+      'Welcome to MCS Group Sri Lanka — Engineering, Ceylon Travels & VitaNature enquiries are open.',
     linkLabel: 'Contact Us',
     linkHref: '/contact',
     theme: 'navy',
@@ -312,7 +312,7 @@ export const DEFAULT_SITE_CMS: SiteCmsConfig = {
     tagline: SITE_CONFIG.group.tagline,
     description:
       'MCS Group is a Sri Lankan business organisation delivering professional engineering, construction, tourism services, and proposed natural food innovation through MCS Engineering, MCS Ceylon Travels, and MCS VitaNature.',
-    copyrightText: 'Â© {year} MCS Group. All Rights Reserved.',
+    copyrightText: '© {year} MCS Group. All Rights Reserved.',
     showAdminLink: true,
     columnTitles: {
       quickLinks: 'Quick Links',
@@ -435,7 +435,7 @@ export const DEFAULT_SITE_CMS: SiteCmsConfig = {
       travelsEyebrow: 'MCS Ceylon Travels',
       travelsHeading: 'Discover Sri Lanka With Comfort & Care',
       travelsDescription:
-        'Curated heritage, pilgrimage, wildlife, highland, and coastal journeysâ€”guided with warmth and reliability.',
+        'Curated heritage, pilgrimage, wildlife, highland, and coastal journeys—guided with warmth and reliability.',
       seniorBadge: 'Signature Travel Focus',
       seniorHeadline: MCS_TRAVELS_PROFILE.seniorTourism.headline,
       seniorDescription: MCS_TRAVELS_PROFILE.seniorTourism.description,
@@ -443,7 +443,7 @@ export const DEFAULT_SITE_CMS: SiteCmsConfig = {
       ctaEyebrow: 'Partner With MCS Group',
       ctaTitle: 'Have an Engineering Project or Travel Plan in Mind?',
       ctaDescription:
-        'Connect directly with our Engineering, Travel, or VitaNature teamâ€”or chat with us on WhatsApp (+94 76 275 4503).',
+        'Connect directly with our Engineering, Travel, or VitaNature team—or chat with us on WhatsApp (+94 76 275 4503).',
     },
     about: {
       browserTitle: 'About MCS Group | MCS Group Sri Lanka',
@@ -518,7 +518,7 @@ export const DEFAULT_SITE_CMS: SiteCmsConfig = {
         'Send a travel enquiry or chat directly on WhatsApp (+94 76 275 4503) to start planning.',
     },
     vitanature: {
-      browserTitle: 'MCS VitaNature â€“ Natural Foods, Nutrition & Wellness',
+      browserTitle: 'MCS VitaNature – Natural Foods, Nutrition & Wellness',
       statusBadgeText: MCS_VITANATURE_PROFILE.statusBadgeText,
       statusNotice: MCS_VITANATURE_PROFILE.statusNotice,
       heroHeadline: MCS_VITANATURE_PROFILE.hero.headline,
