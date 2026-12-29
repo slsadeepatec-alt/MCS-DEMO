@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import {
   Bell,
   Calculator,
@@ -16,96 +16,43 @@ import {
   DemoCoupon,
   usePreviewCatalog,
 } from '@/components/providers/PreviewCatalogProvider';
+import { useCommerce } from '@/components/providers/CommerceProvider';
+import type { CouponCode } from '@/lib/commerce/types';
 import { Button } from '@/components/ui/Button';
 import { FormInput, SelectInput, TextareaField } from '@/components/ui/FormFields';
 import { useToast } from '@/components/ui/ToastProvider';
 
-const POPUP_KEY = 'mcs_preview_popup_cfg_v1';
-const PRICES_KEY = 'mcs_preview_division_prices_v1';
-
-interface PopupCfg {
-  enabled: boolean;
-  badge: string;
-  title: string;
-  message: string;
-  ctaLabel: string;
-  ctaHref: string;
-}
-
-interface DivisionPrice {
-  id: string;
-  division: 'engineering' | 'travels' | 'vitanature';
-  name: string;
-  unit: string;
-  priceLkr: number;
-}
-
-const DEFAULT_POPUP: PopupCfg = {
-  enabled: true,
-  badge: 'Welcome to MCS Group',
-  title: 'Special Seasonal Travel & VitaNature Offers',
-  message:
-    'Use code VITA12 for 12% off VitaNature natural foods, or MCS10 for 10% off selected MCS Ceylon Travels & Engineering enquiries.',
-  ctaLabel: 'Explore VitaNature Products',
-  ctaHref: '/vitanature/products',
-};
-
-const DEFAULT_PRICES: DivisionPrice[] = [
-  { id: 'ep-1', division: 'engineering', name: 'Residential Solar PV System (5 kW)', unit: 'Turnkey', priceLkr: 1450000 },
-  { id: 'ep-2', division: 'engineering', name: 'Commercial HVAC Servicing', unit: 'Per Zone', priceLkr: 18500 },
-  { id: 'ep-3', division: 'engineering', name: 'Plumbing & Waterproofing Audit', unit: 'Site Visit', priceLkr: 12500 },
-  { id: 'tp-1', division: 'travels', name: 'Buddhist Pilgrimage Tour (2 Days)', unit: 'Per Person', priceLkr: 42500 },
-  { id: 'tp-2', division: 'travels', name: 'Relaxing Hill Country Tour (3 Days)', unit: 'Per Person', priceLkr: 64500 },
-  { id: 'tp-3', division: 'travels', name: 'Nature & Wildlife Safari (2 Days)', unit: 'Per Person', priceLkr: 56000 },
-  { id: 'vp-1', division: 'vitanature', name: 'Dehydrated Tropical Mango', unit: '250g Pack', priceLkr: 1450 },
-  { id: 'vp-2', division: 'vitanature', name: 'Moringa Leaf Powder', unit: '200g Jar', priceLkr: 1650 },
-  { id: 'vp-3', division: 'vitanature', name: 'Tropical Mango Juice', unit: '300ml Bottle', priceLkr: 720 },
-];
-
 export function PreviewGrowthPanel() {
   const { showToast } = useToast();
   const { coupons, setCoupons } = usePreviewCatalog();
+  const { popup, priceItems, updateConfig } = useCommerce();
   const [subTab, setSubTab] = useState<'popup' | 'coupons' | 'prices' | 'logs'>('popup');
 
-  const [popup, setPopup] = useState<PopupCfg>(DEFAULT_POPUP);
-  const [prices, setPrices] = useState<DivisionPrice[]>(DEFAULT_PRICES);
   const [newCode, setNewCode] = useState('');
   const [newLabel, setNewLabel] = useState('');
   const [newType, setNewType] = useState<'percent' | 'fixed'>('percent');
   const [newVal, setNewVal] = useState('15');
   const [newMin, setNewMin] = useState('500');
 
-  useEffect(() => {
-    try {
-      const p = localStorage.getItem(POPUP_KEY);
-      if (p) setPopup({ ...DEFAULT_POPUP, ...JSON.parse(p) });
-      const pr = localStorage.getItem(PRICES_KEY);
-      if (pr) setPrices(JSON.parse(pr));
-    } catch {
-      // Ignore storage errors
-    }
-  }, []);
-
-  function savePopup() {
-    try {
-      localStorage.setItem(POPUP_KEY, JSON.stringify(popup));
-    } catch {
-      // Ignore
-    }
-    showToast({
-      variant: 'success',
-      title: 'Welcome Popup Saved (Demo)',
-      message: popup.enabled ? 'Popup config updated in local demo state.' : 'Popup disabled in demo state.',
-    });
-  }
-
-  function savePrices(next: DivisionPrice[]) {
-    setPrices(next);
-    try {
-      localStorage.setItem(PRICES_KEY, JSON.stringify(next));
-    } catch {
-      // Ignore
-    }
+  function syncCouponsEverywhere(nextDemoCoupons: DemoCoupon[]) {
+    setCoupons(nextDemoCoupons);
+    const mapped: CouponCode[] = nextDemoCoupons.map((c) => ({
+      id: c.id,
+      code: c.code,
+      label: c.label,
+      division: 'all',
+      discountType: c.discountType,
+      discountValue: c.discountValue,
+      currency: 'LKR',
+      minAmount: c.minAmount,
+      active: c.active,
+      expiryDate: '2027-12-31',
+      usageNote: c.label,
+    }));
+    updateConfig((prev) => ({
+      ...prev,
+      coupons: mapped,
+    }));
   }
 
   function addCoupon(e: React.FormEvent) {
@@ -121,10 +68,14 @@ export function PreviewGrowthPanel() {
       minAmount: Math.max(0, Number(newMin) || 0),
       active: true,
     };
-    setCoupons([item, ...coupons.filter((c) => c.code !== code)]);
+    syncCouponsEverywhere([item, ...coupons.filter((c) => c.code !== code)]);
     setNewCode('');
     setNewLabel('');
-    showToast({ variant: 'success', title: 'Coupon Created', message: `${code} is now live on product pages.` });
+    showToast({
+      variant: 'success',
+      title: 'Coupon Created & Synced',
+      message: `${code} is now live on VitaNature, Travels & Engineering pages.`,
+    });
   }
 
   const demoLogs = [
@@ -137,9 +88,9 @@ export function PreviewGrowthPanel() {
     <div className="space-y-6">
       <div className="flex flex-wrap gap-2">
         {[
-          { id: 'popup' as const, label: 'Welcome Popup', icon: Bell },
+          { id: 'popup' as const, label: 'Welcome Popup (Live)', icon: Bell },
           { id: 'coupons' as const, label: `Coupon Codes (${coupons.length})`, icon: Tag },
-          { id: 'prices' as const, label: 'Division Prices', icon: Coins },
+          { id: 'prices' as const, label: `Division Prices (${priceItems.length})`, icon: Coins },
           { id: 'logs' as const, label: 'Quotation Logs', icon: Calculator },
         ].map((t) => {
           const Icon = t.icon;
@@ -167,28 +118,85 @@ export function PreviewGrowthPanel() {
           <div className="lg:col-span-7 rounded-2xl border border-slate-200 bg-white p-6 space-y-4">
             <div className="flex items-center justify-between">
               <h3 className="font-display text-lg font-bold text-[#142747]">
-                Welcome / Offer Popup Editor (Demo)
+                Welcome / Offer Popup Editor (Live Synced)
               </h3>
               <label className="inline-flex items-center gap-2 text-xs font-bold text-[#174D32]">
                 <input
                   type="checkbox"
                   checked={popup.enabled}
-                  onChange={(e) => setPopup({ ...popup, enabled: e.target.checked })}
+                  onChange={(e) =>
+                    updateConfig((prev) => ({
+                      ...prev,
+                      popup: { ...prev.popup, enabled: e.target.checked },
+                    }))
+                  }
                   className="h-4 w-4 accent-[#2E7D32]"
                 />
                 Enabled
               </label>
             </div>
-            <FormInput id="pp-badge" label="Top Badge" value={popup.badge} onChange={(e) => setPopup({ ...popup, badge: e.target.value })} />
-            <FormInput id="pp-title" label="Headline" value={popup.title} onChange={(e) => setPopup({ ...popup, title: e.target.value })} />
-            <TextareaField id="pp-msg" label="Offer Message" rows={3} value={popup.message} onChange={(e) => setPopup({ ...popup, message: e.target.value })} />
+            <FormInput
+              id="pp-badge"
+              label="Top Badge"
+              value={popup.badge}
+              onChange={(e) =>
+                updateConfig((prev) => ({
+                  ...prev,
+                  popup: { ...prev.popup, badge: e.target.value },
+                }))
+              }
+            />
+            <FormInput
+              id="pp-title"
+              label="Headline"
+              value={popup.title}
+              onChange={(e) =>
+                updateConfig((prev) => ({
+                  ...prev,
+                  popup: { ...prev.popup, title: e.target.value },
+                }))
+              }
+            />
+            <TextareaField
+              id="pp-msg"
+              label="Offer Message"
+              rows={3}
+              value={popup.message}
+              onChange={(e) =>
+                updateConfig((prev) => ({
+                  ...prev,
+                  popup: { ...prev.popup, message: e.target.value },
+                }))
+              }
+            />
             <div className="grid gap-3 sm:grid-cols-2">
-              <FormInput id="pp-cta" label="Button Label" value={popup.ctaLabel} onChange={(e) => setPopup({ ...popup, ctaLabel: e.target.value })} />
-              <FormInput id="pp-href" label="Button Link" value={popup.ctaHref} onChange={(e) => setPopup({ ...popup, ctaHref: e.target.value })} />
+              <FormInput
+                id="pp-cta"
+                label="Button Label"
+                value={popup.ctaLabel}
+                onChange={(e) =>
+                  updateConfig((prev) => ({
+                    ...prev,
+                    popup: { ...prev.popup, ctaLabel: e.target.value },
+                  }))
+                }
+              />
+              <FormInput
+                id="pp-href"
+                label="Button Link"
+                value={popup.ctaHref}
+                onChange={(e) =>
+                  updateConfig((prev) => ({
+                    ...prev,
+                    popup: { ...prev.popup, ctaHref: e.target.value },
+                  }))
+                }
+              />
             </div>
-            <Button variant="primary" size="sm" onClick={savePopup}>
-              Save Popup Config (Demo)
-            </Button>
+            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800">
+              <Check className="h-3.5 w-3.5" aria-hidden="true" />
+              Auto-saved live to site Welcome Popup
+            </span>
           </div>
 
           <div className="lg:col-span-5 rounded-2xl border border-slate-200 bg-slate-100 p-6 flex flex-col justify-center">
@@ -216,7 +224,7 @@ export function PreviewGrowthPanel() {
       {subTab === 'coupons' && (
         <div className="rounded-2xl border border-slate-200 bg-white p-6 space-y-5">
           <h3 className="font-display text-lg font-bold text-[#142747]">
-            Manage Discount &amp; Promo Codes
+            Manage Discount &amp; Promo Codes (Live Across All 3 Divisions)
           </h3>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {coupons.map((c) => (
@@ -231,7 +239,11 @@ export function PreviewGrowthPanel() {
                 <div className="flex flex-col items-end gap-1.5">
                   <button
                     type="button"
-                    onClick={() => setCoupons(coupons.map((x) => (x.id === c.id ? { ...x, active: !x.active } : x)))}
+                    onClick={() =>
+                      syncCouponsEverywhere(
+                        coupons.map((x) => (x.id === c.id ? { ...x, active: !x.active } : x))
+                      )
+                    }
                     className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold cursor-pointer ${
                       c.active ? 'bg-[#2E7D32] text-white' : 'bg-slate-200 text-slate-700'
                     }`}
@@ -240,7 +252,7 @@ export function PreviewGrowthPanel() {
                   </button>
                   <button
                     type="button"
-                    onClick={() => setCoupons(coupons.filter((x) => x.id !== c.id))}
+                    onClick={() => syncCouponsEverywhere(coupons.filter((x) => x.id !== c.id))}
                     className="text-red-600 p-1 hover:bg-red-50 rounded cursor-pointer"
                     aria-label={`Delete ${c.code}`}
                   >
@@ -280,11 +292,11 @@ export function PreviewGrowthPanel() {
         <div className="rounded-2xl border border-slate-200 bg-white p-6 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="font-display text-lg font-bold text-[#142747]">
-              Editable Division Price List (Engineering, Travels &amp; VitaNature)
+              Editable Division Price List (Live Synced)
             </h3>
             <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800">
               <Check className="h-3.5 w-3.5" aria-hidden="true" />
-              Auto-saved locally
+              Auto-saved live
             </span>
           </div>
           <div className="overflow-x-auto">
@@ -298,13 +310,13 @@ export function PreviewGrowthPanel() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
-                {prices.map((item) => (
+                {priceItems.map((item) => (
                   <tr key={item.id}>
                     <td className="py-3 pr-4 capitalize text-xs font-bold text-[#274A9B]">
                       {item.division}
                     </td>
                     <td className="py-3 px-4 font-semibold text-[#142747]">{item.name}</td>
-                    <td className="py-3 px-4 text-xs text-[#667085]">{item.unit}</td>
+                    <td className="py-3 px-4 text-xs text-[#667085]">{item.unitLabel}</td>
                     <td className="py-3 pl-4">
                       <input
                         type="number"
@@ -312,7 +324,12 @@ export function PreviewGrowthPanel() {
                         value={item.priceLkr}
                         onChange={(e) => {
                           const v = Math.max(0, Number(e.target.value) || 0);
-                          savePrices(prices.map((p) => (p.id === item.id ? { ...p, priceLkr: v } : p)));
+                          updateConfig((prev) => ({
+                            ...prev,
+                            priceItems: prev.priceItems.map((p) =>
+                              p.id === item.id ? { ...p, priceLkr: v } : p
+                            ),
+                          }));
                         }}
                         className="w-36 rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm font-bold text-[#142747] focus:border-[#2E7D32] focus:outline-none"
                       />
