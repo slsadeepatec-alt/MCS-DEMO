@@ -3,7 +3,9 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import {
   ArrowRight,
+  BookOpen,
   CheckCircle2,
+  ExternalLink,
   Heart,
   MapPin,
   Sparkles,
@@ -13,8 +15,16 @@ import { Breadcrumb } from '@/components/ui/Breadcrumb';
 import { Button } from '@/components/ui/Button';
 import { ImageWithFallback } from '@/components/ui/ImageWithFallback';
 import { MotionReveal } from '@/components/ui/MotionReveal';
+import { DestinationHistoryTimeline } from '@/components/travels/DestinationHistoryTimeline';
+import { DestinationPhotoGallery } from '@/components/travels/DestinationPhotoGallery';
+import { TravelCostCalculator } from '@/components/travels/TravelCostCalculator';
 import { DESTINATIONS, getDestinationBySlug } from '@/data/travels';
-import { getWhatsAppUrl } from '@/data/site-config';
+import { getDestinationBloggerUrl } from '@/data/destination-timelines';
+import {
+  SITE_CONFIG,
+  getSecondaryWhatsAppUrl,
+  getWhatsAppUrl,
+} from '@/data/site-config';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -185,8 +195,30 @@ export default async function DestinationDetailPage({ params }: PageProps) {
                       className="w-full"
                       iconLeft={<WhatsAppIcon className="h-4 w-4" />}
                     >
-                      WhatsApp Travel Team
+                      WhatsApp ({SITE_CONFIG.group.whatsappDisplay})
                     </Button>
+                    <Button
+                      href={getSecondaryWhatsAppUrl(
+                        `Hello MCS Ceylon Travels, I would like to enquire about visiting ${dest.name}.`
+                      )}
+                      external
+                      variant="whatsapp"
+                      size="md"
+                      className="w-full bg-[#15803D]/90 hover:bg-[#15803D] text-white"
+                      iconLeft={<WhatsAppIcon className="h-4 w-4" />}
+                    >
+                      WhatsApp ({SITE_CONFIG.group.secondaryWhatsappDisplay})
+                    </Button>
+                    <a
+                      href={getDestinationBloggerUrl(dest.id)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex w-full items-center justify-center gap-2 rounded-xl border border-white/35 bg-white/12 px-4 py-2.5 text-sm font-bold text-white backdrop-blur transition hover:bg-white/25"
+                    >
+                      <BookOpen className="h-4 w-4 text-teal-200" aria-hidden="true" />
+                      <span>Read in Blogger</span>
+                      <ExternalLink className="h-3.5 w-3.5 opacity-80" aria-hidden="true" />
+                    </a>
                   </div>
                 </div>
 
@@ -213,6 +245,25 @@ export default async function DestinationDetailPage({ params }: PageProps) {
                 </div>
               </MotionReveal>
             </aside>
+          </div>
+
+          <div className="mt-12 w-full space-y-10">
+            <DestinationPhotoGallery
+              destinationId={dest.id}
+              destinationName={dest.name}
+              fallbackImage={dest.image}
+            />
+
+            <DestinationHistoryTimeline
+              destinationId={dest.id}
+              destinationName={dest.name}
+              heroImage={dest.image}
+            />
+
+            <TravelCostCalculator
+              destinationId={dest.id}
+              destinationName={dest.name}
+            />
           </div>
         </div>
       </section>

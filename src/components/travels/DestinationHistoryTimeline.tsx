@@ -18,6 +18,7 @@ import {
 } from '@/data/destination-timelines';
 import { TRAVEL_JSON_META } from '@/lib/commerce/defaults';
 import { useCommerce } from '@/components/providers/CommerceProvider';
+import { withBasePath } from '@/lib/base-path';
 
 interface DestinationHistoryTimelineProps {
   destinationId: string;
@@ -79,7 +80,7 @@ export function DestinationHistoryTimeline({
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-15"
         style={{
-          backgroundImage: `url(${heroImage})`,
+          backgroundImage: `url(${withBasePath(heroImage)})`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
         }}

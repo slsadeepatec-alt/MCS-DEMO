@@ -11,6 +11,7 @@ import {
   X,
 } from 'lucide-react';
 import type { GalleryPhoto } from '@/data/destination-galleries';
+import { withBasePath } from '@/lib/base-path';
 
 interface FullScreenPhotoGalleryProps {
   title?: string;
@@ -146,7 +147,7 @@ export function FullScreenPhotoGallery({
               <div className="relative aspect-4/3 w-full overflow-hidden bg-slate-900">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={photo.src}
+                  src={withBasePath(photo.src)}
                   alt={photo.alt}
                   loading="lazy"
                   referrerPolicy="no-referrer"
@@ -248,7 +249,7 @@ export function FullScreenPhotoGallery({
               <AnimatePresence mode="wait">
                 <motion.img
                   key={activePhoto.src}
-                  src={activePhoto.src}
+                  src={withBasePath(activePhoto.src)}
                   alt={activePhoto.alt}
                   initial={{ opacity: 0, scale: 0.96, x: 20 }}
                   animate={{ opacity: 1, scale: 1, x: 0 }}
@@ -292,7 +293,7 @@ export function FullScreenPhotoGallery({
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                      src={p.src}
+                      src={withBasePath(p.src)}
                       alt={p.alt}
                       referrerPolicy="no-referrer"
                       className="h-full w-full object-cover"
