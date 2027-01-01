@@ -308,7 +308,7 @@ export function Header() {
         }`}
       >
         {/* Main Sticky Navigation */}
-        <div className="mx-auto flex h-12 sm:h-20 max-w-7xl items-center justify-between gap-2 px-3 sm:px-6 lg:px-8">
+        <div className="mx-auto flex h-12 sm:h-20 max-w-7xl items-center justify-between gap-2 px-3 sm:px-5 lg:px-6">
           <Link
             href="/"
             aria-label="MCS Group Home"
@@ -318,7 +318,7 @@ export function Header() {
           </Link>
 
           {/* Desktop Nav */}
-          <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-0.5 xl:gap-1">
+          <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-0.5 min-w-0">
             {topLeftLinks.map((navLink) => {
               const colors = getAccentClasses(navLink.accent);
               const active = isActive(navLink.href);
@@ -326,7 +326,7 @@ export function Header() {
                 <Link
                   key={navLink.id}
                   href={navLink.href}
-                  className={`relative isolate whitespace-nowrap rounded-lg px-2.5 xl:px-3 py-2 text-[13px] xl:text-sm font-semibold transition-colors ${
+                  className={`relative isolate whitespace-nowrap rounded-lg px-2 xl:px-2.5 py-2 text-[13px] font-semibold transition-colors ${
                     active ? colors.activeText : `text-[#19263A] hover:bg-slate-100 ${colors.hoverText}`
                   }`}
                 >
@@ -367,7 +367,7 @@ export function Header() {
                   }
                   setDropdownOpen((prev) => !prev);
                 }}
-                className={`relative isolate whitespace-nowrap inline-flex items-center gap-1 rounded-lg px-2.5 xl:px-3 py-2 text-[13px] xl:text-sm font-semibold transition-colors cursor-pointer ${
+                className={`relative isolate whitespace-nowrap inline-flex items-center gap-1 rounded-lg px-2 xl:px-2.5 py-2 text-[13px] font-semibold transition-colors cursor-pointer ${
                   isActive('/engineering') || isActive('/travels') || isActive('/vitanature')
                     ? 'text-[#274A9B]'
                     : 'text-[#19263A] hover:bg-slate-100 hover:text-[#274A9B]'
@@ -515,7 +515,7 @@ export function Header() {
                 <Link
                   key={navLink.id}
                   href={navLink.href}
-                  className={`relative isolate hidden xl:inline-block whitespace-nowrap rounded-lg px-2.5 xl:px-3 py-2 text-sm font-semibold transition-colors ${
+                  className={`relative isolate hidden xl:inline-block whitespace-nowrap rounded-lg px-2 py-2 text-[13px] font-semibold transition-colors ${
                     active ? colors.activeText : `text-[#19263A] hover:bg-slate-100 ${colors.hoverText}`
                   }`}
                 >
@@ -556,7 +556,7 @@ export function Header() {
                   }
                   setServicesOpen((prev) => !prev);
                 }}
-                className={`whitespace-nowrap inline-flex items-center gap-1 rounded-lg px-2.5 xl:px-3 py-2 text-[13px] xl:text-sm font-semibold transition-colors cursor-pointer ${
+                className={`whitespace-nowrap inline-flex items-center gap-1 rounded-lg px-2 xl:px-2.5 py-2 text-[13px] font-semibold transition-colors cursor-pointer ${
                   isActive('/engineering/services') || isActive('/travels/services')
                     ? 'bg-[#274A9B]/10 text-[#274A9B]'
                     : 'text-[#19263A] hover:bg-slate-100 hover:text-[#274A9B]'
@@ -616,7 +616,7 @@ export function Header() {
                 <Link
                   key={navLink.id}
                   href={navLink.href}
-                  className={`relative isolate whitespace-nowrap rounded-lg px-2.5 xl:px-3 py-2 text-[13px] xl:text-sm font-semibold transition-colors ${
+                  className={`relative isolate whitespace-nowrap rounded-lg px-2 xl:px-2.5 py-2 text-[13px] font-semibold transition-colors ${
                     active ? colors.activeText : `text-[#19263A] hover:bg-slate-100 ${colors.hoverText}`
                   }`}
                 >
@@ -639,23 +639,29 @@ export function Header() {
           </nav>
 
           {/* Desktop / Mobile CTAs + Hamburger */}
-          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={() => window.dispatchEvent(new CustomEvent('mcs:open-search'))}
               aria-label="Search website (Ctrl + K)"
-              className="hidden md:inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50/90 px-3 py-1.5 text-xs font-semibold text-[#667085] transition hover:border-[#274A9B]/50 hover:bg-white hover:text-[#142747] cursor-pointer"
+              title="Search (Ctrl + K)"
+              className="hidden md:inline-flex items-center justify-center gap-1.5 rounded-full border border-slate-200 bg-slate-50/90 px-2.5 py-2 text-xs font-semibold text-[#667085] transition hover:border-[#274A9B]/50 hover:bg-white hover:text-[#142747] cursor-pointer"
             >
-              <Search className="h-3.5 w-3.5 text-[#274A9B]" aria-hidden="true" />
-              <span className="hidden xl:inline">Search</span>
-              <kbd className="hidden xl:inline rounded bg-white px-1.5 py-0.5 font-mono text-[10px] font-bold text-slate-500 border border-slate-200">
+              <Search className="h-3.5 w-3.5 text-[#274A9B] shrink-0" aria-hidden="true" />
+              <span className="hidden 2xl:inline">Search</span>
+              <kbd className="hidden 2xl:inline rounded bg-white px-1.5 py-0.5 font-mono text-[10px] font-bold text-slate-500 border border-slate-200">
                 Ctrl K
               </kbd>
             </button>
             {cms.header.showCtaButton && (
               <>
                 <div className="hidden sm:block">
-                  <Button href={cms.header.ctaHref} variant="accent" size="sm">
+                  <Button
+                    href={cms.header.ctaHref}
+                    variant="accent"
+                    size="sm"
+                    className="whitespace-nowrap !px-3.5"
+                  >
                     {cms.header.ctaLabel}
                   </Button>
                 </div>
