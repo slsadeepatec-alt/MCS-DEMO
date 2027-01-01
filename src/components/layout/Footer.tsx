@@ -84,6 +84,22 @@ export function Footer() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link
+                  href="/dg-engineering"
+                  className="font-medium text-sky-300 hover:text-white transition-colors"
+                >
+                  D&amp;G Engineering (HVAC)
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/artha-academy"
+                  className="font-medium text-red-300 hover:text-white transition-colors"
+                >
+                  Artha Academy
+                </Link>
+              </li>
             </ul>
           </div>
 

@@ -14,7 +14,7 @@ export const SITE_CONFIG = {
     legalLabel: 'MCS Group – Sri Lanka',
     tagline: 'Building the Future. Discovering the World.',
     description:
-      'A diversified Sri Lankan business organisation uniting MCS Engineering (MEP & civil construction), MCS Ceylon Travels (Sri Lankan & senior tourism), and MCS VitaNature (proposed natural food & wellness products).',
+      'A diversified Sri Lankan business organisation uniting MCS Engineering (MEP & civil construction), D&G Engineering (specialist HVAC solutions), MCS Ceylon Travels (Sri Lankan & senior tourism), MCS VitaNature (proposed natural food & wellness products), and Artha Academy (education & technical training).',
     whatsappNumber: '+94762754503',
     whatsappDisplay: '076 275 4503',
     secondaryWhatsappNumber: '+94774026850',
@@ -55,6 +55,26 @@ export const SITE_CONFIG = {
     websiteStatus: 'Domain to be confirmed',
     proposedDomainNote: 'www.mcsceylontravels.lk (domain to be confirmed)',
   },
+  dgEngineering: {
+    name: 'D&G Engineering',
+    parentLabel: 'A Member of MCS Group',
+    tagline: 'ENGINEERING COMFORT. DELIVERING QUALITY.',
+    specialty: 'HVAC DESIGN | INSTALLATION | TESTING & COMMISSIONING',
+    address: '108/B, Colombo Road, Polgahawela, Sri Lanka.',
+    whatsappNumber: '+94762754503',
+    whatsappDisplay: '076 275 4503',
+    email: 'mcs.imv.engineering@gmail.com',
+  },
+  arthaAcademy: {
+    name: 'Artha Academy',
+    parentLabel: 'An Education & Technical Training Initiative of MCS Group of Companies',
+    tagline: 'Empowering Knowledge. Building Skills. Creating Futures.',
+    logoPath: '/images/brand/artha-academy-logo.jpg',
+    phoneDisplay: '076 767 0510',
+    phoneHref: 'tel:+94767670510',
+    whatsappNumber: '+94767670510',
+    whatsappDisplay: '076 767 0510',
+  },
   /**
    * Official social media URLs — leave empty until confirmed by MCS Group management.
    * Unconfigured profiles are automatically omitted from public display.
@@ -90,4 +110,8 @@ export const WHATSAPP_MESSAGES = {
     'Hello MCS Ceylon Travels, I would like to enquire about Senior Citizen Tourism packages.',
   vitanature:
     'Hello MCS Group / MCS VitaNature, I would like to enquire about your natural food & wellness division.',
+  dgEngineering:
+    'Hello D&G Engineering, I would like to enquire about your HVAC design, installation, testing & commissioning services.',
+  arthaAcademy:
+    'Hello Artha Academy, I would like to enquire about Mathematics classes or Technical Certificate courses.',
 } as const;

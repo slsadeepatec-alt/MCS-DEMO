@@ -7,12 +7,16 @@ import {
   ArrowRight,
   Building2,
   FolderKanban,
+  GraduationCap,
   Leaf,
   MapPin,
   Search,
+  Wind,
   X,
 } from 'lucide-react';
 import { ENGINEERING_SERVICES } from '@/data/engineering';
+import { DG_ENGINEERING_PROFILE } from '@/data/dg-engineering';
+import { ARTHA_ACADEMY_PROFILE } from '@/data/artha-academy';
 import { DEFAULT_COMMERCE_CONFIG } from '@/lib/commerce/defaults';
 import { DESTINATIONS } from '@/data/travels';
 import {
@@ -25,7 +29,7 @@ interface SearchEntry {
   id: string;
   title: string;
   subtitle: string;
-  group: 'Engineering' | 'Projects' | 'Travels' | 'VitaNature';
+  group: 'Engineering' | 'Projects' | 'Travels' | 'VitaNature' | 'D&G HVAC' | 'Academy';
   href: string;
   image?: string;
 }
@@ -71,6 +75,38 @@ const ALL_ENTRIES: SearchEntry[] = [
     href: `/vitanature/products/${p.slug}`,
     image: p.image,
   })),
+  {
+    id: 'dg-overview',
+    title: 'D&G Engineering',
+    subtitle: 'HVAC Design, Installation, Testing & Commissioning',
+    group: 'D&G HVAC' as const,
+    href: '/dg-engineering',
+    image: DG_ENGINEERING_PROFILE.heroImage,
+  },
+  ...DG_ENGINEERING_PROFILE.coreServices.map((s) => ({
+    id: `dg-${s.id}`,
+    title: s.title,
+    subtitle: 'D&G Engineering · HVAC',
+    group: 'D&G HVAC' as const,
+    href: '/dg-engineering#core-services',
+    image: s.image,
+  })),
+  {
+    id: 'artha-overview',
+    title: 'Artha Academy',
+    subtitle: 'Mathematics (Grades 6–11) & Technical Certificate Courses',
+    group: 'Academy' as const,
+    href: '/artha-academy',
+    image: ARTHA_ACADEMY_PROFILE.logoPath,
+  },
+  ...ARTHA_ACADEMY_PROFILE.technicalCourses.map((c) => ({
+    id: `artha-${c.id}`,
+    title: c.title,
+    subtitle: 'Artha Academy · Certificate Course',
+    group: 'Academy' as const,
+    href: '/artha-academy#programs',
+    image: ARTHA_ACADEMY_PROFILE.logoPath,
+  })),
 ];
 
 const GROUP_ICONS = {
@@ -78,6 +114,8 @@ const GROUP_ICONS = {
   Projects: FolderKanban,
   Travels: MapPin,
   VitaNature: Leaf,
+  'D&G HVAC': Wind,
+  Academy: GraduationCap,
 } as const;
 
 export function GlobalSearchModal() {
@@ -193,7 +231,7 @@ export function GlobalSearchModal() {
 
             {/* Group chips */}
             <div className="flex flex-wrap gap-1.5 border-b border-slate-100 bg-slate-50/70 px-5 py-2.5">
-              {(['All', 'Engineering', 'Projects', 'Travels', 'VitaNature'] as const).map(
+              {(['All', 'Engineering', 'D&G HVAC', 'Academy', 'Projects', 'Travels', 'VitaNature'] as const).map(
                 (g) => (
                   <button
                     key={g}

@@ -1,8 +1,11 @@
-﻿import { SITE_CONFIG } from '@/data/site-config';
+import { z } from 'zod';
+import { SITE_CONFIG } from '@/data/site-config';
 import { MCS_GROUP_CONTENT } from '@/data/group';
 import { MCS_ENGINEERING_PROFILE, RETAIL_PRODUCT_CATEGORIES } from '@/data/engineering';
 import { MCS_TRAVELS_PROFILE } from '@/data/travels';
 import { MCS_VITANATURE_PROFILE } from '@/data/vitanature';
+import { ARTHA_ACADEMY_PROFILE } from '@/data/artha-academy';
+import { DG_ENGINEERING_PROFILE } from '@/data/dg-engineering';
 
 export type CmsPageKey =
   | 'home'
@@ -260,6 +263,60 @@ export interface SiteCmsConfig {
       mapHeading: string;
     };
   };
+  arthaAcademy: {
+    enabled: boolean;
+    brandName: string;
+    parentLabel: string;
+    underLabel: string;
+    tagline: string;
+    contactSubtitle: string;
+    phoneDisplay: string;
+    phoneHref: string;
+    whatsappNumber: string;
+    address: string;
+    logoPath: string;
+    heroImage: string;
+    aboutParagraphs: string[];
+    mission: string;
+    vision: string;
+    commitmentParagraphs: string[];
+    mathSubtitle: string;
+    mathObjective: string;
+    mathGrades: Array<{ id: string; label: string; shortLabel: string; level: string }>;
+    mathTeachingApproach: string[];
+    technicalCourses: Array<{
+      id: string;
+      title: string;
+      shortTitle: string;
+      description: string;
+      trainingAreas: string[];
+      image: string;
+    }>;
+  };
+  dgEngineering: {
+    enabled: boolean;
+    brandName: string;
+    parentLabel: string;
+    specialtyLine: string;
+    tagline: string;
+    address: string;
+    whatsappNumber: string;
+    whatsappDisplay: string;
+    email: string;
+    heroImage: string;
+    overviewParagraphs: string[];
+    mission: string;
+    vision: string;
+    targetProjects: string[];
+    whyChoose: string[];
+    coreServices: Array<{
+      id: string;
+      title: string;
+      description: string;
+      items: string[];
+      image: string;
+    }>;
+  };
   customBlocks: CmsCustomBlock[];
 }
 
@@ -267,6 +324,7 @@ export const BUILT_IN_MEDIA_ASSETS: Array<{ label: string; url: string; group: s
   { label: 'MCS Group Hero', url: '/images/hero/mcs-group-hero.jpg', group: 'Brand & Hero' },
   { label: 'Engineering Division Banner', url: '/images/divisions/engineering-division.jpg', group: 'Engineering' },
   { label: 'Engineering Logo', url: '/images/brand/mcs-engineering-logo.jpg', group: 'Brand & Hero' },
+  { label: 'Artha Academy Logo', url: '/images/brand/artha-academy-logo.jpg', group: 'Brand & Hero' },
   { label: 'Plumbing & Sanitary', url: '/images/engineering/plumbing.jpg', group: 'Engineering' },
   { label: 'HVAC Systems', url: '/images/engineering/hvac.jpg', group: 'Engineering' },
   { label: 'Electrical Systems', url: '/images/engineering/electrical.jpg', group: 'Engineering' },
@@ -569,8 +627,417 @@ export const DEFAULT_SITE_CMS: SiteCmsConfig = {
       mapHeading: SITE_CONFIG.engineering.address,
     },
   },
+  arthaAcademy: {
+    enabled: true,
+    brandName: ARTHA_ACADEMY_PROFILE.brandName,
+    parentLabel: ARTHA_ACADEMY_PROFILE.parentLabel,
+    underLabel: ARTHA_ACADEMY_PROFILE.underLabel,
+    tagline: ARTHA_ACADEMY_PROFILE.tagline,
+    contactSubtitle: ARTHA_ACADEMY_PROFILE.contactSubtitle,
+    phoneDisplay: ARTHA_ACADEMY_PROFILE.contact.phoneDisplay,
+    phoneHref: ARTHA_ACADEMY_PROFILE.contact.phoneHref,
+    whatsappNumber: ARTHA_ACADEMY_PROFILE.contact.whatsappNumber,
+    address: ARTHA_ACADEMY_PROFILE.contact.address,
+    logoPath: ARTHA_ACADEMY_PROFILE.logoPath,
+    heroImage: ARTHA_ACADEMY_PROFILE.heroImage,
+    aboutParagraphs: [...ARTHA_ACADEMY_PROFILE.about.paragraphs],
+    mission: ARTHA_ACADEMY_PROFILE.mission,
+    vision: ARTHA_ACADEMY_PROFILE.vision,
+    commitmentParagraphs: [...ARTHA_ACADEMY_PROFILE.commitment.paragraphs],
+    mathSubtitle: ARTHA_ACADEMY_PROFILE.mathClasses.subtitle,
+    mathObjective: ARTHA_ACADEMY_PROFILE.mathClasses.objective,
+    mathGrades: ARTHA_ACADEMY_PROFILE.mathClasses.grades.map((g) => ({ ...g })),
+    mathTeachingApproach: [...ARTHA_ACADEMY_PROFILE.mathClasses.teachingApproach],
+    technicalCourses: ARTHA_ACADEMY_PROFILE.technicalCourses.map((c) => ({
+      id: c.id,
+      title: c.title,
+      shortTitle: c.shortTitle,
+      description: c.description,
+      trainingAreas: [...c.trainingAreas],
+      image: c.image,
+    })),
+  },
+  dgEngineering: {
+    enabled: true,
+    brandName: DG_ENGINEERING_PROFILE.brandName,
+    parentLabel: DG_ENGINEERING_PROFILE.parentLabel,
+    specialtyLine: DG_ENGINEERING_PROFILE.specialtyLine,
+    tagline: DG_ENGINEERING_PROFILE.tagline,
+    address: DG_ENGINEERING_PROFILE.contact.address,
+    whatsappNumber: DG_ENGINEERING_PROFILE.contact.whatsappNumber,
+    whatsappDisplay: DG_ENGINEERING_PROFILE.contact.whatsappDisplay,
+    email: DG_ENGINEERING_PROFILE.contact.email,
+    heroImage: DG_ENGINEERING_PROFILE.heroImage,
+    overviewParagraphs: [...DG_ENGINEERING_PROFILE.overview.paragraphs],
+    mission: DG_ENGINEERING_PROFILE.mission,
+    vision: DG_ENGINEERING_PROFILE.vision,
+    targetProjects: [...DG_ENGINEERING_PROFILE.targetProjects],
+    whyChoose: [...DG_ENGINEERING_PROFILE.whyChoose],
+    coreServices: DG_ENGINEERING_PROFILE.coreServices.map((s) => ({
+      id: s.id,
+      title: s.title,
+      description: s.description,
+      items: [...s.items],
+      image: s.image,
+    })),
+  },
   customBlocks: [],
 };
+
+const safeHrefSchema = z
+  .string()
+  .trim()
+  .min(1)
+  .max(400)
+  .refine(
+    (v) => v.startsWith('/') || v.startsWith('#') || v.startsWith('https://') || v.startsWith('http://'),
+    'Link must start with /, #, http://, or https://'
+  );
+
+const safeImageSchema = z
+  .string()
+  .trim()
+  .min(1)
+  .max(600)
+  .refine(
+    (v) => v.startsWith('/') || v.startsWith('https://'),
+    'Image must be a site path (/images/...) or https:// URL'
+  );
+
+const navLinkSchema = z.object({
+  id: z.string().trim().min(1).max(60),
+  label: z.string().trim().min(1).max(60),
+  href: safeHrefSchema,
+  accent: z.enum(['blue', 'teal', 'green', 'orange']).optional(),
+  visible: z.boolean().optional(),
+});
+
+const footerLinkSchema = z.object({
+  id: z.string().trim().min(1).max(60),
+  label: z.string().trim().min(1).max(80),
+  href: safeHrefSchema,
+  highlight: z.boolean().optional(),
+});
+
+export const siteCmsSchema = z.object({
+  festival: z
+    .object({
+      enabled: z.boolean(),
+      theme: z.enum(['none', 'christmas', 'newyear', 'avurudu', 'vesak', 'ramadan', 'diwali']),
+      intensity: z.enum(['subtle', 'medium', 'festive']),
+      showBanner: z.boolean(),
+      greetingText: z.string().trim().max(220),
+      showCornerBadge: z.boolean(),
+    })
+    .optional(),
+  header: z.object({
+    showTopUtilityBar: z.boolean(),
+    topUtilityTagline: z.string().trim().min(1).max(180),
+    showCtaButton: z.boolean(),
+    ctaLabel: z.string().trim().min(1).max(50),
+    ctaHref: safeHrefSchema,
+    navLinks: z.array(navLinkSchema).min(1).max(12),
+    quickNavItems: z.array(navLinkSchema).min(1).max(10),
+  }),
+  announcement: z.object({
+    enabled: z.boolean(),
+    badge: z.string().trim().max(30),
+    message: z.string().trim().min(1).max(240),
+    linkLabel: z.string().trim().max(50),
+    linkHref: safeHrefSchema,
+    theme: z.enum(['navy', 'orange', 'teal', 'vitanature']),
+  }),
+  footer: z.object({
+    tagline: z.string().trim().min(1).max(180),
+    description: z.string().trim().min(10).max(800),
+    copyrightText: z.string().trim().min(4).max(160),
+    showAdminLink: z.boolean(),
+    columnTitles: z.object({
+      quickLinks: z.string().trim().min(1).max(60),
+      engineering: z.string().trim().min(1).max(60),
+      travels: z.string().trim().min(1).max(60),
+      vitanature: z.string().trim().min(1).max(60),
+      contact: z.string().trim().min(1).max(60),
+    }),
+    quickLinks: z.array(footerLinkSchema).max(15),
+    engineeringLinks: z.array(footerLinkSchema).max(15),
+    travelsLinks: z.array(footerLinkSchema).max(15),
+    vitanatureLinks: z.array(footerLinkSchema).max(15),
+  }),
+  contact: z.object({
+    groupName: z.string().trim().min(1).max(100),
+    groupTagline: z.string().trim().min(1).max(180),
+    whatsappNumber: z.string().trim().min(7).max(25),
+    whatsappDisplay: z.string().trim().min(5).max(30),
+    engineeringPrimaryEmail: z.string().trim().email().max(200),
+    engineeringAddress: z.string().trim().min(5).max(300),
+    engineeringPhones: z
+      .array(
+        z.object({
+          display: z.string().trim().min(5).max(30),
+          href: z.string().trim().min(5).max(40),
+          whatsapp: z.boolean().optional(),
+        })
+      )
+      .min(1)
+      .max(6),
+    engineeringOpeningHours: z.string().trim().min(2).max(200),
+    travelsEmail: z.string().trim().email().max(200),
+    travelsWebsiteStatus: z.string().trim().min(2).max(180),
+    mapEmbedQuery: z.string().trim().min(3).max(300),
+    socialLinks: z.object({
+      facebook: z.string().trim().url().or(z.literal('')),
+      instagram: z.string().trim().url().or(z.literal('')),
+      youtube: z.string().trim().url().or(z.literal('')),
+      linkedin: z.string().trim().url().or(z.literal('')),
+      tiktok: z.string().trim().url().or(z.literal('')),
+    }),
+  }),
+  features: z.object({
+    showFloatingWhatsApp: z.boolean(),
+    showCookieNotice: z.boolean(),
+    showPreloader: z.boolean(),
+    homeSections: z.object({
+      welcome: z.boolean(),
+      businesses: z.boolean(),
+      coreValues: z.boolean(),
+      engineeringPreview: z.boolean(),
+      travelDestinations: z.boolean(),
+      seniorFocus: z.boolean(),
+      cta: z.boolean(),
+    }),
+  }),
+  pages: z.object({
+    home: z.object({
+      browserTitle: z.string().trim().min(2).max(160),
+      heroEyebrow: z.string().trim().min(1).max(120),
+      heroHeadline: z.string().trim().min(2).max(220),
+      heroDescription: z.string().trim().min(10).max(800),
+      heroImage: safeImageSchema,
+      heroPrimaryCtaLabel: z.string().trim().min(1).max(60),
+      heroPrimaryCtaHref: safeHrefSchema,
+      heroSecondaryCtaLabel: z.string().trim().min(1).max(60),
+      heroSecondaryCtaHref: safeHrefSchema,
+      welcomeEyebrow: z.string().trim().min(1).max(80),
+      welcomeHeading: z.string().trim().min(2).max(180),
+      welcomeDescription: z.string().trim().min(10).max(1000),
+      welcomeSecondaryParagraph: z.string().trim().min(10).max(1200),
+      businessesEyebrow: z.string().trim().min(1).max(80),
+      businessesHeading: z.string().trim().min(2).max(180),
+      businessesDescription: z.string().trim().min(5).max(600),
+      divisions: z
+        .array(
+          z.object({
+            id: z.enum(['engineering', 'travels', 'vitanature']),
+            name: z.string().trim().min(2).max(80),
+            subtitle: z.string().trim().min(2).max(140),
+            description: z.string().trim().min(10).max(600),
+            image: safeImageSchema,
+            imageAlt: z.string().trim().min(2).max(200),
+            ctaLabel: z.string().trim().min(1).max(50),
+            statusLabel: z.string().trim().min(1).max(60),
+          })
+        )
+        .length(3),
+      valuesEyebrow: z.string().trim().min(1).max(80),
+      valuesHeading: z.string().trim().min(2).max(180),
+      valuesDescription: z.string().trim().min(5).max(600),
+      engineeringEyebrow: z.string().trim().min(1).max(80),
+      engineeringHeading: z.string().trim().min(2).max(180),
+      engineeringDescription: z.string().trim().min(5).max(600),
+      travelsEyebrow: z.string().trim().min(1).max(80),
+      travelsHeading: z.string().trim().min(2).max(180),
+      travelsDescription: z.string().trim().min(5).max(600),
+      seniorBadge: z.string().trim().min(1).max(80),
+      seniorHeadline: z.string().trim().min(2).max(220),
+      seniorDescription: z.string().trim().min(10).max(800),
+      seniorImage: safeImageSchema,
+      ctaEyebrow: z.string().trim().min(1).max(80),
+      ctaTitle: z.string().trim().min(2).max(180),
+      ctaDescription: z.string().trim().min(10).max(600),
+    }),
+    about: z.object({
+      browserTitle: z.string().trim().min(2).max(160),
+      heroEyebrow: z.string().trim().min(1).max(80),
+      heroTitle: z.string().trim().min(2).max(160),
+      heroDescription: z.string().trim().min(10).max(800),
+      whoWeAreEyebrow: z.string().trim().min(1).max(80),
+      whoWeAreTitle: z.string().trim().min(2).max(180),
+      whoWeAreDescription: z.string().trim().min(10).max(1000),
+      whoWeAreSecondary: z.string().trim().min(10).max(1000),
+      vision: z.string().trim().min(10).max(800),
+      mission: z.string().trim().min(10).max(800),
+      ctaTitle: z.string().trim().min(2).max(180),
+      ctaDescription: z.string().trim().min(5).max(600),
+    }),
+    engineering: z.object({
+      browserTitle: z.string().trim().min(2).max(160),
+      heroHeadline: z.string().trim().min(2).max(220),
+      heroDescription: z.string().trim().min(10).max(800),
+      heroImage: safeImageSchema,
+      scopeHeading: z.string().trim().min(2).max(80),
+      scopeItems: z.array(z.string().trim().min(2).max(140)).min(1).max(10),
+      profileEyebrow: z.string().trim().min(1).max(80),
+      profileTitle: z.string().trim().min(2).max(180),
+      profileDescription: z.string().trim().min(10).max(1000),
+      vision: z.string().trim().min(10).max(800),
+      mission: z.string().trim().min(10).max(800),
+      qualityCommitment: z.string().trim().min(10).max(800),
+      ehsPolicy: z.string().trim().min(10).max(800),
+      ctaTitle: z.string().trim().min(2).max(180),
+      ctaDescription: z.string().trim().min(5).max(600),
+      retailItems: z
+        .array(
+          z.object({
+            id: z.string().trim().min(1).max(80),
+            name: z.string().trim().min(2).max(140),
+            description: z.string().trim().min(5).max(600),
+            needsConfirmation: z.boolean().optional(),
+            confirmationNote: z.string().trim().max(300).optional(),
+          })
+        )
+        .max(30),
+    }),
+    travels: z.object({
+      browserTitle: z.string().trim().min(2).max(160),
+      heroHeadline: z.string().trim().min(2).max(220),
+      heroDescription: z.string().trim().min(10).max(800),
+      heroImage: safeImageSchema,
+      aboutEyebrow: z.string().trim().min(1).max(80),
+      aboutTitle: z.string().trim().min(2).max(180),
+      aboutDescription: z.string().trim().min(10).max(1000),
+      aboutSecondary: z.string().trim().min(10).max(800),
+      vision: z.string().trim().min(10).max(800),
+      mission: z.string().trim().min(10).max(800),
+      seniorHeadline: z.string().trim().min(2).max(220),
+      seniorDescription: z.string().trim().min(10).max(800),
+      seniorImage: safeImageSchema,
+      familyTitle: z.string().trim().min(2).max(120),
+      familyDescription: z.string().trim().min(10).max(600),
+      privateTitle: z.string().trim().min(2).max(120),
+      privateDescription: z.string().trim().min(10).max(600),
+      ctaTitle: z.string().trim().min(2).max(180),
+      ctaDescription: z.string().trim().min(5).max(600),
+    }),
+    vitanature: z.object({
+      browserTitle: z.string().trim().min(2).max(160),
+      statusBadgeText: z.string().trim().min(2).max(80),
+      statusNotice: z.string().trim().min(10).max(1000),
+      heroHeadline: z.string().trim().min(2).max(220),
+      heroDescription: z.string().trim().min(10).max(800),
+      proposedSlogan: z.string().trim().min(2).max(160),
+      heroImage: safeImageSchema,
+      aboutTitle: z.string().trim().min(2).max(180),
+      introduction: z.string().trim().min(10).max(1000),
+      secondaryDescription: z.string().trim().min(10).max(1000),
+      ctaTitle: z.string().trim().min(2).max(180),
+      ctaDescription: z.string().trim().min(5).max(600),
+    }),
+    contact: z.object({
+      browserTitle: z.string().trim().min(2).max(160),
+      heroEyebrow: z.string().trim().min(1).max(80),
+      heroTitle: z.string().trim().min(2).max(160),
+      heroDescription: z.string().trim().min(10).max(800),
+      formTitle: z.string().trim().min(2).max(120),
+      travelFormTitle: z.string().trim().min(2).max(120),
+      mapEyebrow: z.string().trim().min(1).max(80),
+      mapHeading: z.string().trim().min(2).max(240),
+    }),
+  }),
+  arthaAcademy: z
+    .object({
+      enabled: z.boolean(),
+      brandName: z.string().trim().min(2).max(120),
+      parentLabel: z.string().trim().min(2).max(180),
+      underLabel: z.string().trim().min(2).max(120),
+      tagline: z.string().trim().min(2).max(200),
+      contactSubtitle: z.string().trim().min(2).max(160),
+      phoneDisplay: z.string().trim().min(5).max(30),
+      phoneHref: z.string().trim().min(5).max(40),
+      whatsappNumber: z.string().trim().min(7).max(25),
+      address: z.string().trim().min(4).max(300),
+      logoPath: safeImageSchema,
+      heroImage: safeImageSchema,
+      aboutParagraphs: z.array(z.string().trim().min(5).max(1200)).min(1).max(6),
+      mission: z.string().trim().min(5).max(1000),
+      vision: z.string().trim().min(5).max(1000),
+      commitmentParagraphs: z.array(z.string().trim().min(5).max(1000)).min(1).max(5),
+      mathSubtitle: z.string().trim().min(5).max(300),
+      mathObjective: z.string().trim().min(5).max(500),
+      mathGrades: z
+        .array(
+          z.object({
+            id: z.string().trim().min(1).max(40),
+            label: z.string().trim().min(1).max(80),
+            shortLabel: z.string().trim().min(1).max(40),
+            level: z.string().trim().min(1).max(60),
+          })
+        )
+        .min(1)
+        .max(12),
+      mathTeachingApproach: z.array(z.string().trim().min(2).max(300)).min(1).max(12),
+      technicalCourses: z
+        .array(
+          z.object({
+            id: z.string().trim().min(1).max(60),
+            title: z.string().trim().min(2).max(160),
+            shortTitle: z.string().trim().min(2).max(80),
+            description: z.string().trim().min(5).max(800),
+            trainingAreas: z.array(z.string().trim().min(2).max(240)).min(1).max(12),
+            image: safeImageSchema,
+          })
+        )
+        .min(1)
+        .max(10),
+    })
+    .optional(),
+  dgEngineering: z
+    .object({
+      enabled: z.boolean(),
+      brandName: z.string().trim().min(2).max(120),
+      parentLabel: z.string().trim().min(2).max(120),
+      specialtyLine: z.string().trim().min(2).max(180),
+      tagline: z.string().trim().min(2).max(200),
+      address: z.string().trim().min(4).max(300),
+      whatsappNumber: z.string().trim().min(7).max(25),
+      whatsappDisplay: z.string().trim().min(5).max(30),
+      email: z.string().trim().email().max(200),
+      heroImage: safeImageSchema,
+      overviewParagraphs: z.array(z.string().trim().min(5).max(1200)).min(1).max(6),
+      mission: z.string().trim().min(5).max(1000),
+      vision: z.string().trim().min(5).max(1000),
+      targetProjects: z.array(z.string().trim().min(2).max(200)).min(1).max(12),
+      whyChoose: z.array(z.string().trim().min(2).max(240)).min(1).max(14),
+      coreServices: z
+        .array(
+          z.object({
+            id: z.string().trim().min(1).max(60),
+            title: z.string().trim().min(2).max(120),
+            description: z.string().trim().min(5).max(800),
+            items: z.array(z.string().trim().min(2).max(240)).min(1).max(12),
+            image: safeImageSchema,
+          })
+        )
+        .min(1)
+        .max(8),
+    })
+    .optional(),
+  customBlocks: z
+    .array(
+      z.object({
+        id: z.string().trim().min(1).max(80),
+        page: z.enum(['home', 'about', 'engineering', 'travels', 'vitanature', 'contact']),
+        eyebrow: z.string().trim().max(80),
+        title: z.string().trim().min(2).max(180),
+        body: z.string().trim().min(5).max(2000),
+        image: safeImageSchema.optional().or(z.literal('')),
+        ctaLabel: z.string().trim().max(60).optional(),
+        ctaHref: safeHrefSchema.optional().or(z.literal('')),
+        theme: z.enum(['light', 'navy', 'teal', 'green']).optional(),
+      })
+    )
+    .max(24),
+});
 
 function isPlainObject(v: unknown): v is Record<string, unknown> {
   return typeof v === 'object' && v !== null && !Array.isArray(v);
@@ -599,16 +1066,27 @@ export function mergeSiteCms(partial: unknown): SiteCmsConfig {
           : {}),
       },
     },
-    contact: {
-      ...DEFAULT_SITE_CMS.contact,
-      ...(isPlainObject(p.contact) ? p.contact : {}),
-      socialLinks: {
-        ...DEFAULT_SITE_CMS.contact.socialLinks,
-        ...(isPlainObject(p.contact) && isPlainObject(p.contact.socialLinks)
-          ? p.contact.socialLinks
-          : {}),
-      },
-    },
+    contact: (() => {
+      const mergedContact = {
+        ...DEFAULT_SITE_CMS.contact,
+        ...(isPlainObject(p.contact) ? p.contact : {}),
+        socialLinks: {
+          ...DEFAULT_SITE_CMS.contact.socialLinks,
+          ...(isPlainObject(p.contact) && isPlainObject(p.contact.socialLinks)
+            ? p.contact.socialLinks
+            : {}),
+        },
+      };
+      const removedDigits = new Set(['94711308486', '0711308486', '94767670510', '0767670510']);
+      const cleaned = (mergedContact.engineeringPhones || []).filter(
+        (ph) => !removedDigits.has(ph.display.replace(/\D/g, ''))
+      );
+      const hasNew = cleaned.some((ph) => ph.display.replace(/\D/g, '').endsWith('774026850'));
+      if (!hasNew) {
+        cleaned.push({ display: '+94 77 402 6850', href: 'tel:+94774026850', whatsapp: true });
+      }
+      return { ...mergedContact, engineeringPhones: cleaned };
+    })(),
     features: {
       ...DEFAULT_SITE_CMS.features,
       ...(isPlainObject(p.features) ? p.features : {}),
@@ -652,6 +1130,14 @@ export function mergeSiteCms(partial: unknown): SiteCmsConfig {
           ? p.pages.contact
           : {}),
       },
+    },
+    arthaAcademy: {
+      ...DEFAULT_SITE_CMS.arthaAcademy,
+      ...(isPlainObject(p.arthaAcademy) ? p.arthaAcademy : {}),
+    },
+    dgEngineering: {
+      ...DEFAULT_SITE_CMS.dgEngineering,
+      ...(isPlainObject(p.dgEngineering) ? p.dgEngineering : {}),
     },
     customBlocks: Array.isArray(p.customBlocks)
       ? p.customBlocks

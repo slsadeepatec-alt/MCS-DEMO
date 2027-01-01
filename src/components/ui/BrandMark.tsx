@@ -1,5 +1,4 @@
 import Image from 'next/image';
-import { withBasePath } from '@/lib/base-path';
 
 /**
  * Vector emblem derived directly from the radiating triangle icon
@@ -69,7 +68,7 @@ export function McsEngineeringLogoBanner({ className = '' }: { className?: strin
       className={`inline-flex items-center rounded-xl bg-white p-2.5 shadow-sm border border-slate-200/80 ${className}`}
     >
       <Image
-        src={withBasePath('/images/brand/mcs-engineering-logo.jpg')}
+        src="/images/brand/mcs-engineering-logo.jpg"
         alt="MCS Engineering — Building Design, Construction, All The MEP Work and Maintenance Services"
         width={380}
         height={88}
@@ -122,6 +121,57 @@ export function McsVitaNatureWordmark({ inverted = false }: { inverted?: boolean
       <span
         className={`text-[11px] font-medium uppercase tracking-[0.16em] ${
           inverted ? 'text-emerald-100/80' : 'text-[#667085]'
+        }`}
+      >
+        A Member of MCS Group
+      </span>
+    </div>
+  );
+}
+
+/**
+ * Official Artha Academy logo banner supplied by MCS Group.
+ */
+export function ArthaAcademyLogo({
+  className = '',
+  size = 'md',
+}: {
+  className?: string;
+  size?: 'sm' | 'md' | 'lg';
+}) {
+  const heightClass =
+    size === 'sm' ? 'h-10 sm:h-11' : size === 'lg' ? 'h-20 sm:h-24' : 'h-14 sm:h-16';
+  return (
+    <div
+      className={`inline-flex items-center justify-center rounded-2xl bg-white px-3 py-2 shadow-sm border border-slate-200/90 ${className}`}
+    >
+      <Image
+        src="/images/brand/artha-academy-logo.jpg"
+        alt="Artha Academy — Education & Technical Training Initiative of MCS Group"
+        width={240}
+        height={240}
+        className={`${heightClass} w-auto object-contain`}
+      />
+    </div>
+  );
+}
+
+/**
+ * Clean text-based brand treatment for D&G Engineering (A Member of MCS Group).
+ */
+export function DgEngineeringWordmark({ inverted = false }: { inverted?: boolean }) {
+  return (
+    <div className="inline-flex flex-col leading-tight">
+      <span
+        className={`font-display text-xl font-extrabold tracking-tight ${
+          inverted ? 'text-white' : 'text-[#142747]'
+        }`}
+      >
+        D&amp;G <span className={inverted ? 'text-sky-300' : 'text-[#0284C7]'}>Engineering</span>
+      </span>
+      <span
+        className={`text-[11px] font-semibold uppercase tracking-[0.16em] ${
+          inverted ? 'text-sky-100/80' : 'text-[#667085]'
         }`}
       >
         A Member of MCS Group

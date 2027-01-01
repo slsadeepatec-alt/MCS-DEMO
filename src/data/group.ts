@@ -160,6 +160,26 @@ export const MCS_GROUP_CONTENT = {
           'Herbal Wellness & Export Market Development',
         ],
       },
+      {
+        name: 'D&G Engineering',
+        role: 'HVAC Design, Installation, Testing & Commissioning',
+        details: [
+          'HVAC System Planning, Cooling Loads & Design',
+          'Split, Inverter, VRF/VRV & Chilled Water Systems',
+          'Testing, Air Balancing & System Commissioning',
+          'Preventive Maintenance & Annual Contracts (AMC)',
+        ],
+      },
+      {
+        name: 'Artha Academy',
+        role: 'Education & Technical Training Initiative',
+        details: [
+          'Mathematics Classes (Grades 6 to 11)',
+          'Air Conditioning (AC) Technician Certificate Course',
+          'Electrical Technician Certificate Course',
+          'Practical Skill & Career Development',
+        ],
+      },
     ],
   },
 } as const;

@@ -14,6 +14,7 @@ import {
   FlaskConical,
   FolderKanban,
   Globe,
+  GraduationCap,
   History,
   Image as ImageIcon,
   Inbox,
@@ -40,6 +41,7 @@ import { AdminSiteCmsEditor } from '@/components/admin/AdminSiteCmsEditor';
 import { PreviewVitaCatalogEditor } from '@/components/admin/PreviewVitaCatalogEditor';
 import { PreviewGrowthPanel } from '@/components/admin/PreviewGrowthPanel';
 import { AdminFestivalPanel } from '@/components/admin/AdminFestivalPanel';
+import { AdminAcademyDgPanel } from '@/components/admin/AdminAcademyDgPanel';
 import { PreviewAuditLogsPanel } from '@/components/admin/PreviewAuditLogsPanel';
 import { PreviewDataToolsPanel } from '@/components/admin/PreviewDataToolsPanel';
 import { PreviewAdminUsersPanel } from '@/components/admin/PreviewAdminUsersPanel';
@@ -74,6 +76,7 @@ type AdminTab =
   | 'overview'
   | 'growth'
   | 'festival'
+  | 'academy_dg'
   | 'enquiries'
   | 'content'
   | 'media'
@@ -95,6 +98,7 @@ const NAV_ITEMS: Array<{
   { id: 'overview', label: 'Overview', icon: LayoutDashboard },
   { id: 'growth', label: 'Popups, Coupons & Prices', icon: Sparkles },
   { id: 'festival', label: 'Festival & Seasonal', icon: Snowflake },
+  { id: 'academy_dg', label: 'Artha & D&G HVAC', icon: GraduationCap },
   { id: 'enquiries', label: 'Enquiries', icon: Inbox },
   { id: 'content', label: 'Website Studio', icon: FileText },
   { id: 'media', label: 'Media Library', icon: ImageIcon },
@@ -890,6 +894,7 @@ export function AdminDashboardShell() {
 
               {activeTab === 'growth' && <PreviewGrowthPanel />}
               {activeTab === 'festival' && <AdminFestivalPanel previewMode />}
+              {activeTab === 'academy_dg' && <AdminAcademyDgPanel previewMode />}
 
               {activeTab === 'audit' && <PreviewAuditLogsPanel />}
 

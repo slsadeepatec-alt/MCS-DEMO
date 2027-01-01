@@ -9,6 +9,7 @@ import {
   ChevronDown,
   ChevronRight,
   Compass,
+  GraduationCap,
   Home,
   Info,
   Leaf,
@@ -17,6 +18,7 @@ import {
   Menu,
   Phone,
   Search,
+  Wind,
   Wrench,
   X,
 } from 'lucide-react';
@@ -61,6 +63,16 @@ const BUSINESS_DROPDOWN = {
       { label: 'Quality & Safety', href: '/vitanature/quality' },
       { label: 'Product Enquiry', href: '/vitanature/enquiry' },
     ],
+  },
+  dgEngineering: {
+    title: 'D&G Engineering',
+    subtitle: 'HVAC Design, Installation & Commissioning',
+    href: '/dg-engineering',
+  },
+  arthaAcademy: {
+    title: 'Artha Academy',
+    subtitle: 'Math (Grades 6–11) & AC/Electrical Courses',
+    href: '/artha-academy',
   },
 };
 
@@ -455,6 +467,41 @@ export function Header() {
                           </li>
                         ))}
                       </ul>
+                    </div>
+
+                    <div className="col-span-3 grid grid-cols-2 gap-3 border-t border-slate-100 pt-3">
+                      <Link
+                        href={BUSINESS_DROPDOWN.dgEngineering.href}
+                        className="flex items-center gap-3 rounded-xl border border-sky-100 bg-sky-50/60 px-4 py-2.5 transition-colors hover:border-[#0284C7] hover:bg-sky-50"
+                      >
+                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#0284C7] text-white">
+                          <Wind className="h-4 w-4" aria-hidden="true" />
+                        </span>
+                        <div className="min-w-0">
+                          <p className="font-display text-sm font-bold text-[#142747]">
+                            {BUSINESS_DROPDOWN.dgEngineering.title}
+                          </p>
+                          <p className="text-[11px] text-[#667085] truncate">
+                            {BUSINESS_DROPDOWN.dgEngineering.subtitle}
+                          </p>
+                        </div>
+                      </Link>
+                      <Link
+                        href={BUSINESS_DROPDOWN.arthaAcademy.href}
+                        className="flex items-center gap-3 rounded-xl border border-red-100 bg-red-50/50 px-4 py-2.5 transition-colors hover:border-[#DC2626] hover:bg-red-50"
+                      >
+                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#DC2626] text-white">
+                          <GraduationCap className="h-4 w-4" aria-hidden="true" />
+                        </span>
+                        <div className="min-w-0">
+                          <p className="font-display text-sm font-bold text-[#142747]">
+                            {BUSINESS_DROPDOWN.arthaAcademy.title}
+                          </p>
+                          <p className="text-[11px] text-[#667085] truncate">
+                            {BUSINESS_DROPDOWN.arthaAcademy.subtitle}
+                          </p>
+                        </div>
+                      </Link>
                     </div>
                   </div>
                 </div>
@@ -920,6 +967,46 @@ export function Header() {
                   ))}
                 </ul>
               )}
+            </div>
+
+            {/* D&G Engineering & Artha Academy Direct Cards */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <Link
+                href="/dg-engineering"
+                onClick={() => setOpenMobilePath(null)}
+                className="flex items-center gap-3 rounded-2xl border border-sky-200 bg-sky-50/70 px-4 py-3 text-left"
+              >
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#0284C7] text-white">
+                  <Wind className="h-4 w-4" aria-hidden="true" />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="font-display text-sm font-bold text-[#142747]">
+                    D&amp;G Engineering
+                  </p>
+                  <p className="text-[11px] text-[#667085] truncate">
+                    HVAC Design &amp; Commissioning
+                  </p>
+                </div>
+                <ChevronRight className="h-4 w-4 shrink-0 text-[#0284C7]" aria-hidden="true" />
+              </Link>
+              <Link
+                href="/artha-academy"
+                onClick={() => setOpenMobilePath(null)}
+                className="flex items-center gap-3 rounded-2xl border border-red-200 bg-red-50/60 px-4 py-3 text-left"
+              >
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#DC2626] text-white">
+                  <GraduationCap className="h-4 w-4" aria-hidden="true" />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="font-display text-sm font-bold text-[#142747]">
+                    Artha Academy
+                  </p>
+                  <p className="text-[11px] text-[#667085] truncate">
+                    Math &amp; Technical Courses
+                  </p>
+                </div>
+                <ChevronRight className="h-4 w-4 shrink-0 text-[#DC2626]" aria-hidden="true" />
+              </Link>
             </div>
 
             {/* Utility Quick Links */}

@@ -7,12 +7,15 @@ import {
   Building2,
   CheckCircle2,
   Compass,
+  GraduationCap,
   HeartHandshake,
   Leaf,
   ShieldCheck,
   Sparkles,
   Users,
+  Wind,
 } from 'lucide-react';
+import { ArthaAcademyLogo } from '@/components/ui/BrandMark';
 import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon';
 import { Button } from '@/components/ui/Button';
 import { SectionHeading } from '@/components/ui/SectionHeading';
@@ -467,6 +470,88 @@ export function HomePageView() {
                       </Button>
                       <Button href="/vitanature/enquiry" variant="outline" size="md">
                         Enquire
+                      </Button>
+                    </div>
+                  </div>
+                </article>
+              </MotionReveal>
+            </div>
+
+            {/* Specialist HVAC & Education Initiatives */}
+            <div className="mt-8 grid gap-6 lg:grid-cols-2">
+              <MotionReveal delay={0.08}>
+                <article className="group flex h-full flex-col sm:flex-row overflow-hidden rounded-3xl border border-sky-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+                  <div className="relative h-48 sm:h-auto sm:w-52 shrink-0 overflow-hidden bg-slate-100">
+                    <ImageWithFallback
+                      src="/images/engineering/hvac.jpg"
+                      alt="D&G Engineering HVAC design and installation"
+                      fill
+                      sizes="(max-width: 640px) 100vw, 220px"
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#142747]/70 to-transparent sm:bg-gradient-to-r" />
+                    <span className="absolute bottom-3 left-3 inline-flex items-center gap-1 rounded-full bg-[#0284C7] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white">
+                      <Wind className="h-3 w-3" aria-hidden="true" />
+                      <span>Specialist HVAC</span>
+                    </span>
+                  </div>
+                  <div className="flex flex-1 flex-col justify-between p-6">
+                    <div>
+                      <p className="text-[11px] font-bold uppercase tracking-wider text-[#0284C7]">
+                        A Member of MCS Group
+                      </p>
+                      <h3 className="mt-1 font-display text-xl font-bold text-[#142747]">
+                        D&amp;G Engineering
+                      </h3>
+                      <p className="mt-2 text-sm leading-relaxed text-[#667085]">
+                        Specialised HVAC system design, supply, installation (Split, Inverter, VRF/VRV &amp; Chilled Water), testing, commissioning, and AMC maintenance.
+                      </p>
+                    </div>
+                    <div className="mt-5">
+                      <Button
+                        href="/dg-engineering"
+                        variant="primary"
+                        size="sm"
+                        className="!bg-[#0284C7] hover:!bg-[#0369A1]"
+                        iconRight={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
+                      >
+                        Explore D&amp;G Engineering
+                      </Button>
+                    </div>
+                  </div>
+                </article>
+              </MotionReveal>
+
+              <MotionReveal delay={0.14}>
+                <article className="group flex h-full flex-col sm:flex-row overflow-hidden rounded-3xl border border-red-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+                  <div className="flex sm:w-52 shrink-0 flex-col items-center justify-center bg-gradient-to-br from-red-50 via-white to-slate-50 p-6 border-b sm:border-b-0 sm:border-r border-red-100">
+                    <ArthaAcademyLogo size="md" className="border-slate-100 shadow-xs" />
+                    <span className="mt-3 inline-flex items-center gap-1 rounded-full bg-[#DC2626] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white">
+                      <GraduationCap className="h-3 w-3" aria-hidden="true" />
+                      <span>Education</span>
+                    </span>
+                  </div>
+                  <div className="flex flex-1 flex-col justify-between p-6">
+                    <div>
+                      <p className="text-[11px] font-bold uppercase tracking-wider text-[#DC2626]">
+                        Under MCS Group of Companies
+                      </p>
+                      <h3 className="mt-1 font-display text-xl font-bold text-[#142747]">
+                        Artha Academy
+                      </h3>
+                      <p className="mt-2 text-sm leading-relaxed text-[#667085]">
+                        Mathematics Classes (Grades 6–11) and practical AC &amp; Electrical Technician Certificate Courses. Empowering knowledge and building skills.
+                      </p>
+                    </div>
+                    <div className="mt-5">
+                      <Button
+                        href="/artha-academy"
+                        variant="accent"
+                        size="sm"
+                        className="!bg-[#DC2626] hover:!bg-[#B91C1C]"
+                        iconRight={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
+                      >
+                        Explore Artha Academy
                       </Button>
                     </div>
                   </div>

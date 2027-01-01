@@ -4,11 +4,13 @@ import {
   ArrowRight,
   Building2,
   Compass,
+  GraduationCap,
   Leaf,
   Target,
   Eye,
   CheckCircle2,
   GitBranch,
+  Wind,
 } from 'lucide-react';
 import { Breadcrumb } from '@/components/ui/Breadcrumb';
 import { Button } from '@/components/ui/Button';
@@ -133,28 +135,58 @@ export function AboutPageView() {
 
             <div className="mt-6 lg:mt-0 grid w-full max-w-6xl gap-7 md:grid-cols-2 lg:grid-cols-3">
               {MCS_GROUP_CONTENT.groupStructure.children.map((div, index) => {
-                const isEng = index === 0;
-                const isTravels = index === 1;
-                const borderClass = isEng
-                  ? 'border-[#274A9B]/30'
-                  : isTravels
-                    ? 'border-[#0D9488]/40'
-                    : 'border-[#2E7D32]/35';
-                const iconBgClass = isEng
-                  ? 'bg-[#274A9B]'
-                  : isTravels
-                    ? 'bg-[#0D9488]'
-                    : 'bg-[#2E7D32]';
-                const roleColorClass = isEng
-                  ? 'text-[#F15A24]'
-                  : isTravels
-                    ? 'text-[#0D9488]'
-                    : 'text-[#2E7D32]';
-                const checkColorClass = isEng
-                  ? 'text-[#274A9B]'
-                  : isTravels
-                    ? 'text-[#0D9488]'
-                    : 'text-[#2E7D32]';
+                const name = div.name;
+                const meta =
+                  name === 'MCS Engineering'
+                    ? {
+                        href: '/engineering',
+                        variant: 'primary' as const,
+                        borderClass: 'border-[#274A9B]/30',
+                        iconBgClass: 'bg-[#274A9B]',
+                        roleColorClass: 'text-[#F15A24]',
+                        checkColorClass: 'text-[#274A9B]',
+                        Icon: Building2,
+                      }
+                    : name === 'MCS Ceylon Travels'
+                      ? {
+                          href: '/travels',
+                          variant: 'teal' as const,
+                          borderClass: 'border-[#0D9488]/40',
+                          iconBgClass: 'bg-[#0D9488]',
+                          roleColorClass: 'text-[#0D9488]',
+                          checkColorClass: 'text-[#0D9488]',
+                          Icon: Compass,
+                        }
+                      : name === 'MCS VitaNature'
+                        ? {
+                            href: '/vitanature',
+                            variant: 'vitanature' as const,
+                            borderClass: 'border-[#2E7D32]/35',
+                            iconBgClass: 'bg-[#2E7D32]',
+                            roleColorClass: 'text-[#2E7D32]',
+                            checkColorClass: 'text-[#2E7D32]',
+                            Icon: Leaf,
+                          }
+                        : name === 'D&G Engineering'
+                          ? {
+                              href: '/dg-engineering',
+                              variant: 'primary' as const,
+                              borderClass: 'border-sky-300',
+                              iconBgClass: 'bg-[#0284C7]',
+                              roleColorClass: 'text-[#0284C7]',
+                              checkColorClass: 'text-[#0284C7]',
+                              Icon: Wind,
+                            }
+                          : {
+                              href: '/artha-academy',
+                              variant: 'accent' as const,
+                              borderClass: 'border-red-200',
+                              iconBgClass: 'bg-[#DC2626]',
+                              roleColorClass: 'text-[#DC2626]',
+                              checkColorClass: 'text-[#DC2626]',
+                              Icon: GraduationCap,
+                            };
+                const { Icon } = meta;
                 return (
                   <MotionReveal key={div.name} className="flex flex-col items-center">
                     <MotionReveal
@@ -167,27 +199,21 @@ export function AboutPageView() {
                     </MotionReveal>
                     <MotionReveal delay={0.3 + index * 0.08} className="w-full flex-1">
                       <div
-                        className={`h-full w-full flex flex-col justify-between rounded-2xl border bg-white p-6 shadow-sm ${borderClass}`}
+                        className={`h-full w-full flex flex-col justify-between rounded-2xl border bg-white p-6 shadow-sm ${meta.borderClass}`}
                       >
                         <div>
                           <div className="flex items-center gap-3">
                             <div
-                              className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-white ${iconBgClass}`}
+                              className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-white ${meta.iconBgClass}`}
                             >
-                              {isEng ? (
-                                <Building2 className="h-5 w-5" aria-hidden="true" />
-                              ) : isTravels ? (
-                                <Compass className="h-5 w-5" aria-hidden="true" />
-                              ) : (
-                                <Leaf className="h-5 w-5" aria-hidden="true" />
-                              )}
+                              <Icon className="h-5 w-5" aria-hidden="true" />
                             </div>
                             <div>
                               <h3 className="font-display text-lg font-bold text-[#142747]">
                                 {div.name}
                               </h3>
                               <p
-                                className={`text-[11px] font-semibold uppercase tracking-wider ${roleColorClass}`}
+                                className={`text-[11px] font-semibold uppercase tracking-wider ${meta.roleColorClass}`}
                               >
                                 {div.role}
                               </p>
@@ -198,7 +224,7 @@ export function AboutPageView() {
                             {div.details.map((item) => (
                               <li key={item} className="flex items-start gap-2">
                                 <CheckCircle2
-                                  className={`mt-0.5 h-4 w-4 shrink-0 ${checkColorClass}`}
+                                  className={`mt-0.5 h-4 w-4 shrink-0 ${meta.checkColorClass}`}
                                   aria-hidden="true"
                                 />
                                 <span>{item}</span>
@@ -209,8 +235,8 @@ export function AboutPageView() {
 
                         <div className="mt-6">
                           <Button
-                            href={isEng ? '/engineering' : isTravels ? '/travels' : '/vitanature'}
-                            variant={isEng ? 'primary' : isTravels ? 'teal' : 'vitanature'}
+                            href={meta.href}
+                            variant={meta.variant}
                             size="sm"
                             iconRight={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
                           >

@@ -2,7 +2,7 @@
 
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { ArrowUp, Building2, Compass, Leaf, X } from 'lucide-react';
+import { ArrowUp, Building2, Compass, GraduationCap, Leaf, Wind, X } from 'lucide-react';
 import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon';
 import { WHATSAPP_MESSAGES, getWhatsAppUrl } from '@/data/site-config';
 import { useSiteCms } from '@/components/providers/SiteCmsProvider';
@@ -23,9 +23,10 @@ export function FloatingActions() {
     return null;
   }
 
-  const digits = cms.contact.whatsappNumber.replace(/\D/g, '');
-  const buildWaUrl = (msg: string) =>
-    digits ? `https://wa.me/${digits}?text=${encodeURIComponent(msg)}` : getWhatsAppUrl(msg);
+  const waUrl = (msg: string) => {
+    const digits = cms.contact.whatsappNumber.replace(/\D/g, '');
+    return digits ? `https://wa.me/${digits}?text=${encodeURIComponent(msg)}` : getWhatsAppUrl(msg);
+  };
 
   return (
     <div className="fixed bottom-14 right-3 md:bottom-5 md:right-5 z-40 flex flex-col items-end gap-2.5 sm:gap-3">
@@ -36,7 +37,7 @@ export function FloatingActions() {
               <p className="font-display text-sm font-bold text-[#142747]">
                 Chat on WhatsApp
               </p>
-              <p className="text-xs text-[#667085]">{cms.contact.whatsappDisplay}</p>
+              <p className="text-xs text-[#667085]">{cms.contact.whatsappNumber}</p>
             </div>
             <button
               type="button"
@@ -49,7 +50,7 @@ export function FloatingActions() {
           </div>
           <div className="mt-3 space-y-2">
             <a
-              href={buildWaUrl(WHATSAPP_MESSAGES.engineering)}
+              href={waUrl(WHATSAPP_MESSAGES.engineering)}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-3 rounded-xl border border-slate-200 bg-[#F5F7FB] p-3 text-left transition-colors hover:border-[#274A9B]"
@@ -64,7 +65,7 @@ export function FloatingActions() {
             </a>
 
             <a
-              href={buildWaUrl(WHATSAPP_MESSAGES.travels)}
+              href={waUrl(WHATSAPP_MESSAGES.travels)}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-3 rounded-xl border border-slate-200 bg-[#F7F1E5]/70 p-3 text-left transition-colors hover:border-[#0D9488]"
@@ -79,7 +80,7 @@ export function FloatingActions() {
             </a>
 
             <a
-              href={buildWaUrl(WHATSAPP_MESSAGES.vitanature)}
+              href={waUrl(WHATSAPP_MESSAGES.vitanature)}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-3 rounded-xl border border-[#E9DDC7] bg-[#F7F9F2] p-3 text-left transition-colors hover:border-[#2E7D32]"
@@ -90,6 +91,36 @@ export function FloatingActions() {
               <div>
                 <p className="text-sm font-semibold text-[#174D32]">MCS VitaNature</p>
                 <p className="text-xs text-[#667085]">Natural Foods (Proposed)</p>
+              </div>
+            </a>
+
+            <a
+              href={waUrl(WHATSAPP_MESSAGES.dgEngineering)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-3 rounded-xl border border-sky-200 bg-sky-50/70 p-3 text-left transition-colors hover:border-[#0284C7]"
+            >
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#0284C7] text-white">
+                <Wind className="h-4 w-4" aria-hidden="true" />
+              </div>
+              <div>
+                <p className="text-sm font-semibold text-[#142747]">D&amp;G Engineering</p>
+                <p className="text-xs text-[#667085]">HVAC Design &amp; Commissioning</p>
+              </div>
+            </a>
+
+            <a
+              href={getWhatsAppUrl(WHATSAPP_MESSAGES.arthaAcademy, '+94767670510')}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-3 rounded-xl border border-red-200 bg-red-50/60 p-3 text-left transition-colors hover:border-[#DC2626]"
+            >
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#DC2626] text-white">
+                <GraduationCap className="h-4 w-4" aria-hidden="true" />
+              </div>
+              <div>
+                <p className="text-sm font-semibold text-[#142747]">Artha Academy</p>
+                <p className="text-xs text-[#667085]">Math &amp; Courses · 076 767 0510</p>
               </div>
             </a>
           </div>

@@ -201,6 +201,79 @@ export function ContactPageView({
               </div>
             </ContactCard>
           </div>
+
+          <div className="mt-6 grid gap-6 md:grid-cols-2">
+            {/* 4. D&G Engineering */}
+            <ContactCard title="D&G Engineering" badge="HVAC Solutions" delay={0.2}>
+              <p>
+                Specialised HVAC Design, Installation, Testing &amp; Commissioning under MCS Group.
+              </p>
+              <div className="flex items-start gap-2.5">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#0284C7]" aria-hidden="true" />
+                <span>{SITE_CONFIG.dgEngineering.address}</span>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#0284C7]" aria-hidden="true" />
+                <a
+                  href={`tel:${SITE_CONFIG.dgEngineering.whatsappNumber}`}
+                  className="font-semibold text-[#142747] hover:text-[#0284C7]"
+                >
+                  {SITE_CONFIG.dgEngineering.whatsappDisplay} (WhatsApp)
+                </a>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#0284C7]" aria-hidden="true" />
+                <a
+                  href={`mailto:${SITE_CONFIG.dgEngineering.email}`}
+                  className="font-semibold text-[#142747] hover:text-[#0284C7] break-all"
+                >
+                  {SITE_CONFIG.dgEngineering.email}
+                </a>
+              </div>
+              <div className="pt-2">
+                <a
+                  href={waHref(WHATSAPP_MESSAGES.dgEngineering)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#0284C7] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#0369A1] transition-colors"
+                >
+                  <WhatsAppIcon className="h-4 w-4" />
+                  <span>WhatsApp D&amp;G Engineering</span>
+                </a>
+              </div>
+            </ContactCard>
+
+            {/* 5. Artha Academy */}
+            <ContactCard title="Artha Academy" badge="Education & Training" delay={0.24}>
+              <p>
+                Mathematics Classes (Grades 6–11) and AC &amp; Electrical Technician Certificate Courses under MCS Group of Companies.
+              </p>
+              <div className="flex items-start gap-2.5">
+                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#DC2626]" aria-hidden="true" />
+                <a
+                  href={SITE_CONFIG.arthaAcademy.phoneHref}
+                  className="font-semibold text-[#142747] hover:text-[#DC2626]"
+                >
+                  {SITE_CONFIG.arthaAcademy.phoneDisplay}
+                </a>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#DC2626]" aria-hidden="true" />
+                <span>{contact.engineeringAddress}</span>
+              </div>
+              <div className="pt-2">
+                <a
+                  href={`https://wa.me/94767670510?text=${encodeURIComponent(WHATSAPP_MESSAGES.arthaAcademy)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#DC2626] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#B91C1C] transition-colors"
+                >
+                  <WhatsAppIcon className="h-4 w-4" />
+                  <span>WhatsApp Artha Academy</span>
+                </a>
+              </div>
+            </ContactCard>
+          </div>
         </div>
       </section>
 
