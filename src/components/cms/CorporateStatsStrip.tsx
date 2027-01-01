@@ -2,20 +2,20 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { motion, useInView, useReducedMotion } from 'framer-motion';
-import { Building2, Compass, Globe2, Leaf } from 'lucide-react';
+import { Building2, Compass, Globe2, GraduationCap, Leaf } from 'lucide-react';
 
 const STATS = [
   {
-    value: 3,
+    value: 5,
     label: 'Integrated Divisions',
-    sublabel: 'Engineering · Travels · VitaNature',
+    sublabel: 'Engineering · D&G HVAC · Travels · VitaNature · Academy',
     icon: Globe2,
     accent: 'text-[#274A9B] bg-[#274A9B]/10',
   },
   {
     value: 8,
     label: 'Engineering Disciplines',
-    sublabel: 'MEP, Civil, Solar & Maintenance',
+    sublabel: 'MEP, HVAC, Civil, Solar & Maintenance',
     icon: Building2,
     accent: 'text-[#F15A24] bg-[#F15A24]/10',
   },
@@ -27,11 +27,18 @@ const STATS = [
     accent: 'text-[#0D9488] bg-[#0D9488]/10',
   },
   {
-    value: 24,
+    value: 16,
     label: 'Natural Food SKUs',
-    sublabel: 'Domestic & Export Development',
+    sublabel: 'Dried Fruits, Powders & Wellness',
     icon: Leaf,
     accent: 'text-[#2E7D32] bg-[#2E7D32]/10',
+  },
+  {
+    value: 8,
+    label: 'Academy Programmes',
+    sublabel: 'Grades 6–11 Math · 2 Tech Courses',
+    icon: GraduationCap,
+    accent: 'text-[#DC2626] bg-[#DC2626]/10',
   },
 ] as const;
 
@@ -98,10 +105,10 @@ export function CorporateStatsStrip() {
     <section
       ref={stripRef}
       aria-label="MCS Group at a glance"
-      className="relative z-10 border-b border-slate-200 bg-white"
+      className="relative z-10 overflow-x-clip border-b border-slate-200 bg-white"
     >
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5 lg:gap-4">
           {STATS.map((stat, idx) => {
             const Icon = stat.icon;
             return (
@@ -118,7 +125,7 @@ export function CorporateStatsStrip() {
                   delay: idx * 0.07,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="flex items-start gap-3.5 rounded-2xl border border-slate-200/80 bg-[#F8FAFC] p-4 sm:p-5 transition hover:border-slate-300 hover:bg-white hover:shadow-sm"
+                className="flex min-w-0 items-start gap-3 rounded-2xl border border-slate-200/80 bg-[#F8FAFC] p-3.5 sm:p-4 transition hover:border-slate-300 hover:bg-white hover:shadow-sm"
               >
                 <span
                   className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${stat.accent}`}
