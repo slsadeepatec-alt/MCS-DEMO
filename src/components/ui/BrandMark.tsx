@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { withBasePath } from '@/lib/base-path';
 
 /**
  * Vector emblem derived directly from the radiating triangle icon
@@ -68,7 +69,7 @@ export function McsEngineeringLogoBanner({ className = '' }: { className?: strin
       className={`inline-flex items-center rounded-xl bg-white p-2.5 shadow-sm border border-slate-200/80 ${className}`}
     >
       <Image
-        src="/images/brand/mcs-engineering-logo.jpg"
+        src={withBasePath('/images/brand/mcs-engineering-logo.jpg')}
         alt="MCS Engineering — Building Design, Construction, All The MEP Work and Maintenance Services"
         width={380}
         height={88}
@@ -146,7 +147,7 @@ export function ArthaAcademyLogo({
       className={`inline-flex items-center justify-center rounded-2xl bg-white px-3 py-2 shadow-sm border border-slate-200/90 ${className}`}
     >
       <Image
-        src="/images/brand/artha-academy-logo.jpg"
+        src={withBasePath('/images/brand/artha-academy-logo.jpg')}
         alt="Artha Academy — Education & Technical Training Initiative of MCS Group"
         width={240}
         height={240}
