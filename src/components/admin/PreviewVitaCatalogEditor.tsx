@@ -1,5 +1,7 @@
 'use client';
 
+import { withBasePath } from '@/lib/base-path';
+
 import { useState } from 'react';
 import Link from 'next/link';
 import {
@@ -253,7 +255,7 @@ export function PreviewVitaCatalogEditor() {
             <div className="relative aspect-[4/3] bg-[#F7F9F2]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={product.image}
+                src={withBasePath(product.image)}
                 alt={product.name}
                 className="h-full w-full object-cover"
               />
@@ -522,7 +524,7 @@ function ProductEditorModal({
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={url}
+                    src={withBasePath(url)}
                     alt={`Photo ${idx + 1}`}
                     className="h-14 w-full rounded object-cover"
                   />

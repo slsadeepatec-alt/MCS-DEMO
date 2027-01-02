@@ -1,5 +1,7 @@
 'use client';
 
+import { withBasePath } from '@/lib/base-path';
+
 import { useState } from 'react';
 import Link from 'next/link';
 import {
@@ -93,7 +95,7 @@ export function PreviewEngineeringProjectsEditor() {
             <div className="relative h-40 bg-slate-100">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={project.images[0] || DEFAULT_IMG[project.category]}
+                src={withBasePath(project.images[0] || DEFAULT_IMG[project.category])}
                 alt={project.title}
                 className="h-full w-full object-cover"
               />

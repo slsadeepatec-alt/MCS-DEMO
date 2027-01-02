@@ -1,5 +1,7 @@
 'use client';
 
+import { withBasePath } from '@/lib/base-path';
+
 import { useState } from 'react';
 import Link from 'next/link';
 import {
@@ -414,7 +416,7 @@ export function PreviewDestinationsEditor() {
                 <div className="relative h-32 w-full overflow-hidden rounded-lg bg-slate-200">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={photo.src}
+                    src={withBasePath(photo.src)}
                     alt={photo.caption || dest.name}
                     className="h-full w-full object-cover"
                   />

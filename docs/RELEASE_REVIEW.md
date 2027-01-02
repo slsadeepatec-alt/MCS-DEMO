@@ -21,3 +21,7 @@ Build with STATIC_EXPORT=true and NEXT_PUBLIC_BASE_PATH=/MCS-DEMO using npm run 
 ## Chrome verification
 
 The final local Pages run at 390 and 1440 pixels passed. Home, Engineering Services, Travels, VitaNature, D&G Engineering, Artha Academy, Contact and admin entry were checked for overflow. The campaign image loaded, focus entered the dialog and Escape dismissed it. The Sigiriya enquiry URL included the Pages prefix. No page errors, console errors or HTTP error responses were recorded. The local test server needed HEAD support and a larger pending-request queue. These checks do not verify the hosted deployment.
+
+## Simulated admin QA
+
+At 390 px and 1440 px, simulated sign-in and logout passed. Both Overview and Projects displayed six demo entries. The mobile menu was opened, dismissed with Escape and reopened. The desktop run also visited Destinations and VitaNature. After correcting root-relative thumbnails in all three editors, the test recorded zero browser errors and zero HTTP error responses. No customer records or production credentials were used.
