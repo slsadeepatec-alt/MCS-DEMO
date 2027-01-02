@@ -11,3 +11,13 @@ The full application uses Next.js App Router, React, Tailwind, Supabase authenti
 
 
 This branch contains preview code only. Production server and domain changes remain in the separate full-stack workspace.
+
+## Static navigation verification
+
+The Windows export placed 77 segment payloads below nested __next directories. Chrome requested dotted segment names. The npm postbuild step creates missing aliases without replacing originals. The second run created zero extra files. The check-export script verified 216 distinct local references across 80 HTML files. It does not test remote servers, forms or authenticated workflows.
+
+Build with STATIC_EXPORT=true and NEXT_PUBLIC_BASE_PATH=/MCS-DEMO using npm run build. Run node scripts/check-export.mjs from the preview checkout. Inspect in a fresh browser at the configured subpath, including the campaign image, destination enquiry link, reduced motion and admin navigation. Use npm run test:smoke to check mock data and API isolation.
+
+## Chrome verification
+
+The final local Pages run at 390 and 1440 pixels passed. Home, Engineering Services, Travels, VitaNature, D&G Engineering, Artha Academy, Contact and admin entry were checked for overflow. The campaign image loaded, focus entered the dialog and Escape dismissed it. The Sigiriya enquiry URL included the Pages prefix. No page errors, console errors or HTTP error responses were recorded. The local test server needed HEAD support and a larger pending-request queue. These checks do not verify the hosted deployment.

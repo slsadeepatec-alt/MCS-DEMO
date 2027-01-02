@@ -5,6 +5,8 @@
   "scripts": {
     "dev": "next dev -p 3001",
     "build": "next build",
+    "postbuild": "node scripts/normalize-export.mjs",
+    "postpreview:build": "node scripts/normalize-export.mjs",
     "preview:build": "next build",
     "start": "next start -p 3001",
     "lint": "eslint",
