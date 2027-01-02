@@ -43,7 +43,7 @@ export function PreviewVitaCatalogEditor() {
   const [newLabel, setNewLabel] = useState('');
   const [newType, setNewType] = useState<'percent' | 'fixed'>('percent');
   const [newValue, setNewValue] = useState('10');
-  const [newMin, setNewMin] = useState('500');
+  const newMin = 500;
 
   const filtered =
     categoryFilter === 'all'
@@ -60,7 +60,7 @@ export function PreviewVitaCatalogEditor() {
       label: newLabel.trim() || `${code} Offer`,
       discountType: newType,
       discountValue: Math.max(1, Number(newValue) || 10),
-      minAmount: Math.max(0, Number(newMin) || 0),
+      minAmount: newMin,
       active: true,
     };
     setCoupons([item, ...coupons.filter((c) => c.code !== code)]);

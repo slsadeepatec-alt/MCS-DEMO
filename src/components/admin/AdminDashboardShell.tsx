@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   ArrowLeft,
   ArrowUpRight,
@@ -45,14 +45,13 @@ import { AdminAcademyDgPanel } from '@/components/admin/AdminAcademyDgPanel';
 import { PreviewAuditLogsPanel } from '@/components/admin/PreviewAuditLogsPanel';
 import { PreviewDataToolsPanel } from '@/components/admin/PreviewDataToolsPanel';
 import { PreviewAdminUsersPanel } from '@/components/admin/PreviewAdminUsersPanel';
+import { useCommerce } from '@/components/providers/CommerceProvider';
 import { PreviewEngineeringProjectsEditor } from '@/components/admin/PreviewEngineeringProjectsEditor';
 import { PreviewDestinationsEditor } from '@/components/admin/PreviewDestinationsEditor';
 import { useSiteCms } from '@/components/providers/SiteCmsProvider';
 import { Button } from '@/components/ui/Button';
 import { FormInput, SelectInput, TextareaField } from '@/components/ui/FormFields';
 import { Modal } from '@/components/ui/Modal';
-import { Pagination, SearchField } from '@/components/ui/Pagination';
-import { EmptyState } from '@/components/ui/States';
 import { TableSkeleton } from '@/components/ui/Skeletons';
 import { useToast } from '@/components/ui/ToastProvider';
 import { dataProvider } from '@/services/data-provider';
@@ -61,14 +60,12 @@ import {
   ContactEnquiry,
   DashboardStatistics,
   Destination,
-  EngineeringProject,
   EngineeringService,
   EnquiryStatus,
   ProductEnquiry,
   TravelEnquiry,
   TravelPackage,
   VitaNatureCategory,
-  VitaNatureProduct,
 } from '@/types';
 import { SITE_CONFIG } from '@/data/site-config';
 
@@ -119,6 +116,19 @@ export function AdminDashboardShell() {
   const [demoUser, setDemoUser] = useState<AdminUser | null>(null);
   const [activeTab, setActiveTab] = useState<AdminTab>('overview');
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  useEffect(() => {
+    if (!sidebarOpen) return;
+    const trigger = document.activeElement;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setSidebarOpen(false);
+    };
+    document.querySelector<HTMLButtonElement>('#admin-navigation button')?.focus();
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      if (trigger instanceof HTMLElement) trigger.focus();
+    };
+  }, [sidebarOpen]);
   const [loading, setLoading] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
 
@@ -133,21 +143,16 @@ export function AdminDashboardShell() {
   const [contactEnquiries, setContactEnquiries] = useState<ContactEnquiry[]>([]);
   const [travelEnquiries, setTravelEnquiries] = useState<TravelEnquiry[]>([]);
   const [services, setServices] = useState<EngineeringService[]>([]);
-  const [projects, setProjects] = useState<EngineeringProject[]>([]);
+  const { portfolioProjects } = useCommerce();
   const [destinations, setDestinations] = useState<Destination[]>([]);
   const [packages, setPackages] = useState<TravelPackage[]>([]);
   const [vitaCategories, setVitaCategories] = useState<VitaNatureCategory[]>([]);
-  const [vitaProducts, setVitaProducts] = useState<VitaNatureProduct[]>([]);
   const [vitaEnquiries, setVitaEnquiries] = useState<ProductEnquiry[]>([]);
   const [vitaStatus, setVitaStatus] = useState<'proposed' | 'under_development' | 'active'>(
     'under_development'
   );
   const [vitaMarketFilter, setVitaMarketFilter] = useState('All');
 
-  // Filters & Pagination
-  const [search, setSearch] = useState('');
-  const [page, setPage] = useState(1);
-  const pageSize = 6;
 
   // Modals
   const [modalOpen, setModalOpen] = useState(false);
@@ -163,26 +168,22 @@ export function AdminDashboardShell() {
     setLoading(true);
     setLoadError(null);
     try {
-      const [st, enq, svc, prj, dst, pkg, vCat, vProd] = await Promise.all([
+      const [st, enq, svc, dst, pkg, vCat] = await Promise.all([
         dataProvider.getDashboardStatistics(),
         dataProvider.getSampleEnquiries(),
         dataProvider.getEngineeringServices(),
-        dataProvider.getEngineeringProjects(),
         dataProvider.getDestinations(),
         dataProvider.getTravelPackages(),
         dataProvider.getVitaNatureCategories(),
-        dataProvider.getVitaNatureProducts(),
       ]);
       setStats(st);
       setContactEnquiries(enq.contactEnquiries);
       setTravelEnquiries(enq.travelEnquiries);
       setVitaEnquiries(enq.productEnquiries);
       setServices(svc);
-      setProjects(prj);
       setDestinations(dst);
       setPackages(pkg);
       setVitaCategories(vCat);
-      setVitaProducts(vProd);
     } catch (error) {
       console.error('Preview admin data load failed', error);
       const message =
@@ -217,26 +218,8 @@ export function AdminDashboardShell() {
 
   function handleTabChange(tab: AdminTab) {
     setActiveTab(tab);
-    setSearch('');
-    setPage(1);
     setSidebarOpen(false);
   }
-
-  const filteredDestinations = useMemo(() => {
-    const q = search.trim().toLowerCase();
-    return destinations.filter(
-      (d) =>
-        !q ||
-        d.name.toLowerCase().includes(q) ||
-        d.region.toLowerCase().includes(q) ||
-        d.category.toLowerCase().includes(q)
-    );
-  }, [destinations, search]);
-
-  const pagedDestinations = useMemo(() => {
-    const start = (page - 1) * pageSize;
-    return filteredDestinations.slice(start, start + pageSize);
-  }, [filteredDestinations, page]);
 
   if (!demoUser) {
     return (
@@ -340,9 +323,9 @@ export function AdminDashboardShell() {
         />
       )}
 
-      <aside
+      <aside id="admin-navigation" aria-label="Admin navigation"
         className={`fixed inset-y-0 left-0 z-50 w-68 transform bg-[#142747] text-slate-200 transition-transform duration-200 lg:static lg:translate-x-0 flex flex-col ${
-          sidebarOpen ? 'translate-x-0' : '-translate-x-full'
+          sidebarOpen ? 'translate-x-0' : '-translate-x-full invisible lg:visible'
         }`}
       >
         <div className="flex h-20 items-center justify-between border-b border-white/10 px-5">
@@ -366,6 +349,7 @@ export function AdminDashboardShell() {
             return (
               <button
                 key={item.id}
+                aria-current={active ? "page" : undefined}
                 type="button"
                 onClick={() => handleTabChange(item.id)}
                 className={`flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors cursor-pointer ${
@@ -420,6 +404,8 @@ export function AdminDashboardShell() {
           <div className="flex items-center gap-3">
             <button
               type="button"
+              aria-expanded={sidebarOpen}
+              aria-controls="admin-navigation"
               onClick={() => setSidebarOpen(true)}
               aria-label="Open admin navigation"
               className="rounded-lg border border-slate-200 p-2 text-[#142747] lg:hidden"
@@ -554,8 +540,8 @@ export function AdminDashboardShell() {
                       },
                       {
                         label: 'Demo Projects',
-                        value: String(projects.length),
-                        note: 'Empty by default (no fictional projects)',
+                        value: String(portfolioProjects.length),
+                        note: 'All portfolio entries in this demo',
                         icon: FolderKanban,
                         target: 'projects' as const,
                         accent: 'bg-violet-50 text-[#6D28D9]',

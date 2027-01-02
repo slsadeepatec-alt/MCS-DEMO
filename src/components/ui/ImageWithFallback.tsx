@@ -17,9 +17,9 @@ export function ImageWithFallback({
   className = '',
   ...props
 }: ImageWithFallbackProps) {
-  const [hasError, setHasError] = useState(false);
+  const [failedSrc, setFailedSrc] = useState<string>();
 
-  if (hasError || !src) {
+  if (failedSrc === src || !src) {
     return (
       <div
         className={`flex flex-col items-center justify-center bg-slate-100 text-slate-400 p-4 text-center ${className}`}
@@ -39,7 +39,7 @@ export function ImageWithFallback({
       src={withBasePath(src)}
       alt={alt}
       className={className}
-      onError={() => setHasError(true)}
+      onError={() => setFailedSrc(src)}
       {...props}
     />
   );

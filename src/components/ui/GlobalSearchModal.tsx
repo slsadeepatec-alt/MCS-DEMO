@@ -130,12 +130,13 @@ export function GlobalSearchModal() {
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
+        setActiveIndex(0);
         setOpen((v) => !v);
       } else if (e.key === 'Escape') {
         setOpen(false);
       }
     };
-    const onCustomOpen = () => setOpen(true);
+    const onCustomOpen = () => { setActiveIndex(0); setOpen(true); };
     window.addEventListener('keydown', onKeyDown);
     window.addEventListener('mcs:open-search', onCustomOpen);
     return () => {
@@ -146,8 +147,12 @@ export function GlobalSearchModal() {
 
   useEffect(() => {
     if (open) {
-      setTimeout(() => inputRef.current?.focus(), 40);
-      setActiveIndex(0);
+      const trigger = document.activeElement;
+      const timer = setTimeout(() => inputRef.current?.focus(), 40);
+      return () => {
+        clearTimeout(timer);
+        if (trigger instanceof HTMLElement) trigger.focus();
+      };
     }
   }, [open]);
 

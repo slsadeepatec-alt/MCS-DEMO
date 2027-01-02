@@ -32,7 +32,7 @@ export function PreviewGrowthPanel() {
   const [newLabel, setNewLabel] = useState('');
   const [newType, setNewType] = useState<'percent' | 'fixed'>('percent');
   const [newVal, setNewVal] = useState('15');
-  const [newMin, setNewMin] = useState('500');
+  const newMin = 500;
 
   function syncCouponsEverywhere(nextDemoCoupons: DemoCoupon[]) {
     setCoupons(nextDemoCoupons);
@@ -65,7 +65,7 @@ export function PreviewGrowthPanel() {
       label: newLabel.trim() || `${code} Offer`,
       discountType: newType,
       discountValue: Math.max(1, Number(newVal) || 10),
-      minAmount: Math.max(0, Number(newMin) || 0),
+      minAmount: newMin,
       active: true,
     };
     syncCouponsEverywhere([item, ...coupons.filter((c) => c.code !== code)]);

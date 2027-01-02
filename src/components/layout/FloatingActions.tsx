@@ -29,7 +29,7 @@ export function FloatingActions() {
   };
 
   return (
-    <div className="fixed bottom-14 right-3 md:bottom-5 md:right-5 z-40 flex flex-col items-end gap-2.5 sm:gap-3">
+    <div className="mcs-floating-actions fixed bottom-14 right-3 md:bottom-5 md:right-5 z-40 flex flex-col items-end gap-2.5 sm:gap-3">
       {menuOpen && (
         <div className="w-[calc(100vw-1.75rem)] max-w-72 rounded-2xl border border-slate-200 bg-white p-4 shadow-2xl">
           <div className="flex items-center justify-between border-b border-slate-100 pb-2.5">

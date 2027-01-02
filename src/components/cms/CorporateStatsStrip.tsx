@@ -52,24 +52,14 @@ function AnimatedStatNumber({
   delayMs?: number;
 }) {
   const reducedMotion = useReducedMotion();
-  const [display, setDisplay] = useState(target);
+  const [display, setDisplay] = useState(0);
 
   useEffect(() => {
-    if (reducedMotion) {
-      setDisplay(target);
-      return;
-    }
-
-    if (!active) {
-      setDisplay(0);
-      return;
-    }
-
+    if (reducedMotion || !active) return;
     let rafId = 0;
-    let timerId: ReturnType<typeof setTimeout> | undefined;
     const duration = 900;
 
-    timerId = setTimeout(() => {
+    const timerId = setTimeout(() => {
       const start = performance.now();
       const step = (now: number) => {
         const elapsed = now - start;
@@ -93,13 +83,13 @@ function AnimatedStatNumber({
   }, [active, target, delayMs, reducedMotion]);
 
   return (
-    <span className="tabular-nums">{display}</span>
+    <span className="tabular-nums">{reducedMotion || !active ? target : display}</span>
   );
 }
 
 export function CorporateStatsStrip() {
   const stripRef = useRef<HTMLElement>(null);
-  const inView = useInView(stripRef, { once: false, amount: 0.25 });
+  const inView = useInView(stripRef, { once: true, amount: 0.25 });
 
   return (
     <section

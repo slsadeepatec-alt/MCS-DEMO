@@ -32,7 +32,7 @@ export function CookieNotice() {
     <div
       role="region"
       aria-label="Privacy and essential cookies notice"
-      className="fixed bottom-20 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-auto sm:max-w-md z-30 rounded-2xl border border-slate-200 bg-white/95 backdrop-blur-sm p-3.5 sm:p-4 shadow-2xl"
+      className="mcs-cookie-notice fixed bottom-16 left-3 right-3 md:bottom-4 sm:left-4 sm:right-auto sm:max-w-md z-30 rounded-2xl border border-slate-200 bg-white/95 backdrop-blur-sm p-3.5 sm:p-4 shadow-2xl"
     >
       <div className="flex items-start gap-3">
         <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#274A9B]" aria-hidden="true" />

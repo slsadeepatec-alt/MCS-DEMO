@@ -110,7 +110,12 @@ export function CommerceProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
-    refresh();
+    let mounted = true;
+    queueMicrotask(() => {
+      if (!mounted) return;
+        refresh();
+    });
+    return () => { mounted = false; };
   }, [refresh]);
 
   const updateConfig = useCallback(

@@ -19,13 +19,13 @@ export function ScrollRevealSections({ children }: { children: React.ReactNode }
     }
   }, [pathname]);
 
-  if (pathname.startsWith('/admin') || reduceMotion) {
+  if (pathname.startsWith('/admin')) {
     return <div className="contents page-scroll-reveals">{children}</div>;
   }
 
   return (
     <div className="page-scroll-reveals relative">
-      {hasNavigated && (
+      {hasNavigated && !reduceMotion && (
         <motion.div
           key={`route-progress-${pathname}`}
           aria-hidden="true"
@@ -37,9 +37,9 @@ export function ScrollRevealSections({ children }: { children: React.ReactNode }
       )}
       <motion.div
         key={pathname}
-        initial={hasNavigated ? { opacity: 0, y: 14 } : false}
+        initial={hasNavigated && !reduceMotion ? { opacity: 0, y: 14 } : false}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: reduceMotion ? 0 : 0.36, ease: [0.22, 1, 0.36, 1] }}
       >
         {children}
       </motion.div>

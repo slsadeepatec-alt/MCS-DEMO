@@ -1,5 +1,6 @@
 'use client';
 
+import { useReducedMotion } from 'framer-motion';
 import { useMemo } from 'react';
 import { usePathname } from 'next/navigation';
 import { useSiteCms } from '@/components/providers/SiteCmsProvider';
@@ -282,6 +283,7 @@ export function FestivalParticleLayer({
 export function FestivalEffects() {
   const pathname = usePathname();
   const { cms } = useSiteCms();
+  const reduceMotion = useReducedMotion();
   const festival = cms.festival;
 
   if (
@@ -298,7 +300,7 @@ export function FestivalEffects() {
 
   return (
     <>
-      <FestivalParticleLayer theme={festival.theme} intensity={festival.intensity} />
+      {!reduceMotion && <FestivalParticleLayer theme={festival.theme} intensity={festival.intensity} />}
 
       {festival.showCornerBadge && preset.badgeLabel && (
         <div

@@ -2,9 +2,9 @@ import type { Metadata } from 'next';
 import { HomePageView } from '@/components/cms/HomePageView';
 
 export const metadata: Metadata = {
-  title: 'MCS Group Sri Lanka | Engineering, Construction & Ceylon Travels',
+  title: { absolute: 'MCS Group Sri Lanka | Engineering, Travel, HVAC & Education' },
   description:
-    'MCS Group delivers professional MEP & civil engineering solutions through MCS Engineering and comfortable Sri Lankan tourism & senior citizen travel through MCS Ceylon Travels.',
+    'Explore MCS Engineering, Ceylon Travels, D&G Engineering and Artha Academy in Sri Lanka, and learn about the proposed VitaNature division.',
   alternates: { canonical: '/' },
 };
 

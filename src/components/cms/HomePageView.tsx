@@ -147,7 +147,7 @@ export function HomePageView() {
             sizes="100vw"
             className="object-cover object-center opacity-45"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#142747]/95 via-[#142747]/80 to-[#142747]/45" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#142747]/95 via-[#142747]/80 to-[#142747]/70 lg:to-[#142747]/35" />
         </div>
 
         <div className="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-24 lg:px-8 lg:py-32">
@@ -158,11 +158,11 @@ export function HomePageView() {
                 <span>{home.heroEyebrow}</span>
               </div>
 
-              <h1 className="font-display text-2xl min-[360px]:text-3xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.4rem] lg:leading-[1.08]">
+              <h1 className="font-display max-w-[21ch] text-balance text-2xl min-[360px]:text-3xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.4rem] lg:leading-[1.08]">
                 {home.heroHeadline}
               </h1>
 
-              <p className="max-w-2xl text-sm min-[360px]:text-base leading-relaxed text-slate-200 sm:text-xl">
+              <p className="max-w-[58ch] text-pretty text-base leading-relaxed text-slate-100 sm:text-lg">
                 {home.heroDescription}
               </p>
 
@@ -622,6 +622,7 @@ export function HomePageView() {
             <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {ENGINEERING_PREVIEW_ITEMS.map((item, index) => (
                 <EngineeringPreviewCard
+                  href={item.icon === 'maintenance' ? '/engineering/services#maintenance' : undefined}
                   key={item.title}
                   {...item}
                   delay={index * 0.05}

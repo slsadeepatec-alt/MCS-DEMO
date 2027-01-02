@@ -57,6 +57,25 @@ export default function EngineeringServicesPage() {
         </div>
       </section>
 
+      <section id="maintenance" aria-labelledby="maintenance-title" className="scroll-mt-28 border-y border-slate-200 bg-slate-50">
+        <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8">
+          <h2 id="maintenance-title" className="font-display text-2xl font-bold text-[#142747]">Maintenance and servicing</h2>
+          <p className="mt-3 max-w-2xl leading-relaxed text-slate-700">
+            Choose a system for service details or request a maintenance quotation below.
+          </p>
+          <div className="mt-5 flex flex-wrap gap-3">
+            {[
+              ['Plumbing', 'plumbing-sanitary-systems'],
+              ['HVAC', 'hvac-systems'],
+              ['Electrical', 'electrical-systems'],
+              ['Solar', 'solar-systems'],
+            ].map(([label, slug]) => (
+              <Button key={slug} href={`/engineering/services/${slug}`} variant="outline">{label}</Button>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <CtaSection
         eyebrow="Need a Project Quotation?"
         title="Looking for Reliable Engineering Solutions?"

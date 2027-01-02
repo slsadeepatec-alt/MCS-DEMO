@@ -32,6 +32,7 @@ export type EngineeringPreviewIcon = keyof typeof PREVIEW_ICONS;
 export interface EngineeringPreviewCardProps {
   title: string;
   slug: string;
+  href?: string;
   desc: string;
   icon: EngineeringPreviewIcon;
   image: string;
@@ -42,6 +43,7 @@ export interface EngineeringPreviewCardProps {
 export function EngineeringPreviewCard({
   title,
   slug,
+  href,
   desc,
   icon,
   image,
@@ -69,7 +71,7 @@ export function EngineeringPreviewCard({
   return (
     <MotionReveal delay={delay} yOffset={18} className="h-full">
       <Link
-        href={`/engineering/services/${slug}`}
+        href={href ?? `/engineering/services/${slug}`}
         className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/20 bg-white/10 shadow-[0_12px_30px_rgba(4,16,38,0.2)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-white/40 hover:bg-white/[0.14] hover:shadow-[0_20px_44px_rgba(4,16,38,0.3)] focus-visible:outline-white active:scale-[0.99]"
       >
         <div
@@ -96,7 +98,7 @@ export function EngineeringPreviewCard({
           <span className="absolute left-4 top-4 flex h-11 w-11 items-center justify-center rounded-xl border border-white/60 bg-white/75 text-[#274A9B] shadow-lg backdrop-blur-md transition duration-300 group-hover:scale-105 group-hover:bg-white/90">
             <Icon className="h-5 w-5" aria-hidden="true" />
           </span>
-          <span className="absolute right-4 top-4 rounded-full border border-white/50 bg-white/65 px-3 py-1 font-mono text-[9px] font-semibold tracking-[0.16em] text-white shadow-sm backdrop-blur-md">
+          <span className="absolute right-4 top-4 rounded-full border border-white/50 bg-[#142747]/90 px-3 py-1 font-mono text-[9px] font-semibold tracking-[0.16em] text-white shadow-sm backdrop-blur-md">
             MCS ENGINEERING
           </span>
         </div>

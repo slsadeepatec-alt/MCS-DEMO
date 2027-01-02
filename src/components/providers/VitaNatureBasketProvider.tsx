@@ -47,17 +47,22 @@ export function VitaNatureBasketProvider({
   const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed)) setItems(parsed);
+    let mounted = true;
+    queueMicrotask(() => {
+      if (!mounted) return;
+      try {
+        const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        if (Array.isArray(parsed)) {
+          setItems(parsed.filter(item => item && typeof item.id === 'string' &&
+            Number.isSafeInteger(item.quantity) && item.quantity > 0));
+        }
+      } catch {
+        // Storage is optional.
+      } finally {
+        setHydrated(true);
       }
-    } catch {
-      // Ignore storage errors
-    } finally {
-      setHydrated(true);
-    }
+    });
+    return () => { mounted = false; };
   }, []);
 
   useEffect(() => {

@@ -85,26 +85,31 @@ export function PreviewCatalogProvider({ children }: { children: React.ReactNode
   const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
-    try {
-      const savedProds = localStorage.getItem(PRODUCTS_KEY);
-      if (savedProds) {
-        const parsed = JSON.parse(savedProds);
-        if (Array.isArray(parsed) && parsed.length > 0) {
-          setProducts(parsed);
+    let mounted = true;
+    queueMicrotask(() => {
+      if (!mounted) return;
+        try {
+          const savedProds = localStorage.getItem(PRODUCTS_KEY);
+          if (savedProds) {
+            const parsed = JSON.parse(savedProds);
+            if (Array.isArray(parsed)) {
+              setProducts(parsed);
+            }
+          }
+          const savedCoupons = localStorage.getItem(COUPONS_KEY);
+          if (savedCoupons) {
+            const parsed = JSON.parse(savedCoupons);
+            if (Array.isArray(parsed)) {
+              setCouponsState(parsed);
+            }
+          }
+        } catch {
+          // Ignore storage errors
+        } finally {
+          setHydrated(true);
         }
-      }
-      const savedCoupons = localStorage.getItem(COUPONS_KEY);
-      if (savedCoupons) {
-        const parsed = JSON.parse(savedCoupons);
-        if (Array.isArray(parsed) && parsed.length > 0) {
-          setCouponsState(parsed);
-        }
-      }
-    } catch {
-      // Ignore storage errors
-    } finally {
-      setHydrated(true);
-    }
+    });
+    return () => { mounted = false; };
   }, []);
 
   useEffect(() => {

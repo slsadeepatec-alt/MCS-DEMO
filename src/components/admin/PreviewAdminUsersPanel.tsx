@@ -30,12 +30,17 @@ export function PreviewAdminUsersPanel() {
   const [role, setRole] = useState<DemoStaffUser['role']>('editor');
 
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem(USERS_KEY);
-      if (saved) setUsers(JSON.parse(saved));
-    } catch {
-      // Ignore
-    }
+    let mounted = true;
+    queueMicrotask(() => {
+      if (!mounted) return;
+        try {
+          const saved = localStorage.getItem(USERS_KEY);
+          if (saved) setUsers(JSON.parse(saved));
+        } catch {
+          // Ignore
+        }
+    });
+    return () => { mounted = false; };
   }, []);
 
   function persist(next: DemoStaffUser[]) {

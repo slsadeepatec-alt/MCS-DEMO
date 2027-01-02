@@ -1,5 +1,6 @@
 'use client';
 
+import { withBasePath } from '@/lib/base-path';
 import { motion } from 'framer-motion';
 import {
   Building2,
@@ -52,7 +53,7 @@ export function DestinationJumpBar({
           })}
         </div>
         <a
-          href={enquireHref}
+          href={withBasePath(enquireHref)}
           className="hidden sm:inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#0F4C81] px-3.5 py-1.5 text-xs font-bold text-white transition hover:bg-[#0D9488]"
         >
           <Mail className="h-3.5 w-3.5" aria-hidden="true" />

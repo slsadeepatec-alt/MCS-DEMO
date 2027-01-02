@@ -72,16 +72,15 @@ export function McsEngineeringPreloader() {
   useEffect(() => {
     try {
       if (window.sessionStorage.getItem('mcs_preloader_seen') === '1') {
-        setProgress(100);
-        setHidden(true);
-        return;
+        const frame = requestAnimationFrame(() => setHidden(true));
+        return () => cancelAnimationFrame(frame);
       }
     } catch {
       // Continue normally when sessionStorage is unavailable
     }
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const minimumDuration = reducedMotion ? 250 : 850;
+    const minimumDuration = reducedMotion ? 1 : 350;
     const startTime = performance.now();
     let frameId = 0;
     let finished = false;
@@ -98,7 +97,7 @@ export function McsEngineeringPreloader() {
       }
       document.body.style.overflow = '';
       document.body.removeAttribute('aria-busy');
-      hideTimeout = setTimeout(() => setHidden(true), 280);
+      hideTimeout = setTimeout(() => setHidden(true), reducedMotion ? 0 : 180);
     };
 
     const handlePageLoad = () => {

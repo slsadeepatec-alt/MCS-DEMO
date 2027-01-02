@@ -687,3 +687,21 @@ h4,
     display: none;
   }
 }
+
+/* Shared keyboard and touch affordances */
+:root { --mcs-focus: #1554aa; --mcs-touch: 2.75rem; }
+:where(button, a, input, select, textarea, summary):focus-visible {
+  outline: 3px solid var(--mcs-focus);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px white;
+}
+#admin-navigation button { min-height: var(--mcs-touch); }
+#admin-navigation [aria-current="page"] { box-shadow: inset 3px 0 #ffb393; }
+@media (max-width: 640px) {
+  input:not([type="checkbox"], [type="radio"]), select, textarea { font-size: 1rem; }
+  .festival-particle:nth-child(even) { display: none; }
+}
+
+@media (max-width: 767px) {
+  body:has(.mcs-cookie-notice) .mcs-floating-actions { display: none; }
+}

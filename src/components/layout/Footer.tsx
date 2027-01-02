@@ -246,11 +246,6 @@ export function Footer() {
                     </a>
                   ))}
               </div>
-              {configuredSocials.length === 0 && (
-                <p className="text-[11px] text-slate-400">
-                  Additional social links will appear once official company URLs are configured.
-                </p>
-              )}
             </div>
           </div>
         </div>
